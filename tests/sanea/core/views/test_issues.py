@@ -11,8 +11,9 @@ from django.utils import timezone
 from django.utils.formats import date_format
 from sanelib.protocol import ActivityBatch, RecoveryNotice
 
-from sanea.core.services.client_activity import store_activity_batch
 from sanea.core.models import Application, Computer, User
+from sanea.core.services.client_activity import store_activity_batch
+
 
 @pytest.mark.parametrize("ajax", [False, True])
 def test_issues_require_management_user(
@@ -89,4 +90,5 @@ def test_recovery_reports_last_known_observation_and_loss_of_usage(
     assert "Restored from backup. Some usage and quota data may be missing." in content
     assert "The computer isolated a damaged activity record." in content
     assert "Last observed" in content
-    assert date_format(datetime.fromtimestamp(moment - 600, timezone.get_current_timezone()), "SHORT_DATETIME_FORMAT") in content
+    observed = datetime.fromtimestamp(moment - 600, timezone.get_current_timezone())
+    assert date_format(observed, "SHORT_DATETIME_FORMAT") in content

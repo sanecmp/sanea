@@ -7,6 +7,7 @@ from sanelib.exceptions import PayloadTooLargeError, ProtocolError
 
 from ...exceptions import ClientPayloadTooLargeError, ClientRequestError
 
+
 def parse_activity_request(data: bytes) -> shared_protocol.ActivityBatch | shared_protocol.ActivityLookup:
     """Decode bounded activity snapshots or a single recovery request."""
     try:

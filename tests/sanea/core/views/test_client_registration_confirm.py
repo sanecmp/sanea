@@ -1,9 +1,9 @@
 """Tests for authenticated completion of sanex registration."""
 
 import json
+from collections.abc import Callable
 from copy import deepcopy
 from typing import Any
-from collections.abc import Callable
 
 import pytest
 from django.http import HttpResponse
@@ -12,6 +12,7 @@ from django.test import Client
 from sanea.core.client import VERIFIED_CERTIFICATE_FINGERPRINT_META
 from sanea.core.models import Account, Computer, ComputerConfig, ComputerStatus
 from sanea.exceptions import ComputerConfigError
+
 
 @pytest.fixture
 def pending_computer(

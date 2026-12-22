@@ -14,6 +14,7 @@ from time_machine import TimeMachineFixture
 from sanea.core.client import VERIFIED_CERTIFICATE_FINGERPRINT_META
 from sanea.core.models import Account, Application, Computer, Person, Schedule
 
+
 @pytest.fixture(autouse=True)
 def calendar_time(time_machine: TimeMachineFixture) -> TimeMachineFixture:
     """Keep reporting periods, contact statuses and command timestamps deterministic."""

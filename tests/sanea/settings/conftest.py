@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+
 @pytest.fixture
 def settings_payload(datafix_read: Callable[[str], str]) -> dict[str, Any]:
     """Load representative testing settings defaults."""

@@ -5,10 +5,12 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from pydantic import ValidationError as PydanticValidationError
 from sanelib.protocol import MatchType as ClientMatchType
-from sanelib.protocol.schedule import Application as ClientApplication, DetectionRule as ClientDetectionRule
+from sanelib.protocol.schedule import Application as ClientApplication
+from sanelib.protocol.schedule import DetectionRule as ClientDetectionRule
 
 from .base import TimestampedModel
 from .choices import MatchType
+
 
 class Application(TimestampedModel):
     """A stable catalogue identity independent of its display name and detection rules."""
@@ -105,4 +107,6 @@ class DetectionRule(TimestampedModel):
             self.build_client_config()
 
         except PydanticValidationError:
-            raise ValidationError(_("Check the recognition conditions, matching methods and regular expressions.")) from None
+            raise ValidationError(
+                _("Check the recognition conditions, matching methods and regular expressions."),
+            ) from None

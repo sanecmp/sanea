@@ -12,6 +12,7 @@ from ..forms import PersonForm
 from ..models import Account, Person, Schedule
 from .access import management_required
 
+
 @management_required
 @require_http_methods(["GET", "POST"])
 @transaction.atomic

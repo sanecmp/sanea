@@ -6,7 +6,8 @@ from django.contrib.auth import logout
 from django.forms import BaseForm
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
-from django.utils.translation import gettext_lazy as _, gettext_noop
+from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_noop
 from django.views.decorators.http import require_POST
 from sitegate.decorators import redirect_signedin, signin_view
 from sitegate.signin_flows.modern import ModernSignin as SitegateModernSignin

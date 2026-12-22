@@ -6,6 +6,7 @@ import pytest
 
 from sanea.utils import timezone as host_timezone
 
+
 @pytest.fixture
 def timezone_paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path, Path]:
     localtime = tmp_path / "localtime"

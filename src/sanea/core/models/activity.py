@@ -1,9 +1,12 @@
 """One authoritative snapshot per observed session or application run."""
 
+from typing import ClassVar
+
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from .base import TimestampedModel
+
 
 class ActivityRun(TimestampedModel):
     """Bounds of the run itself; only its segments contribute usage."""
@@ -19,11 +22,11 @@ class ActivityRun(TimestampedModel):
 
     class Meta:
         abstract = True
-        constraints = [
+        constraints: ClassVar[list] = [
             models.UniqueConstraint(fields=("account", "ident"), name="%(class)s_account_ident"),
             models.CheckConstraint(condition=models.Q(revision__gt=0), name="%(class)s_positive_revision"),
         ]
-        indexes = [
+        indexes: ClassVar[list] = [
             models.Index(fields=("account", "started"), name="%(class)s_start"),
             models.Index(fields=("account", "finished"), name="%(class)s_end"),
         ]
@@ -67,10 +70,10 @@ class UsageSegment(models.Model):
 
     class Meta:
         abstract = True
-        constraints = [
+        constraints: ClassVar[list] = [
             models.CheckConstraint(condition=models.Q(ended__gt=models.F("started")), name="%(class)s_positive_length"),
         ]
-        indexes = [models.Index(fields=("run", "ended"), name="%(class)s_run_end")]
+        indexes: ClassVar[list] = [models.Index(fields=("run", "ended"), name="%(class)s_run_end")]
 
 class SessionSegment(UsageSegment):
     """Observed time for one session."""

@@ -17,6 +17,7 @@ from ..exceptions import ServerError
 from ..utils.pki import PkiStore
 from .discovery import DiscoveryServer
 
+
 class _Server(Protocol):
     """Cheroot operations used by the process-level server runner."""
 
@@ -175,14 +176,14 @@ class ServerRunner:
             try:
                 server.stop()
 
-            except BaseException as error:
+            except BaseException as error:  # noqa: BLE001 - cleanup must retain KeyboardInterrupt/SystemExit
                 errors.append(error)
 
         for thread in threads:
             try:
                 thread.join()
 
-            except BaseException as error:
+            except BaseException as error:  # noqa: BLE001 - cleanup must retain KeyboardInterrupt/SystemExit
                 errors.append(error)
 
         return errors[0] if errors else None
@@ -191,7 +192,7 @@ class ServerRunner:
         try:
             server.serve()
 
-        except BaseException as error:
+        except BaseException as error:  # noqa: BLE001 - forward any thread failure to the main thread
             self._errors.put(error)
 
         finally:

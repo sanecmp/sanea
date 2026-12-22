@@ -1,17 +1,18 @@
 """Registered sanex computer model."""
 
 import ipaddress
+from collections.abc import Iterable
 from datetime import datetime
 from typing import TYPE_CHECKING, Self
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-from collections.abc import Iterable
 
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
-from sanelib.protocol import MAX_CONTROL_RESPONSE_SIZE, Config as ClientConfig, SyncResponse, encode_config, encode_sync_response
+from sanelib.protocol import MAX_CONTROL_RESPONSE_SIZE, SyncResponse, encode_config, encode_sync_response
+from sanelib.protocol import Config as ClientConfig
 
 from ...exceptions import ClientAccessError, ClientRequestError, ComputerConfigError
 from .account import Account
@@ -24,8 +25,9 @@ from .prc_exclusion import PrcExclusion
 from .validation import FINGERPRINT
 
 if TYPE_CHECKING:
-    from ..forms import ComputerForm
     from sanelib.protocol import CommandResult, DiscoveredAccount
+
+    from ..forms import ComputerForm
 
 class Computer(TimestampedModel):
     """One registered computer running sanex."""
@@ -500,7 +502,7 @@ class Computer(TimestampedModel):
         computer.encode_control_response(candidate)
         config.payload = encode_config(candidate)
         config.save(update_fields=("payload",))
-        setattr(computer, "current_config", config)
+        computer.current_config = config
         computer.save(update_fields=("current_config", "updated"))
         return config
 

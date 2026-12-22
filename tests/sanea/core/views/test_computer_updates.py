@@ -11,6 +11,7 @@ from time_machine import TimeMachineFixture
 
 from sanea.core.models import ClientCommand, Computer, GlobalUpdate, User
 
+
 def test_computers_activate_replace_and_cancel_global_update(
     request_client: Callable[..., Client],
     user_create: Callable[..., User],

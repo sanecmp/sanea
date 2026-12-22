@@ -12,6 +12,7 @@ from ..models import Application, ApplicationRun, ApplicationUsage, DetectionRul
 from .account_limits import AccountLimitsForm, build_draft, describe_account
 from .schedule_apps import dump_application
 
+
 def matches_run(rule: DetectionRule, run: ApplicationRun | ApplicationUsage) -> bool:
     """Confirm only conditions supported by recorded facts, without executing user regexes."""
 
@@ -43,7 +44,7 @@ def describe_days(mask: int) -> str:
 
 def describe_interval(weekdays: int, since: str, till: str) -> str:
     """Include both local bounds of the selectable interval."""
-    return f"{describe_days(weekdays)} · {since}–{till}"
+    return f"{describe_days(weekdays)} · {since}–{till}"  # noqa: RUF001 - en dash is the intended interval separator
 
 def describe_quota(app: dict) -> dict:
     """Explain limits that cannot be changed by editing whole minutes alone."""
@@ -91,7 +92,9 @@ def find_applications(run: ApplicationRun, intervals: list[dict]) -> list[dict]:
     else:
         detection = {"exe": run.exe, "exe_match": "exact"}
 
-    return [{"id": "", "name": (run.app_name or run.prc_name or run.exe)[:160], "quotas": {}, "detections": [detection]}]
+    return [
+        {"id": "", "name": (run.app_name or run.prc_name or run.exe)[:160], "quotas": {}, "detections": [detection]},
+    ]
 
 class QuickLimitForm(forms.Form):
     """Restrict the submitted change to the selected run and one interval."""
@@ -121,7 +124,9 @@ class QuickLimitForm(forms.Form):
         choices = [item for item in schedule["intervals"] if item["enabled"] and item["quotas_enabled"]]
         applications = find_applications(self.run, choices)
         # Schedule version covers all quotas. Translated hints are not part of the stored rules.
-        state = [self.run.pk, schedule["version"], [(app["id"], app["name"], app["detections"]) for app in applications]]
+        state = [
+            self.run.pk, schedule["version"], [(app["id"], app["name"], app["detections"]) for app in applications],
+        ]
         return {
             "version": hashlib.sha256(json.dumps(state, sort_keys=True).encode()).hexdigest(),
             "recipient": describe_account(self.run.account),

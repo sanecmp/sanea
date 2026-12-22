@@ -3,10 +3,10 @@
 import base64
 import hashlib
 import json
+from collections.abc import Callable
 from importlib import import_module
 from pathlib import Path
 from typing import Any
-from collections.abc import Callable
 
 import pytest
 from cryptography import x509
@@ -19,6 +19,7 @@ from pytest_djangoapp.fixtures.settings import SettingsProxy
 
 from sanea.core.models import Computer, ComputerStatus
 from sanea.core.services.registration_window import RegistrationWindow
+
 
 def _csr_pem(private_key: ec.EllipticCurvePrivateKey | rsa.RSAPrivateKey) -> str:
     return (
@@ -230,7 +231,7 @@ def test_issues_client_certificate_and_repeats_same_response(
     ).value
     assert ExtendedKeyUsageOID.CLIENT_AUTH in extended_key_usage
 
-    with pytest.raises(x509.ExtensionNotFound, match="No .*SubjectAlternativeName.*extension was found"):
+    with pytest.raises(x509.ExtensionNotFound, match=r"No .*SubjectAlternativeName.*extension was found"):
         certificate.extensions.get_extension_for_class(x509.SubjectAlternativeName)
 
     assert registration_endpoint.get_snapshot() is None

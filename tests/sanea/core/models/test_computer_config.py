@@ -9,6 +9,7 @@ from sanea.core.models import Account, Application, Computer, ComputerConfig, Pr
 from sanea.core.models.prc_exclusion import DEFAULT_IGNORED_PRCS
 from sanea.exceptions import ComputerConfigError
 
+
 def test_builds_exact_sanex_payload(
     domain_graph: dict[str, Any],
     domain_payload: dict[str, Any],
@@ -122,7 +123,8 @@ def test_materialization_creates_new_config_only_for_transmitted_changes(
     assert unchanged == first
     assert changed.ident != first.ident
     assert changed.decode().accounts[0].mode == "disabled"
-    assert not changed.decode().schedules and not changed.decode().applications
+    assert not changed.decode().schedules
+    assert not changed.decode().applications
     assert bytes(ComputerConfig.objects.get(pk=first.pk).payload) == original_payload
     assert computer.current_config == changed
 
@@ -176,7 +178,8 @@ def test_shared_schedule_and_catalogue_are_scoped_to_each_computer(domain_graph:
 
     editor.detections.create(prc_name="editor", prc_name_match="exact")
     same, changed = Computer.materialize_configs([second.pk, first.pk])
-    assert same == home and changed != study
+    assert same == home
+    assert changed != study
     assert len(changed.decode().get_application(editor.pk).detections) == 2
 
 def test_full_response_byte_limit_rolls_back_all_changed_snapshots(domain_graph: dict[str, Any]) -> None:
@@ -199,4 +202,6 @@ def test_full_response_byte_limit_rolls_back_all_changed_snapshots(domain_graph:
         Computer.materialize_configs(ids)
 
     assert tuple(ComputerConfig.objects.order_by("pk")) == original
-    assert list(Computer.objects.order_by("pk").values_list("current_config_id", flat=True)) == [row.pk for row in original]
+    assert list(Computer.objects.order_by("pk").values_list("current_config_id", flat=True)) == [
+        row.pk for row in original
+    ]

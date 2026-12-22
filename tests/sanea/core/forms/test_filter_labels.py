@@ -6,9 +6,10 @@ from django.utils.translation import override
 from sanea.core.forms import ActivityFilterForm, CommandFilterForm, IssueFilterForm
 from sanea.core.forms.base import SaneaForm
 
-@pytest.mark.parametrize("language, expected", [("en", "All"), ("ru", "Все")])
+
+@pytest.mark.parametrize(("language", "expected"), [("en", "All"), ("ru", "Все")])
 @pytest.mark.parametrize(
-    "form_type, aggregate_choices",
+    ("form_type", "aggregate_choices"),
     [
         (CommandFilterForm, {"command_computer": "", "command_type": "", "command_status": ""}),
         (IssueFilterForm, {"period": "all"}),

@@ -87,7 +87,8 @@ class DraftInterval(BaseModel):
 
             retained.add(application.pk)
             interval.apps.update_or_create(
-                application=application, defaults={"max_time": duration, "max_launches": launches, "enabled": item.enabled},
+                application=application,
+                defaults={"max_time": duration, "max_launches": launches, "enabled": item.enabled},
             )
 
         interval.apps.exclude(application_id__in=retained).delete()
@@ -125,7 +126,8 @@ def build_schedule_draft(schedule: Schedule | None, accounts: list[Account], acc
     draft = {
         "mode": account.mode if account else AccountMode.RESTRICT, "schedule_name": schedule.name if schedule else "",
         "zones": sorted({row.computer.timezone for row in recipients if row.mode == AccountMode.RESTRICT}),
-        "recipients": [describe_account(row) for row in recipients], "shared": len(recipients) > 1, "intervals": intervals,
+        "recipients": [describe_account(row) for row in recipients], "shared": len(recipients) > 1,
+        "intervals": intervals,
     }
     owners = [
         (row.pk, row.person_id, row.mode, row.computer_id, row.computer.timezone, describe_account(row),
@@ -167,7 +169,9 @@ class ScheduleForm(forms.Form):
         """Disambiguate applications with identical display names."""
         counts = Counter(item.name for item in self.suggestions)
         return {
-            item.value: f"{item.name} ({item.value})" if item.name and counts[item.name] > 1 else item.name or item.value
+            item.value: (
+                f"{item.name} ({item.value})" if item.name and counts[item.name] > 1 else item.name or item.value
+            )
             for item in self.suggestions
         }
 

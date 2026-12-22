@@ -9,6 +9,7 @@ from django.utils import timezone
 from sanea.core.forms import ActivityFilterForm, IssueFilterForm
 from sanea.core.forms.period import PeriodFilterForm
 
+
 def test_activity_calendar_links_to_hidden_period() -> None:
     form = ActivityFilterForm(prefix="report")
     attrs = form.fields["day"].widget.attrs

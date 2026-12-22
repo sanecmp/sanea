@@ -13,6 +13,7 @@ from django.views.decorators.http import require_POST
 from ..models import Account, Person, PrcExclusion
 from .access import management_required
 
+
 class AssignmentForm(forms.Form):
     """Change only the profile reference, never copy a template implicitly."""
 
@@ -36,7 +37,9 @@ def assign_user(request: HttpRequest) -> JsonResponse:
     """Assign a profile without overwriting a concurrent reassignment."""
     form = AssignmentForm(request.POST)
 
-    if not form.is_valid() or "previous" not in request.POST or not ("person" in request.POST or form.cleaned_data["name"]):
+    if not form.is_valid() or "previous" not in request.POST or not (
+        "person" in request.POST or form.cleaned_data["name"]
+    ):
         return JsonResponse({"error": _("Check the user and account.")}, status=400)
 
     data = form.cleaned_data

@@ -5,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 from .base import TimestampedModel
 
+
 class Person(TimestampedModel):
     """A person whose local operating-system accounts can span computers."""
 

@@ -10,6 +10,7 @@ from sanelib.protocol import MAX_LOG_TAIL_SIZE
 from sanea.core.client import VERIFIED_CERTIFICATE_FINGERPRINT_META
 from sanea.core.models import Computer
 
+
 @pytest.fixture
 def put_log(url_client_log: str) -> Callable[..., HttpResponse]:
     def send(client: Client, computer: Computer, content: bytes, **extra: object) -> HttpResponse:

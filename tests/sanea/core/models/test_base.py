@@ -5,13 +5,24 @@ from datetime import timedelta
 from typing import Any
 
 import pytest
-from time_machine import TimeMachineFixture
 from django.utils.functional import Promise
 from django.utils.translation import override
 from pytest_djangoapp.fixtures.db import Queries
+from time_machine import TimeMachineFixture
 
-from sanea.core.models import Account, Application, AppLimit, Computer, ComputerConfig, DetectionRule, Interval, Person, Schedule
+from sanea.core.models import (
+    Account,
+    Application,
+    AppLimit,
+    Computer,
+    ComputerConfig,
+    DetectionRule,
+    Interval,
+    Person,
+    Schedule,
+)
 from sanea.core.models.base import TimestampedModel
+
 
 @pytest.mark.parametrize("kind", ["account", "session", "command", "config"])
 def test_model_representation_does_not_load_relations(

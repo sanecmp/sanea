@@ -6,6 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 from .person import Person
 
+
 class User(AbstractUser):
     """Browser user optionally associated with a represented person."""
 

@@ -6,6 +6,7 @@ from pytest_djangoapp.fixtures.db import Queries
 
 from sanea.core.models.account import Account
 
+
 def test_complete_domain_graph(domain_graph: dict[str, Any], db_queries: Queries) -> None:
     account = domain_graph["account"]
 

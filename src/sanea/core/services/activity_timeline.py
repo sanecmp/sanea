@@ -1,5 +1,6 @@
 """Usage within an exact time window, based on observed activity."""
 
+import itertools
 from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import dataclass
@@ -9,6 +10,7 @@ from django.db.models import QuerySet
 
 from ...utils.applications import is_desktop_component
 from ..models import Account, ApplicationRun, ApplicationSegment, ApplicationUsage, SessionSegment, UsageTimeline
+
 
 @transaction.atomic
 def build_usage_timeline(
@@ -36,7 +38,7 @@ def build_usage_timeline(
         len(bucket_boundaries) < 2
         or not (bucket_boundaries[0] <= since < bucket_boundaries[1])
         or bucket_boundaries[-1] != till
-        or any(lower >= upper for lower, upper in zip(bucket_boundaries, bucket_boundaries[1:]))
+        or any(lower >= upper for lower, upper in itertools.pairwise(bucket_boundaries))
     ):
         raise ValueError("bucket boundaries must increase, contain since in the first interval and end at till")
 
@@ -137,6 +139,8 @@ def collect_applications(
         ))
 
     return {
-        account_id: tuple(sorted(items, key=lambda item: (-(item.duration or 0), -item.launches, item.prc_name, item.exe)))
+        account_id: tuple(
+            sorted(items, key=lambda item: (-(item.duration or 0), -item.launches, item.prc_name, item.exe)),
+        )
         for account_id, items in groups.items()
     }

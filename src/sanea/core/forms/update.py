@@ -8,6 +8,7 @@ from sanelib.protocol import UpdateCommandPayload
 
 from .base import SaneaForm
 
+
 class SanexUpdateForm(SaneaForm):
     """Validate a release for all allowed computers."""
 

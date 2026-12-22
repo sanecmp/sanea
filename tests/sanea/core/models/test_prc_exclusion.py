@@ -7,6 +7,7 @@ from django.core.exceptions import ValidationError
 
 from sanea.core.models import Computer, ComputerConfig, PrcExclusion
 
+
 def test_ignored_process_rename_refreshes_every_computer() -> None:
     computers = [Computer.objects.create(hostname=name) for name in ("synthetic-first", "synthetic-second")]
     PrcExclusion.objects.create(prc_name="demo-before")
@@ -47,7 +48,7 @@ def test_renamed_packaged_process_is_not_reinstalled_under_its_old_name() -> Non
     assert PrcExclusion.objects.get(prc_name="nautilus").apply is False
 
 @pytest.mark.parametrize(
-    "invalid_name, error",
+    ("invalid_name", "error"),
     [
         ("", "This field cannot be blank"),
         ("x" * 16, "Ensure this value has at most 15 characters"),

@@ -7,8 +7,18 @@ from uuid import uuid4
 
 import pytest
 
-from sanea.core.models import Account, ActivitySession, Application, ClientCommand, Computer, ComputerConfig, Person, Schedule
+from sanea.core.models import (
+    Account,
+    ActivitySession,
+    Application,
+    ClientCommand,
+    Computer,
+    ComputerConfig,
+    Person,
+    Schedule,
+)
 from sanea.core.models.base import TimestampedModel
+
 
 @pytest.fixture
 def domain_payload(datafix_read: Callable[[str], str]) -> dict[str, Any]:

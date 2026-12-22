@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 from django.conf import settings
 
+
 def test_testing_environment_defaults(settings_payload: dict[str, Any]) -> None:
     assert f"{settings.ENVIRONMENT}" == settings_payload["environment"]
     assert settings.STATE_DIR == Path(settings_payload["state_dir"])

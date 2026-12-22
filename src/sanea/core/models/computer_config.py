@@ -1,11 +1,13 @@
 """Materialized sanex configuration model."""
 
-from sanelib.exceptions import ProtocolError
-from sanelib.protocol import Config as ClientConfig, parse_config
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from sanelib.exceptions import ProtocolError
+from sanelib.protocol import Config as ClientConfig
+from sanelib.protocol import parse_config
 
 from ...exceptions import ComputerConfigError
+
 
 class ComputerConfig(models.Model):
     """An immutable ready-to-send configuration for one computer."""

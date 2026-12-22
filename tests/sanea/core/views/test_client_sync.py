@@ -1,18 +1,19 @@
 """Tests for the authenticated sanex control endpoint."""
 
 import json
+from collections.abc import Callable
 from copy import deepcopy
 from typing import Any
-from collections.abc import Callable
 
-from django.utils import timezone
-from time_machine import TimeMachineFixture
 import pytest
-from sanelib.protocol import UpdateCommandPayload
 from django.http import HttpResponse
 from django.test import Client
+from django.utils import timezone
+from sanelib.protocol import UpdateCommandPayload
+from time_machine import TimeMachineFixture
 
-from sanea.core.models import Account, ClientCommand, CommandStatus, ComputerConfig, GlobalUpdate, Computer
+from sanea.core.models import Account, ClientCommand, CommandStatus, Computer, ComputerConfig, GlobalUpdate
+
 
 def test_sync_requires_private_verified_certificate_identity(
     request_client: Callable[..., Client],

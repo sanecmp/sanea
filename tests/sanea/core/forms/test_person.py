@@ -4,6 +4,7 @@ from django.utils.translation import override
 
 from sanea.core.forms import PersonForm
 
+
 def test_person_name_has_its_own_translation() -> None:
 
     with override("ru"):

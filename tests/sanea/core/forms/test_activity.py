@@ -9,6 +9,7 @@ from sanea.core.forms import ActivityFilterForm
 from sanea.core.forms.base import SaneaForm
 from sanea.core.models import Account, Computer, Person
 
+
 @pytest.mark.parametrize(
     ("period", "since"),
     [("today", date(2026, 1, 3)), ("7-days", date(2025, 12, 28)), ("30-days", date(2025, 12, 5))],

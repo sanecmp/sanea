@@ -12,8 +12,9 @@ from django.utils.formats import date_format
 from sanelib.protocol import ActivityBatch
 from time_machine import TimeMachineFixture
 
-from sanea.core.services.client_activity import store_activity_batch
 from sanea.core.models import Computer, User
+from sanea.core.services.client_activity import store_activity_batch
+
 
 def test_statistics_filters_and_renders_received_activity(
     request_client: Callable[..., Client],

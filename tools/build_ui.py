@@ -8,6 +8,7 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 from typing import TypedDict
 from urllib.request import urlopen
 
+
 class Asset(TypedDict):
     url: str
     sha256: str

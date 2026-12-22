@@ -8,6 +8,7 @@ import pytest
 
 from sanea.core.models import Account, Computer, Person
 
+
 @pytest.fixture
 def activity_filter_payload(datafix_read: Callable[[str], str]) -> dict[str, Any]:
     """Load representative activity-filter records."""

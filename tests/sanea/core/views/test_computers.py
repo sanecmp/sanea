@@ -1,18 +1,19 @@
 """Tests for the registered computers interface."""
 
-from urllib.parse import urlencode
-from importlib import import_module
 from collections.abc import Callable
+from importlib import import_module
+from urllib.parse import urlencode
 
-from time_machine import TimeMachineFixture
 import pytest
+from django.test import Client
 from django.utils import timezone
 from django.utils.html import escape
-from django.test import Client
 from etc.templatetags.etc_misc import staticv
+from time_machine import TimeMachineFixture
 
 from sanea.core.models import ClientCommand, Computer, User
 from sanea.core.services.registration_window import RegistrationWindow
+
 
 @pytest.fixture
 def registration_window_state(monkeypatch: pytest.MonkeyPatch) -> tuple[RegistrationWindow, list[float]]:
@@ -152,9 +153,10 @@ def test_computer_details_are_loaded_through_siteajax(
     assert "IP address</label>" in groups[1]
     assert computer_record.certificate_fingerprint in groups[3]
 
-@pytest.mark.parametrize("status, label", [("allowed", "Synchronization allowed"), ("pending", "Pending")])
+@pytest.mark.parametrize(("status", "label"), [("allowed", "Synchronization allowed"), ("pending", "Pending")])
 def test_computer_readonly_details_escape_reported_text_and_show_pending_access(
-    request_client: Callable[..., Client], user_create: Callable[..., User], computer_record: Computer, status: str, label: str,
+    request_client: Callable[..., Client], user_create: Callable[..., User], computer_record: Computer,
+    status: str, label: str,
     url_computers: str,
 ) -> None:
     computer_record.name = "<img src=x onerror=alert(1)>"

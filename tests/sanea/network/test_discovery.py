@@ -1,12 +1,16 @@
 """Tests for UDP discovery behavior with a substituted transport."""
 
 from collections import deque
-from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 import pytest
 
 from sanea.network import discovery
 from sanea.network.discovery import DISCOVERY_REQUEST, REGISTRATION_REQUEST, DiscoveryServer
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
 
 class DatagramSocket:
     def __init__(self, requests: list[bytes | OSError]) -> None:
@@ -125,9 +129,12 @@ def test_discovery_closes_socket_after_transport_error(
     if failure == "send":
         transport.send_error = error
 
-    with pytest.raises(OSError, match="synthetic UDP failure"):
+    def run() -> None:
         server.prepare()
         server.serve()
+
+    with pytest.raises(OSError, match="synthetic UDP failure"):
+        run()
 
     assert transport.closed
 

@@ -1,14 +1,19 @@
 """Editable weekly schedules shared by local accounts."""
 
+from typing import ClassVar
+
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import F, Q
 from django.utils.translation import gettext_lazy as _
-from sanelib.protocol.schedule import AppLimit as ClientAppLimit, Interval as ClientInterval, Schedule as ClientSchedule
+from sanelib.protocol.schedule import AppLimit as ClientAppLimit
+from sanelib.protocol.schedule import Interval as ClientInterval
+from sanelib.protocol.schedule import Schedule as ClientSchedule
 
 from .base import TimestampedModel
 from .validation import NON_NEGATIVE
+
 
 class Schedule(TimestampedModel):
     """A weekly schedule whose accounts keep independent usage counters."""
@@ -68,7 +73,7 @@ class Interval(TimestampedModel):
         verbose_name = _("Interval")
         verbose_name_plural = _("Intervals")
         ordering = ("schedule_id", "weekdays", "since", "pk")
-        constraints = [
+        constraints: ClassVar[list] = [
             models.CheckConstraint(
                 condition=Q(weekdays__gte=1, weekdays__lte=127),
                 name="core_interval_weekdays_valid",
@@ -149,7 +154,7 @@ class AppLimit(TimestampedModel):
         verbose_name = _("Application limit")
         verbose_name_plural = _("Application limits")
         ordering = ("interval_id", "application_id")
-        constraints = [
+        constraints: ClassVar[list] = [
             models.UniqueConstraint(
                 fields=("interval", "application"),
                 name="core_app_limit_interval_application_unique",

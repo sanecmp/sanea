@@ -11,10 +11,21 @@ from django.urls import reverse
 from sanelib.protocol import ActivityBatch
 
 from sanea.core.forms.account_limits import AccountLimitsForm
-from sanea.core.services.client_activity import store_activity_batch
 from sanea.core.models import (
-    Account, AppLimit, Application, ApplicationRun, Computer, ComputerConfig, DetectionRule, Interval, Person, Schedule, User,
+    Account,
+    Application,
+    ApplicationRun,
+    AppLimit,
+    Computer,
+    ComputerConfig,
+    DetectionRule,
+    Interval,
+    Person,
+    Schedule,
+    User,
 )
+from sanea.core.services.client_activity import store_activity_batch
+
 
 @pytest.fixture
 def limits_card_account(computer_record: Computer, person_record: Person, schedule_record: Schedule) -> Account:
@@ -110,7 +121,8 @@ def test_get_preserves_schedule_and_scopes_suggestions(
     assert "desktop:org.example.Sibling" not in content
     data = read_account_draft(response)
     assert data == AccountLimitsForm(account=account).draft
-    assert data["version"] and data["shared"]
+    assert data["version"]
+    assert data["shared"]
     interval, = data["intervals"]
     assert interval["id"] == f"{account.schedule.intervals.get().pk}"
     assert interval["apps"][0]["id"] == f"{Application.objects.get().pk}"
@@ -133,7 +145,7 @@ def test_empty_schedule_shows_no_confirmation_until_unsafe_save(
     assert "\"intervals\": []" in content
     assert read_limits_state() == before
 
-@pytest.mark.parametrize("mode, duration", [("disabled", 7200), ("observe", 59), ("restrict", 1)])
+@pytest.mark.parametrize(("mode", "duration"), [("disabled", 7200), ("observe", 59), ("restrict", 1)])
 def test_mode_change_preserves_shared_schedule(
     editor: Client, limits_card_account: Account, mode: str, duration: int, url_account_limits: Callable[[int], str],
 ) -> None:
@@ -235,7 +247,9 @@ def test_reuse_catalogue_rules_on_another_computer_without_overwriting_newer_edi
 
     def choose_browser() -> dict:
         content = editor.get(url).content.decode()
-        catalogue = json.loads(content.split("id=\"app-catalogue\" type=\"application/json\">")[1].split("</script>")[0])
+        catalogue = json.loads(
+            content.split("id=\"app-catalogue\" type=\"application/json\">")[1].split("</script>")[0],
+        )
         entry, = catalogue["entries"]
         row["apps"] = [{**entry, "max_time": "15"}]
         return {**data, "catalogue_version": catalogue["version"], "intervals": json.dumps([row])}
@@ -298,7 +312,7 @@ def test_invalid_row_preserves_every_setting_and_configuration(
     assert read_limits_state() == before
 
 @pytest.mark.parametrize(
-    "updates, status",
+    ("updates", "status"),
     [
         pytest.param({"intervals": ""}, 400, id="missing-draft"),
         pytest.param({"intervals": "[]"}, 400, id="empty-restrictions"),
@@ -340,7 +354,7 @@ def test_reject_foreign_interval_or_mismatched_application(
     assert editor.post(url, data).status_code == 400
     assert read_limits_state() == before
 
-@pytest.mark.parametrize("second_since, valid", [("18:00", False), ("19:00", True)], ids=["overlap", "touching"])
+@pytest.mark.parametrize(("second_since", "valid"), [("18:00", False), ("19:00", True)], ids=["overlap", "touching"])
 def test_validate_final_intervals_before_publication(
     editor: Client, limits_card_account: Account, second_since: str, valid: bool,
     url_account_limits: Callable[[int], str],
@@ -407,10 +421,12 @@ def test_create_without_accounts_then_attach_from_account_card(
     assert editor.post(url_new_schedule, {**payload, "name": "holidays"}).status_code == 400
     schedule = Schedule.objects.get()
     assert schedule.name == "Holidays"
-    assert not schedule.accounts.exists() and not ComputerConfig.objects.exists()
+    assert not schedule.accounts.exists()
+    assert not ComputerConfig.objects.exists()
     url = url_edit_schedule(schedule.pk)
     fragment = editor.get(people, HTTP_HX_REQUEST="true", HTTP_HX_TRIGGER="schedules-open").content.decode()
-    assert url in fragment and "Not assigned to anyone" in fragment
+    assert url in fragment
+    assert "Not assigned to anyone" in fragment
 
     computer = Computer.objects.create(hostname="home", status="allowed")
     account = computer.accounts.create(uid=1001, login="home")
@@ -426,7 +442,8 @@ def test_create_without_accounts_then_attach_from_account_card(
 
     account.refresh_from_db()
     assert response.status_code == 302
-    assert account.mode == "restrict" and account.schedule == schedule
+    assert account.mode == "restrict"
+    assert account.schedule == schedule
     assert Schedule.objects.count() == 1
 
 def test_batch_assign_edit_and_remove_limits(
@@ -464,11 +481,13 @@ def test_batch_assign_edit_and_remove_limits(
 
     for account in (first, second):
         account.refresh_from_db()
-        assert account.mode == "observe" and account.schedule is None
+        assert account.mode == "observe"
+        assert account.schedule is None
         assert not account.computer.current_config.decode().schedules
 
     suspended.refresh_from_db()
-    assert suspended.mode == "disabled" and suspended.schedule == schedule_record
+    assert suspended.mode == "disabled"
+    assert suspended.schedule == schedule_record
 
 def test_assignment_rejects_partial_or_stale_selection(
     editor: Client, url_schedule: str, limits_card_account: Account,

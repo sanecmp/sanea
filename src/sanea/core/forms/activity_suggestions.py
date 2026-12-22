@@ -7,6 +7,7 @@ from django.db.models.functions import Length
 
 from ..models import ApplicationRun, DetectionRule
 
+
 @dataclass(frozen=True, slots=True)
 class RecognitionSuggestion:
     """A recognition value with an optional application name for display."""

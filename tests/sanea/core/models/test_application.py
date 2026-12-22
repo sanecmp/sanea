@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 
 from sanea.core.models import Application, DetectionRule, MatchType
 
+
 def test_catalogue_identity_survives_renaming_and_editing_alternatives() -> None:
     application = Application.objects.create(name="Browser")
     application.detections.create(app_id="desktop:browser")

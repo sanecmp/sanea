@@ -42,7 +42,7 @@ class DiscoveryServer:
             raise
 
         self._socket = udp_socket
-        setattr(self, "bind_addr", udp_socket.getsockname())
+        self.bind_addr = udp_socket.getsockname()
 
     def serve(self) -> None:
         """Receive discovery probes until shutdown is requested."""
@@ -67,7 +67,7 @@ class DiscoveryServer:
 
         finally:
             udp_socket.close()
-            setattr(self, "_socket", None)
+            self._socket = None
 
     def stop(self) -> None:
         """Ask the listener to stop after its current receive timeout."""

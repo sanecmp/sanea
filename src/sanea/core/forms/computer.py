@@ -1,5 +1,6 @@
 """Form for managing one registered computer."""
 
+from typing import ClassVar
 from zoneinfo import available_timezones
 
 from django import forms
@@ -8,6 +9,7 @@ from siteforms.composers.base import FORM
 
 from ..models import Computer, ComputerStatus
 from .base import GridModelForm
+
 
 def _get_timezone_choices() -> tuple[tuple[str, str], ...]:
     return tuple((name, name) for name in sorted(available_timezones()))
@@ -30,7 +32,7 @@ class ComputerForm(GridModelForm):
     )
 
     class Composer(GridModelForm.Composer):
-        layout = {FORM: {"computer": [
+        layout: ClassVar[dict] = {FORM: {"computer": [
             ("name", "status"), "timezone", ("sync_interval", "discovery_interval"),
             ("walk_interval", "save_interval", "min_prc_duration"),
         ]}}
@@ -47,7 +49,7 @@ class ComputerForm(GridModelForm):
             "save_interval",
             "min_prc_duration",
         )
-        labels = {
+        labels: ClassVar[dict] = {
             "sync_interval": _("Sync interval, sec"),
             "discovery_interval": _("Discovery interval, sec"),
             "walk_interval": _("Scan interval, sec"),

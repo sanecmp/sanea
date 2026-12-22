@@ -6,13 +6,33 @@ from uuid import UUID
 from django.db import transaction
 from django.db.models import prefetch_related_objects
 from sanelib.protocol import (
-    ActivityBatch, ActivityLookup, ActivityLookupResult, ActivityReceipt, ActivityRecord, ActivityResult,
-    Actor, ApplicationIdentity, ApplicationSnapshot, EnforcementFailure, ObservationSource, RecoveryNotice,
-    RunSnapshot, SessionSnapshot, can_extend_history,
+    ActivityBatch,
+    ActivityLookup,
+    ActivityLookupResult,
+    ActivityReceipt,
+    ActivityRecord,
+    ActivityResult,
+    Actor,
+    ApplicationIdentity,
+    ApplicationSnapshot,
+    EnforcementFailure,
+    ObservationSource,
+    RecoveryNotice,
+    RunSnapshot,
+    SessionSnapshot,
+    can_extend_history,
 )
 
 from ...exceptions import ClientAccessError
-from ..models import Account, AccountMode, ActivityIssue, ActivitySession, ApplicationRun, ApplicationSegment, SessionSegment
+from ..models import (
+    Account,
+    AccountMode,
+    ActivityIssue,
+    ActivitySession,
+    ApplicationRun,
+    ApplicationSegment,
+    SessionSegment,
+)
 
 type StoredRun = ActivitySession | ApplicationRun
 type StoredRecord = StoredRun | ActivityIssue
@@ -56,20 +76,21 @@ def _can_replace(run: StoredRun, record: RunSnapshot) -> bool:
         or run.prc_name != record.prc_name
         or run.exe != record.exe
         or run.observed_via != record.observed_via
-        or run.app_id is not None and (not record.application or run.app_id != record.application.ident)
+        or (run.app_id is not None and (not record.application or run.app_id != record.application.ident))
     ):
         return False
 
     history = sorted(run.segments.all(), key=lambda segment: segment.extendable)
     return can_extend_history(
-        tuple((segment.started, segment.ended) for segment in history), record.segments, finished=run.finished is not None,
+        tuple((segment.started, segment.ended) for segment in history),
+        record.segments, finished=run.finished is not None,
     )
 
 def _build_run(account: Account, record: RunSnapshot, digest: str) -> StoredRun:
-    fields = dict(
-        account=account, ident=record.ident, revision=record.revision, started=record.started,
-        observed_at=record.observed_at, finished=record.finished, actor=record.actor, digest=digest,
-    )
+    fields = {
+        "account": account, "ident": record.ident, "revision": record.revision, "started": record.started,
+        "observed_at": record.observed_at, "finished": record.finished, "actor": record.actor, "digest": digest,
+    }
 
     if isinstance(record, SessionSnapshot):
         return ActivitySession(**fields, sess_ident=record.sess_ident)
@@ -119,7 +140,8 @@ def _save_runs(
     )
     segment_model.objects.bulk_create(
         segment_model(
-            run_id=run.pk, started=start, ended=end, extendable=record.finished is None and index == len(record.segments),
+            run_id=run.pk, started=start, ended=end,
+            extendable=record.finished is None and index == len(record.segments),
         )
         for run, record in changes
         for index, (start, end) in enumerate(record.segments, 1)
@@ -212,11 +234,11 @@ def lookup_activity(account: Account, request: ActivityLookup) -> ActivityLookup
     if run is None:
         return ActivityLookupResult(ident=request.ident, record=None)
 
-    fields = dict(
-        ident=run.ident, revision=run.revision, started=run.started, finished=run.finished,
-        observed_at=run.observed_at, actor=Actor(run.actor) if run.actor else None,
-        segments=tuple(run.segments.order_by("pk").values_list("started", "ended")),
-    )
+    fields = {
+        "ident": run.ident, "revision": run.revision, "started": run.started, "finished": run.finished,
+        "observed_at": run.observed_at, "actor": Actor(run.actor) if run.actor else None,
+        "segments": tuple(run.segments.order_by("pk").values_list("started", "ended")),
+    }
 
     if isinstance(run, ActivitySession):
         record = SessionSnapshot(**fields, sess_ident=run.sess_ident)

@@ -2,6 +2,7 @@
 
 from pathlib import PurePosixPath
 
+
 def is_desktop_component(prc_name: str | None, exe: str | None, app_id: str | None) -> bool:
     """Recognize GNOME's shell, X11 frames and DING, not arbitrary GJS scripts."""
 

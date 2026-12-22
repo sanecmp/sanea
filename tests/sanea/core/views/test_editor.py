@@ -10,6 +10,7 @@ from sanelib.protocol import RunSnapshot
 
 from sanea.core.models import Application, ApplicationRun, Computer, ComputerConfig, Person, Schedule, User
 
+
 @pytest.mark.parametrize("ajax", [False, True], ids=["ordinary", "ajax"])
 def test_profile_editor_keeps_form_actions_and_dialog_controls(
     request_client: Callable[..., Client], user_create: Callable[..., User], person_record: Person, ajax: bool,
@@ -54,14 +55,17 @@ def test_attach_then_edit_shared_schedule_across_timezones(
 
     assert client.post(url, {**payload, "source_version": "outdated"}).status_code == 409
     account.refresh_from_db()
-    assert account.schedule_id is None and account.mode == "observe"
+    assert account.schedule_id is None
+    assert account.mode == "observe"
     assert client.post(url, payload).status_code == 302
     account.refresh_from_db()
     remote.refresh_from_db()
     assert account.schedule_id == owner.schedule_id
-    assert remote.current_config_id == previous.pk and Schedule.objects.count() == 1
+    assert remote.current_config_id == previous.pk
+    assert Schedule.objects.count() == 1
     draft = read_account_draft(client.get(url))
-    assert draft["shared"] and len(draft["recipients"]) == 2
+    assert draft["shared"]
+    assert len(draft["recipients"]) == 2
     assert set(draft["zones"]) == {computer_record.timezone, remote.timezone}
     interval, = draft["intervals"]
     interval.update(till="24:00", weekdays=127)
@@ -79,8 +83,11 @@ def test_attach_then_edit_shared_schedule_across_timezones(
         schedule, = config.schedules
         assert schedule.ident == schedule_record.pk
         row, = schedule.intervals
-        assert row.ident == int(interval["id"]) and row.till == 1440 and row.weekdays == tuple(range(7))
-        assert row.apps[0].max_launches == 0 and row.apps[0].max_time is None
+        assert row.ident == int(interval["id"])
+        assert row.till == 1440
+        assert row.weekdays == tuple(range(7))
+        assert row.apps[0].max_launches == 0
+        assert row.apps[0].max_time is None
 
 def test_shared_schedule_publication_rolls_back_if_second_snapshot_fails(
     request_client: Callable[..., Client], user_create: Callable[..., User], computer_record: Computer,
@@ -114,7 +121,7 @@ def test_shared_schedule_publication_rolls_back_if_second_snapshot_fails(
     assert client.post(url, payload).status_code == 302
     assert schedule_record.intervals.get().apps.get().max_time == 900
 
-@pytest.mark.parametrize("scope, other_duration", [("all", 900), ("copy", 3600)])
+@pytest.mark.parametrize(("scope", "other_duration"), [("all", 900), ("copy", 3600)])
 def test_detection_changes_remain_global_when_the_schedule_is_copied(
     request_client: Callable[..., Client], user_create: Callable[..., User], computer_record: Computer,
     schedule_record: Schedule, scope: str, other_duration: int,
@@ -154,12 +161,14 @@ def test_detection_changes_remain_global_when_the_schedule_is_copied(
         browser, = config.applications
         assert browser.ident == application.pk
         process, lesson = browser.detections
-        assert process.prc_name == "browser" and process.prc_name_match == "exact"
+        assert process.prc_name == "browser"
+        assert process.prc_name_match == "exact"
         assert (lesson.exe, lesson.exe_match, lesson.wnd_title, lesson.wnd_title_match) == (
             "/browser/", "contains", "^Lesson", "regex",
         )
         limit, = config.schedules[0].intervals[0].apps
-        assert limit.application == browser.ident and limit.max_time == duration
+        assert limit.application == browser.ident
+        assert limit.max_time == duration
 
 @pytest.mark.parametrize(("enabled", "seconds", "launches", "reason"), [
     (False, 600, 0, "paused"), (True, 600, 0, "blocked"), (True, 0, 5, "blocked"), (True, 90, None, "seconds"),
@@ -175,7 +184,9 @@ def test_quick_limit_does_not_override_complex_quotas(
     account.save()
     interval = schedule_record.intervals.get()
     interval.apps.update(enabled=enabled, max_time=seconds, max_launches=launches)
-    activity_run_create(account, kind="application", started=1_790_842_381, finished=None, duration=60, prc_name="browser")
+    activity_run_create(
+        account, kind="application", started=1_790_842_381, finished=None, duration=60, prc_name="browser",
+    )
     run = ApplicationRun.objects.get(account=account)
     url = url_quick_limit(account.pk, run.pk)
     draft = client.get(url).json()
@@ -188,7 +199,8 @@ def test_quick_limit_does_not_override_complex_quotas(
     })
 
     assert reason in message
-    assert response.status_code == 400 and response.json()["error"] == message
+    assert response.status_code == 400
+    assert response.json()["error"] == message
     quota = interval.apps.get()
     assert (quota.enabled, quota.max_time, quota.max_launches) == (enabled, seconds, launches)
     assert not computer_record.configs.exists()
@@ -218,7 +230,9 @@ def test_quick_limit_publishes_global_rules_but_only_changes_the_selected_budget
     separate.intervals.create(weekdays=127, since=0, till=1440).apps.create(application=browser, max_time=600)
     other.accounts.create(uid=account.uid, login="home", mode="restrict", schedule=separate)
     other_before = other.materialize_config().decode()
-    activity_run_create(account, kind="application", started=1_790_842_381, finished=None, duration=60, prc_name="browser")
+    activity_run_create(
+        account, kind="application", started=1_790_842_381, finished=None, duration=60, prc_name="browser",
+    )
     run = ApplicationRun.objects.get(account=account)
     url = url_quick_limit(account.pk, run.pk)
     draft = client.get(url).json()
@@ -231,7 +245,8 @@ def test_quick_limit_publishes_global_rules_but_only_changes_the_selected_budget
         "minutes": "45", "detections": json.dumps(candidate["detections"]),
     })
 
-    assert response.status_code == 200 and response.json()["ok"]
+    assert response.status_code == 200
+    assert response.json()["ok"]
     computer_record.refresh_from_db()
     other.refresh_from_db()
     local = computer_record.current_config.decode()
@@ -241,7 +256,9 @@ def test_quick_limit_publishes_global_rules_but_only_changes_the_selected_budget
     assert remote.get_application(browser.pk).detections[1].app_id == "flatpak:org.example.Browser"
     updated, untouched = local.schedules[0].intervals
     assert untouched == weekend_before
-    assert updated.ident == selected.pk and updated.max_sessions == 3 and updated.break_duration == 7200
+    assert updated.ident == selected.pk
+    assert updated.max_sessions == 3
+    assert updated.break_duration == 7200
     changed, retained = updated.apps
     assert (changed.application, changed.max_time, changed.max_launches) == (browser.pk, 2700, 3)
     assert retained == unchanged

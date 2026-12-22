@@ -14,6 +14,7 @@ from .choices import CommandStatus, ComputerStatus
 from .client_command import ClientCommand
 from .computer import Computer
 
+
 @dataclass(frozen=True, slots=True)
 class UpdateActivationResult:
     """Result of activating one global sanex update campaign."""
@@ -79,7 +80,9 @@ class GlobalUpdate(TimestampedModel):
             .filter(status=ComputerStatus.ALLOWED)
             .order_by("pk")
         )
-        commands = [update.build_command(computer) for computer in computers if not payload.matches_version(computer.version)]
+        commands = [
+            update.build_command(computer) for computer in computers if not payload.matches_version(computer.version)
+        ]
         ClientCommand.objects.bulk_create(commands)
         return UpdateActivationResult(update=update, created=len(commands))
 

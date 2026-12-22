@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sanecmp-sanea"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Parent application for child computer digital wellbeing"
 readme = "README.md"
 license = "BSD-3-Clause"
@@ -21,7 +21,7 @@ dependencies = [
     "Django>=6.1.4,<6.2",
     "envbox>=2.1,<3",
     "pydantic>=2.13,<3",
-    "sanecmp-sanelib>=0.1,<0.2",
+    "sanecmp-sanelib>=0.2,<1",
     "upmyapp-client>=0.2,<0.3",
     "whitenoise>=6.12,<7",
 ]
@@ -50,6 +50,9 @@ addopts = "--import-mode=importlib"
 
 [tool.makeapp.tests]
 workflow_github = ".github/workflows/sanea.yml"
+
+[tool.hatch.version]
+path = "src/sanea/__init__.py"
 
 [tool.hatch.build.targets.sdist]
 include = ["/uma", "/src/sanea", "/pyproject.toml", "/README.md", "/LICENSE"]

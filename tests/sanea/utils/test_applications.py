@@ -4,6 +4,7 @@ import pytest
 
 from sanea.utils.applications import is_desktop_component
 
+
 @pytest.mark.parametrize(("prc_name", "exe", "app_id", "expected"), [
     ("mutter-x11-fram", "/usr/libexec/mutter-x11-frames", None, True),
     ("other-name", "/usr/libexec/mutter-x11-frames", None, True),

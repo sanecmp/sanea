@@ -6,12 +6,19 @@ from uuid import uuid4
 import pytest
 from django.test import Client
 from sanelib.protocol import (
-    MAX_ACTIVITY_PACKET_SIZE, ActivityBatch, ActivityLookup, SessionSnapshot, encode_activity_batch,
-    encode_activity_lookup, parse_activity_lookup_result, parse_activity_receipt,
+    MAX_ACTIVITY_PACKET_SIZE,
+    ActivityBatch,
+    ActivityLookup,
+    SessionSnapshot,
+    encode_activity_batch,
+    encode_activity_lookup,
+    parse_activity_lookup_result,
+    parse_activity_receipt,
 )
 
 from sanea.core.client import VERIFIED_CERTIFICATE_FINGERPRINT_META
 from sanea.core.models import ActivitySession, Computer
+
 
 def test_upload_repeat_and_lookup(
     request_client: Callable[..., Client], computer_record: Computer, url_client_activity: str,
@@ -22,7 +29,9 @@ def test_upload_repeat_and_lookup(
         VERIFIED_CERTIFICATE_FINGERPRINT_META: computer_record.certificate_fingerprint,
         "REMOTE_ADDR": "192.168.1.79",
     }
-    run = SessionSnapshot(ident=uuid4(), revision=7, started=100, observed_at=200, segments=((100, 200),), sess_ident="3")
+    run = SessionSnapshot(
+        ident=uuid4(), revision=7, started=100, observed_at=200, segments=((100, 200),), sess_ident="3",
+    )
     batch = ActivityBatch(records=(run,))
     lookup = ActivityLookup(ident=run.ident)
 
@@ -54,7 +63,9 @@ def test_reject_invalid_or_disallowed_uploads(
     request_client: Callable[..., Client], computer_record: Computer, url_client_activity: str,
     change: str, expected_status: int,
 ) -> None:
-    run = SessionSnapshot(ident=uuid4(), revision=1, started=100, observed_at=120, segments=((100, 120),), sess_ident="3")
+    run = SessionSnapshot(
+        ident=uuid4(), revision=1, started=100, observed_at=120, segments=((100, 120),), sess_ident="3",
+    )
     content = encode_activity_batch(ActivityBatch(records=(run,)))
     fingerprint = computer_record.certificate_fingerprint
     headers = {VERIFIED_CERTIFICATE_FINGERPRINT_META: fingerprint}
@@ -82,7 +93,8 @@ def test_reject_invalid_or_disallowed_uploads(
         content = b"x" * (MAX_ACTIVITY_PACKET_SIZE + 1)
 
     response = request_client().post(
-        url_client_activity, content, content_type="text/plain" if change == "content_type" else "application/json", **headers,
+        url_client_activity, content,
+        content_type="text/plain" if change == "content_type" else "application/json", **headers,
     )
 
     assert response.status_code == expected_status

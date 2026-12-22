@@ -3,11 +3,12 @@
 from collections.abc import Callable
 
 import pytest
-from django.urls import reverse
 from django.test import Client
+from django.urls import reverse
 from etc.templatetags.etc_misc import staticv
 
 from sanea.core.models import Computer, User
+
 
 def test_sign_in_uses_sitegate_form(
     request_client: Callable[..., Client], url_sign_in: str, url_admin_index: str,
@@ -44,7 +45,7 @@ def test_sign_in_uses_browser_language(
     assert f">{title}</h1>" in content
     assert f"{username} / " in content
 
-@pytest.mark.parametrize("destination, route", [
+@pytest.mark.parametrize(("destination", "route"), [
     ("", "core:dashboard"),
     (reverse("core:people"), "core:people"),
     ("https://example.org/", "core:dashboard"),

@@ -8,6 +8,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.http import HttpRequest, HttpResponse
 
+
 def management_required(view: Callable[..., HttpResponse]) -> Callable[..., HttpResponse]:
     """Allow browser management only to staff members and superusers."""
 

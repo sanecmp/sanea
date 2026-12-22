@@ -6,11 +6,12 @@ from pathlib import Path
 import pytest
 from django.contrib.staticfiles import finders
 from django.templatetags.static import static
-from django.urls import resolve, reverse
 from django.test import Client
+from django.urls import resolve, reverse
 from pytest_djangoapp.fixtures.settings import SettingsProxy
 
 from sanea import urls
+
 
 @pytest.mark.parametrize("secure", [False, True], ids=["http", "https"])
 @pytest.mark.parametrize(

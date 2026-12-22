@@ -13,12 +13,14 @@ from sanelib.protocol import ActivityBatch
 from time_machine import TimeMachineFixture
 
 from sanea import __version__
-from sanea.core.models import Account, AppLimit, Application, Computer, Person, Schedule, User
+from sanea.core.models import Account, Application, AppLimit, Computer, Person, Schedule, User
 from sanea.core.services.client_activity import store_activity_batch
+
 
 def read_chart(content: str, identifier: str) -> dict[str, object]:
     """Read the serialized chart delivered to the browser."""
-    serialized = content.split(f"<script id=\"{identifier}\" type=\"application/json\">")[1].split("</script>")[0]
+    payload = content.split(f"<script id=\"{identifier}\" type=\"application/json\">")[1]
+    serialized = payload.split("</script>", maxsplit=1)[0]
     return json.loads(serialized)
 
 @pytest.mark.parametrize(
@@ -110,7 +112,9 @@ def test_dashboard_distinguishes_application_limits_on_the_same_weekdays(
     morning = schedule_record.intervals.create(weekdays=16, since=480, till=720)
     morning.apps.create(application=Application.objects.get(), max_time=900)
     started = int(datetime(2026, 3, 13, 9, tzinfo=UTC).timestamp())
-    activity_run_create(account, kind="application", started=started, finished=started + 60, duration=60, prc_name="browser")
+    activity_run_create(
+        account, kind="application", started=started, finished=started + 60, duration=60, prc_name="browser",
+    )
 
     with timezone.override(UTC):
         content = client.get(url_dashboard, {"day": "2026-03-13"}).content.decode()
@@ -141,7 +145,8 @@ def test_long_application_list_keeps_five_largest_durations_and_links_all_runs(
 
     assert "All applications (6)" in preview
     assert preview.count("data-quick-limit=") == 5
-    assert "app-1" not in preview and preview.index("app-6") < preview.index("app-2")
+    assert "app-1" not in preview
+    assert preview.index("app-6") < preview.index("app-2")
     assert full.count("data-quick-limit=") == 6
     run = account.applicationrun_set.get(prc_name="app-1")
     assert url_quick_limit(account.pk, run.pk) in full
@@ -157,7 +162,9 @@ def test_first_quick_limit_is_explicit_atomic_and_repeatable(
     client = request_client(user=user_create(attributes={"is_staff": True}))
     draft = client.get(url).json()
     application, = draft["applications"]
-    assert draft["daily"] and draft["mode"] == "observe" and not draft["schedule_name"]
+    assert draft["daily"]
+    assert draft["mode"] == "observe"
+    assert not draft["schedule_name"]
     payload = {
         "version": draft["version"], "interval": "", "application": "", "minutes": "30",
         "detections": json.dumps(application["detections"]),
@@ -170,15 +177,19 @@ def test_first_quick_limit_is_explicit_atomic_and_repeatable(
     ):
         assert client.post(url, {**payload, **update}).status_code == 400
 
-    assert not Schedule.objects.exists() and not Application.objects.exists()
+    assert not Schedule.objects.exists()
+    assert not Application.objects.exists()
     assert client.post(url, payload).json() == {"ok": True}
     account.refresh_from_db()
     assert account.mode == "restrict"
     interval = account.schedule.intervals.get()
     assert (interval.weekdays, interval.since, interval.till) == (127, 0, 1440)
-    assert interval.max_sessions is None and interval.max_duration is None and interval.break_duration == 0
+    assert interval.max_sessions is None
+    assert interval.max_duration is None
+    assert interval.break_duration == 0
     quota = interval.apps.get()
-    assert quota.max_time == 1800 and quota.max_launches is None
+    assert quota.max_time == 1800
+    assert quota.max_launches is None
     assert quota.application.detections.get().prc_name == run.prc_name
     assert client.post(url, payload).status_code == 409
 
@@ -200,7 +211,9 @@ def test_quick_limit_requires_full_match_and_unambiguous_selection(
     client = request_client(user=user_create(attributes={"is_staff": True}))
     url = url_quick_limit(account.pk, run.pk)
     browser = Application.objects.get()
-    browser.detections.create(prc_name=run.prc_name, prc_name_match="exact", wnd_title="Lesson", wnd_title_match="exact")
+    browser.detections.create(
+        prc_name=run.prc_name, prc_name_match="exact", wnd_title="Lesson", wnd_title_match="exact",
+    )
     browser.detections.create(prc_name=run.prc_name, prc_name_match="exact", exe="/other", exe_match="exact")
     assert client.get(url).json()["applications"][0]["id"] == ""
 
@@ -208,7 +221,8 @@ def test_quick_limit_requires_full_match_and_unambiguous_selection(
     other = Application.objects.create(name=browser.name)
     other.detections.create(exe=run.exe, exe_match="exact")
     draft = client.get(url).json()
-    assert not draft["daily"] and draft["mode"] == "observe"
+    assert not draft["daily"]
+    assert draft["mode"] == "observe"
     assert {item["id"] for item in draft["applications"]} == {f"{browser.pk}", f"{other.pk}"}
     interval = schedule_record.intervals.get()
     chosen = next(item for item in draft["applications"] if item["id"] == f"{other.pk}")
@@ -219,7 +233,8 @@ def test_quick_limit_requires_full_match_and_unambiguous_selection(
     assert client.post(url, payload).status_code == 400
     assert client.post(url, {**payload, "application": chosen["id"]}).json() == {"ok": True}
     account.refresh_from_db()
-    assert account.schedule == schedule_record and account.mode == "restrict"
+    assert account.schedule == schedule_record
+    assert account.mode == "restrict"
     assert interval.apps.get(application=browser).max_time == 3600
     assert interval.apps.get(application=other).max_time == 2700
 

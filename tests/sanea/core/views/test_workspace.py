@@ -12,6 +12,7 @@ from sanelib.protocol import ActivityBatch
 from sanea.core.models import Computer, Person, PrcExclusion, Schedule, User
 from sanea.core.services.client_activity import store_activity_batch
 
+
 @pytest.mark.parametrize("route", ["assign_user", "save_exclusions"])
 def test_workspace_edits_require_staff_and_post(
     request_client: Callable[..., Client], user_create: Callable[..., User], route: str,
@@ -106,6 +107,7 @@ def test_application_shortcut_does_not_cross_account_boundaries(
     own = client.get(url_quick_limit(account.pk, launch.pk))
     unrelated = client.get(url_quick_limit(other.pk, launch.pk))
 
-    assert own.status_code == 200 and "yandex_browser" in own.content.decode()
+    assert own.status_code == 200
+    assert "yandex_browser" in own.content.decode()
     assert f"href=\"{reverse("core:dashboard", query={"period": "7-days"})}\"" in card
     assert unrelated.status_code == 404

@@ -1,14 +1,15 @@
 """Tests for people management."""
 
-from urllib.parse import urlencode
-from typing import Any
 from collections.abc import Callable
+from typing import Any
+from urllib.parse import urlencode
 
 import pytest
 from django.http import HttpResponse
 from django.test import Client
 
 from sanea.core.models import Computer, Person, Schedule, User
+
 
 def test_people_requires_management_user(
     request_client: Callable[..., Client], user_create: Callable[..., User], url_sign_in: str, url_people: str,

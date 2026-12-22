@@ -6,6 +6,7 @@ from django.utils.translation import gettext_lazy as _
 from ..models import ClientCommand, CommandStatus, Computer
 from .base import SaneaForm
 
+
 class CommandFilterForm(SaneaForm):
     """Select the computer, type and state shown in command history."""
 

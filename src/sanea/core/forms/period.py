@@ -9,6 +9,7 @@ from django.utils.translation import gettext_lazy as _
 
 from .base import SaneaForm
 
+
 class PeriodFilterForm(SaneaForm):
     """Accept a preset period or an explicit local date."""
 

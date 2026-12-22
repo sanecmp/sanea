@@ -16,6 +16,7 @@ from ...utils.pki import PkiStore
 from ..models import Computer, ComputerConfig, ComputerStatus
 from .registration_window import RegistrationWindow
 
+
 @dataclass(frozen=True)
 class ClientRegistrationResult:
     """Certificate material returned for an accepted or repeated CSR."""

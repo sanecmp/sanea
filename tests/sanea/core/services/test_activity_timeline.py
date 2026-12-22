@@ -8,8 +8,9 @@ from sanelib.protocol import ActivityBatch
 
 from sanea.core.models import Account, ActivitySession, ApplicationRun, Computer, Person
 from sanea.core.services.activity_report import build_activity_report
-from sanea.core.services.client_activity import store_activity_batch
 from sanea.core.services.activity_timeline import build_usage_timeline
+from sanea.core.services.client_activity import store_activity_batch
+
 
 def test_timeline_uses_identity_even_when_display_name_or_helper_executable_changes(
     activity_run_create: Callable[..., None],
@@ -26,7 +27,9 @@ def test_timeline_uses_identity_even_when_display_name_or_helper_executable_chan
     editor, = timeline.account_applications[account.pk]
     assert (editor.name, editor.app_id, editor.duration) == ("Renamed editor", "desktop:org.example.Editor", 120)
 
-def test_timeline_combines_accounts_and_clips_completed_runs_to_the_window(activity_run_create: Callable[..., None]) -> None:
+def test_timeline_combines_accounts_and_clips_completed_runs_to_the_window(
+    activity_run_create: Callable[..., None],
+) -> None:
     since = 1_790_000_000
     till = since + 48 * 3_600
     person = Person.objects.create(name="Synthetic person")
@@ -101,7 +104,9 @@ def test_timeline_uses_known_intervals_instead_of_run_start_and_end_bounds(
 
     timeline = build_usage_timeline(Account.objects.all(), since, since + 7_200)
 
-    assert timeline.screen_time + sum(app.duration or 0 for app in timeline.account_applications.get(account.pk, ())) == expected
+    assert timeline.screen_time + sum(
+        app.duration or 0 for app in timeline.account_applications.get(account.pk, ())
+    ) == expected
 
 def test_timeline_returns_explicit_hours_without_activity() -> None:
     timeline = build_usage_timeline(Account.objects.none(), 1_790_000_000, 1_790_007_300)
@@ -143,10 +148,14 @@ def test_timeline_aligns_buckets_without_extending_the_usage_window(activity_run
 )
 def test_timeline_rejects_invalid_explicit_boundaries(boundaries: tuple[int, ...]) -> None:
 
-    with pytest.raises(ValueError, match="bucket boundaries must increase, contain since in the first interval and end at till"):
+    with pytest.raises(
+        ValueError, match="bucket boundaries must increase, contain since in the first interval and end at till",
+    ):
         build_usage_timeline(Account.objects.none(), 10_000, 20_000, bucket_boundaries=boundaries)
 
-def test_timeline_splits_at_explicit_boundaries_without_rescaling_time(activity_run_create: Callable[..., None]) -> None:
+def test_timeline_splits_at_explicit_boundaries_without_rescaling_time(
+    activity_run_create: Callable[..., None],
+) -> None:
     computer = Computer.objects.create(hostname="synthetic-calendar-days", status="allowed")
     account = Account.objects.create(computer=computer, uid=1001, mode="observe")
     activity_run_create(account, started=10_000, finished=25_000, duration=15_000)
@@ -164,7 +173,9 @@ def test_timeline_rejects_invalid_bounds(since: int, till: int) -> None:
     with pytest.raises(ValueError, match="require 0 <= since < till"):
         build_usage_timeline(Account.objects.none(), since, till)
 
-def test_timeline_can_group_longer_periods_without_losing_partial_intervals(activity_run_create: Callable[..., None]) -> None:
+def test_timeline_can_group_longer_periods_without_losing_partial_intervals(
+    activity_run_create: Callable[..., None],
+) -> None:
     since = 1_790_000_000
     computer = Computer.objects.create(hostname="synthetic-desktop", status="allowed")
     account = Account.objects.create(computer=computer, uid=1001, mode="observe")
@@ -222,7 +233,9 @@ def test_timeline_uses_the_most_complete_end_once_when_a_stale_state_replays_the
 
     timeline = build_usage_timeline(Account.objects.all(), 10_000, 17_200)
 
-    assert timeline.screen_time + sum(app.duration or 0 for app in timeline.account_applications.get(account.pk, ())) == 2_400
+    assert timeline.screen_time + sum(
+        app.duration or 0 for app in timeline.account_applications.get(account.pk, ())
+    ) == 2_400
     assert receipt.results[0].status == "stale"
 
 @pytest.mark.parametrize("bucket_seconds", [0, -1])

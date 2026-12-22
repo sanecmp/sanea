@@ -8,12 +8,18 @@ from zoneinfo import ZoneInfo
 import pytest
 from django.utils import timezone
 from sanelib.protocol import (
-    ActivityBatch, Actor, ApplicationIdentity, ApplicationSnapshot, ObservationSource, SessionSnapshot,
+    ActivityBatch,
+    Actor,
+    ApplicationIdentity,
+    ApplicationSnapshot,
+    ObservationSource,
+    SessionSnapshot,
 )
 
 from sanea.core.models import Account, ApplicationRun, Computer, Person
 from sanea.core.services.activity_report import build_activity_report
 from sanea.core.services.client_activity import store_activity_batch
+
 
 @pytest.fixture
 def report_account() -> Account:
@@ -65,8 +71,10 @@ def test_overnight_usage_and_late_completion(report_account: Account) -> None:
     assert later.session_count == 0
     before, = earlier.timeline.account_applications[report_account.pk]
     after, = later.timeline.account_applications[report_account.pk]
-    assert before.launches == 1 and before.last_used == midnight - 1
-    assert after.launches == 0 and after.last_used == midnight + 60
+    assert before.launches == 1
+    assert before.last_used == midnight - 1
+    assert after.launches == 0
+    assert after.last_used == midnight + 60
     assert after.duration == 60
 
     ended = session.model_copy(update={"revision": 2, "finished": upper, "actor": Actor.USER})
@@ -80,7 +88,9 @@ def test_parallel_devices_add_usage_but_do_not_add_application_time(report_accou
     person = Person.objects.create(name="Synthetic")
     report_account.person = person
     report_account.save()
-    other = Computer.objects.create(hostname="other", status="allowed").accounts.create(uid=1001, mode="observe", person=person)
+    other = Computer.objects.create(hostname="other", status="allowed").accounts.create(
+        uid=1001, mode="observe", person=person,
+    )
     started = int(datetime(2026, 10, 1, 12, tzinfo=UTC).timestamp())
 
     for account in (report_account, other):

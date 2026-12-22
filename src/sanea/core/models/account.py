@@ -1,14 +1,18 @@
 """Local operating-system account model."""
 
+from typing import ClassVar
+
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
-from sanelib.protocol import Account as ClientAccount, Mode
+from sanelib.protocol import Account as ClientAccount
+from sanelib.protocol import Mode
 
 from .base import TimestampedModel
 from .choices import AccountMode
 from .person import Person
 from .validation import NON_NEGATIVE
+
 
 class Account(TimestampedModel):
     """A local account identified by UID on one computer."""
@@ -59,7 +63,7 @@ class Account(TimestampedModel):
         verbose_name = _("Account")
         verbose_name_plural = _("Accounts")
         ordering = ("computer", "uid")
-        constraints = [
+        constraints: ClassVar[list] = [
             models.CheckConstraint(
                 condition=models.Q(mode__in=AccountMode.values)
                 & (~models.Q(mode=AccountMode.RESTRICT) | models.Q(schedule__isnull=False)),
@@ -92,7 +96,7 @@ class Account(TimestampedModel):
         is_present = self.present
 
         if not is_present:
-            setattr(self, "present", True)
+            self.present = True
             add_changed_field("present")
 
         if changed_fields:

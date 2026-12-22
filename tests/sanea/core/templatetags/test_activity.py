@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from sanea.core.templatetags.activity import activity_datetime, activity_duration
 
+
 @pytest.mark.parametrize(
     ("seconds", "expected"),
     [(None, "—"), (0, "0:00"), (-1, "0:00"), (61, "1:01"), (3661, "1:01:01")],

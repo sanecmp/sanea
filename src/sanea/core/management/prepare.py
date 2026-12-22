@@ -10,6 +10,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 from ..models import User
 
+
 class PrepareCommand(BaseCommand):
     """Prepare the database, static files and local host list for UMA."""
 

@@ -13,6 +13,7 @@ from cryptography.x509.oid import ExtendedKeyUsageOID
 from sanea.exceptions import PkiError, SaneaException
 from sanea.utils.pki import PkiStore
 
+
 def test_creates_complete_pki_once_and_secures_private_material(
     tmp_path: Path,
 ) -> None:

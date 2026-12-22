@@ -1,9 +1,12 @@
 """Reported enforcement failures and notices of lost or restored accounting state."""
 
+from typing import ClassVar
+
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from .base import TimestampedModel
+
 
 class ActivityIssue(TimestampedModel):
     """One immutable issue, independent of the lifetime of an application run."""
@@ -20,6 +23,6 @@ class ActivityIssue(TimestampedModel):
     class Meta:
         verbose_name = _("Activity issue")
         verbose_name_plural = _("Activity issues")
-        constraints = [
+        constraints: ClassVar[list] = [
             models.UniqueConstraint(fields=("account", "ident"), name="activityissue_account_ident"),
         ]

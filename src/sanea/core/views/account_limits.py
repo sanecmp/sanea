@@ -15,6 +15,7 @@ from ..models import Account, ApplicationRun, Person, PrcExclusion, Schedule
 from .access import management_required
 from .base import ManagedView
 
+
 class AccountLimitsView(ManagedView):
     """Edit a local account and publish explicitly scoped schedule changes."""
 

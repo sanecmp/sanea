@@ -3,7 +3,7 @@
 import json
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Self, TYPE_CHECKING
+from typing import TYPE_CHECKING, Self
 
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
@@ -177,8 +177,8 @@ class ClientCommand(TimestampedModel):
 
             return
 
-        setattr(self, "status", status)
-        setattr(self, "error", error)
+        self.status = status
+        self.error = error
         self.completed = completed
         self.full_clean()
         self.save(update_fields=("status", "error", "completed", "updated"))

@@ -8,6 +8,7 @@ from siteajax.decorators import ajax_dispatch
 
 from .access import management_required
 
+
 class ManagedView(ABC):
     """Build one protected Django view with optional siteajax handlers."""
 

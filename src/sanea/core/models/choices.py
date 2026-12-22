@@ -1,8 +1,12 @@
 """Choice enums shared by sanea domain models."""
 
 from django.db import models
-from django.utils.translation import gettext_lazy as _, pgettext_lazy
-from sanelib.protocol import CommandStatus as ClientCommandStatus, MatchType as ClientMatchType, Mode
+from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
+from sanelib.protocol import CommandStatus as ClientCommandStatus
+from sanelib.protocol import MatchType as ClientMatchType
+from sanelib.protocol import Mode
+
 
 class AccountMode(models.TextChoices):
     """Whether to observe an account and apply its schedule."""

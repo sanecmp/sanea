@@ -6,12 +6,20 @@ from uuid import uuid4
 
 import pytest
 from sanelib.protocol import (
-    ActivityBatch, Actor, ApplicationIdentity, ApplicationSnapshot, EnforcementFailure, EnforcementFailureReason,
-    ObservationSource, RunSnapshot, SessionSnapshot,
+    ActivityBatch,
+    Actor,
+    ApplicationIdentity,
+    ApplicationSnapshot,
+    EnforcementFailure,
+    EnforcementFailureReason,
+    ObservationSource,
+    RunSnapshot,
+    SessionSnapshot,
 )
 
 from sanea.core.models import Account
 from sanea.core.services.client_activity import store_activity_batch
+
 
 @pytest.fixture
 def client_activity() -> ActivityBatch:

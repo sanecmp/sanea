@@ -15,6 +15,7 @@ from sanea.exceptions import ServerError
 from sanea.network.discovery import DiscoveryServer
 from sanea.network.server import ClientCertificateSSLAdapter, ServerRunner, create_servers, create_tls_adapter
 
+
 def test_tls_adapter_requires_complete_pki(tmp_path: Path) -> None:
 
     with pytest.raises(ServerError, match="Missing TLS files"):
@@ -155,7 +156,7 @@ def test_server_runner_stops_remaining_listeners_after_cleanup_failure() -> None
         try:
             runner.run()
 
-        except BaseException as error:
+        except BaseException as error:  # noqa: BLE001 - mirrors the runner contract under test
             errors.append(error)
 
     thread = threading.Thread(target=run)

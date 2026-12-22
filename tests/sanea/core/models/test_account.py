@@ -9,6 +9,7 @@ from django.db import IntegrityError, transaction
 from sanea.core.models.account import Account
 from sanea.core.models.computer import Computer
 
+
 def test_new_account_is_not_observed(domain_payload: dict[str, Any]) -> None:
     computer = Computer.objects.create(hostname="another-laptop")
     account = Account.objects.create(

@@ -11,7 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from pydantic import BaseModel, ConfigDict, Field
 from sanelib.protocol import DetectionRule as ClientDetectionRule
 
-from ..models import Account, AccountMode, AppLimit, Application, DetectionRule
+from ..models import Account, AccountMode, Application, AppLimit, DetectionRule
 
 Identifier = Annotated[str, Field(pattern=r"^(?:[1-9][0-9]{0,18})?$")]
 

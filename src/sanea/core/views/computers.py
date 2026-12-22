@@ -15,6 +15,7 @@ from ..services.registration_window import registration_window
 from .base import ManagedView
 from .issues import IssuePanel
 
+
 class ComputersView(ManagedView):
     """List registered computers and inspect or edit them in a dialog."""
 

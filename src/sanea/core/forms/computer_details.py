@@ -1,5 +1,7 @@
 """Read-only computer details grouped by purpose."""
 
+from typing import ClassVar
+
 from django import forms
 from django.forms.utils import flatatt
 from django.utils.html import format_html
@@ -9,6 +11,7 @@ from siteforms.widgets import ReadOnlyWidget
 
 from ..models import ComputerStatus
 from .computer import ComputerForm
+
 
 class ComputerReadOnlyWidget(ReadOnlyWidget):
     """Escape computer-reported text before siteforms marks the form safe."""
@@ -39,35 +42,43 @@ class ComputerDetailsForm(ComputerForm):
 
     class Composer(ComputerForm.Composer):
         opt_render_help = False
-        attrs = {
+        attrs: ClassVar[dict] = {
             ALL_GROUPS: {"class": "grid gap-2 border-b border-base-300 pb-3 last:border-0"},
             FIELDS_READONLY: {"class": "wrap-anywhere text-sm"},
         }
-        attrs_labels = {ALL_FIELDS: {"class": "text-sm text-base-content/70"}}
-        groups = {
+        attrs_labels: ClassVar[dict] = {ALL_FIELDS: {"class": "text-sm text-base-content/70"}}
+        groups: ClassVar[dict] = {
             "computer": _("Computer"),
             "state": _("State"),
             "intervals": _("Intervals"),
             "technical": _("Technical details"),
         }
-        wrappers = {
-            ALL_GROUPS: "<fieldset{attrs}><legend class=\"mb-1 font-semibold\">{title}</legend>{rows}</fieldset>",
+        wrappers: ClassVar[dict] = {
+            ALL_GROUPS: (
+                "<fieldset{attrs}><legend class=\"mb-1 font-semibold\">{title}</legend>{rows}</fieldset>"
+            ),
         }
-        layout = {FORM: {
+        layout: ClassVar[dict] = {FORM: {
             "computer": [("name", "hostname"), ("version", "timezone")],
-            "state": [("status", "connection", "configuration"), ("last_seen", "last_ip", "pending_commands")],
+            "state": [
+                ("status", "connection", "configuration"), ("last_seen", "last_ip", "pending_commands"),
+            ],
             "intervals": [
                 ("sync_interval", "discovery_interval"), ("walk_interval", "save_interval"), "min_prc_duration",
             ],
-            "technical": [("offered_config", "confirmed_config"), ("certificate_fingerprint", "public_key_fingerprint")],
+            "technical": [
+                ("offered_config", "confirmed_config"), ("certificate_fingerprint", "public_key_fingerprint"),
+            ],
         }}
 
     class Meta(ComputerForm.Meta):
         fields = (
-            *ComputerForm.Meta.fields, "hostname", "version", "connection", "configuration", "last_seen", "last_ip",
-            "offered_config", "confirmed_config", "pending_commands", "certificate_fingerprint", "public_key_fingerprint",
+            *ComputerForm.Meta.fields,
+            "hostname", "version", "connection", "configuration", "last_seen", "last_ip",
+            "offered_config", "confirmed_config", "pending_commands",
+            "certificate_fingerprint", "public_key_fingerprint",
         )
-        labels = {**ComputerForm.Meta.labels, "last_seen": _("Contact"), "last_ip": _("IP address")}
+        labels: ClassVar[dict] = {**ComputerForm.Meta.labels, "last_seen": _("Contact"), "last_ip": _("IP address")}
         widgets_readonly = dict.fromkeys(fields, ComputerReadOnlyWidget)
 
     def __init__(self, *args: object, **kwargs: object) -> None:

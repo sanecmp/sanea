@@ -4,6 +4,7 @@ from django import forms
 
 from ..models import Account
 
+
 class AccountChoiceField(forms.ModelChoiceField):
     """Identify an account by its familiar name and computer."""
 

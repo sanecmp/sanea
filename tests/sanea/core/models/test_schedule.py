@@ -5,7 +5,8 @@ from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import ProtectedError
 
-from sanea.core.models import Account, AccountMode, AppLimit, Application, Computer, Interval, Schedule
+from sanea.core.models import Account, AccountMode, Application, AppLimit, Computer, Interval, Schedule
+
 
 def test_accounts_share_a_schedule_without_owning_it() -> None:
     schedule = Schedule.objects.create(name="Shared")
@@ -18,11 +19,11 @@ def test_accounts_share_a_schedule_without_owning_it() -> None:
     interval.max_duration = 1800
     interval.save()
 
-    assert [account.schedule.build_client_config().intervals[0].max_duration for account in schedule.accounts.all()] == [
-        1800, 1800,
-    ]
+    assert [
+        account.schedule.build_client_config().intervals[0].max_duration for account in schedule.accounts.all()
+    ] == [1800, 1800]
 
-    with pytest.raises(ProtectedError, match="Account.schedule"):
+    with pytest.raises(ProtectedError, match=r"Account.schedule"):
         schedule.delete()
 
     with pytest.raises(IntegrityError, match="core_account_valid_mode"), transaction.atomic():

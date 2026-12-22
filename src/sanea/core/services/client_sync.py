@@ -5,6 +5,7 @@ from sanelib.protocol import SyncRequest
 
 from ..models import Computer, GlobalUpdate
 
+
 @transaction.atomic
 def synchronize_client(
     computer: Computer,

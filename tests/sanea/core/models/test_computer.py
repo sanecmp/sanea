@@ -8,6 +8,7 @@ from django.core.exceptions import ValidationError
 
 from sanea.core.models.computer import Computer
 
+
 def test_uses_familiar_name_with_hostname_fallback(
     domain_payload: dict[str, Any],
 ) -> None:

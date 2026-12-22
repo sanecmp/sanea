@@ -1,15 +1,16 @@
 """Tests for the embedded-server management command."""
 
 import logging
+from collections.abc import Callable
 from pathlib import Path
 from types import SimpleNamespace
-from collections.abc import Callable
 from wsgiref.types import WSGIApplication
 
 import pytest
 from pytest_djangoapp.fixtures.settings import SettingsProxy
 
 from sanea.core.management.commands import serve
+
 
 def test_serve_uses_runtime_settings(
     command_run: Callable[..., str | None],

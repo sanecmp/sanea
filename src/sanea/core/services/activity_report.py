@@ -9,6 +9,7 @@ from django.utils import timezone
 from ..models import Account, ActivityReport, ActivitySession, ApplicationRun
 from .activity_timeline import build_usage_timeline
 
+
 @transaction.atomic
 def build_activity_report(
     accounts: QuerySet[Account], since: date, till: date,
@@ -58,5 +59,7 @@ def activity_freshness(accounts: QuerySet[Account]) -> dict[str, datetime | None
         "activity_last_observed": (
             datetime.fromtimestamp(observed, timezone.get_current_timezone()) if observed is not None else None
         ),
-        "activity_last_received": max((item["received"] for item in timestamps if item["received"] is not None), default=None),
+        "activity_last_received": max(
+            (item["received"] for item in timestamps if item["received"] is not None), default=None,
+        ),
     }

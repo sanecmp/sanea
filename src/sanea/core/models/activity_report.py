@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True, slots=True)
 class ApplicationUsage:
     """Aggregated launches and observed time for one application identity."""

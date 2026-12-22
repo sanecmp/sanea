@@ -7,11 +7,12 @@ from django.db import IntegrityError, transaction
 
 from sanea.core.models import Account, ActivitySession, ApplicationRun, Computer, SessionSegment
 
+
 def test_run_identity_and_segment_multiplicity_are_local_to_an_account() -> None:
     computer = Computer.objects.create(hostname="account-scope", status="allowed")
     first = Account.objects.create(computer=computer, uid=1001)
     second = Account.objects.create(computer=computer, uid=1002)
-    values = dict(ident=uuid4(), revision=1, started=100, observed_at=110, sess_ident="session")
+    values = {"ident": uuid4(), "revision": 1, "started": 100, "observed_at": 110, "sess_ident": "session"}
     run = ActivitySession.objects.create(account=first, **values)
     other = ActivitySession.objects.create(account=second, **values)
 

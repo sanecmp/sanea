@@ -103,7 +103,9 @@ class _ActivityPresenter:
 
         cards = []
 
-        for account in accounts.select_related("person", "computer").order_by("person__name", "computer__name", "login"):
+        for account in accounts.select_related("person", "computer").order_by(
+            "person__name", "computer__name", "login",
+        ):
             rows = []
 
             for app in timeline.account_applications.get(account.pk, ()):
@@ -164,7 +166,9 @@ class _ActivityPresenter:
             "ticks": labels if hourly else [
                 date_format(moment, "D" if len(labels) == 7 else "j") for moment in moments[:-1]
             ],
-            "tooltipTitles": [f"{lower:{moment_format}} — {upper:{moment_format}}" for lower, upper in pairwise(moments)],
+            "tooltipTitles": [
+                f"{lower:{moment_format}} — {upper:{moment_format}}" for lower, upper in pairwise(moments)
+            ],
             "datasets": datasets,
             "units": {"hour": _("h"), "minute": _("min"), "second": _("sec")},
         }

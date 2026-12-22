@@ -1,18 +1,19 @@
 """Tests for shared sanex endpoint failure handling."""
 
 import logging
+from collections.abc import Callable
 from importlib import import_module
 from typing import Any, Never
-from collections.abc import Callable
 
-from django.db import DatabaseError
 import pytest
+from django.db import DatabaseError
 from django.http import HttpRequest, HttpResponse
 from django.test import Client
 from pytest_djangoapp.fixtures.settings import SettingsProxy
 from sanelib.protocol import SyncRequest
 
 from sanea.core.models import Computer
+
 
 def test_request_body_limit_returns_empty_413(
     request_client: Callable[..., Client],

@@ -6,6 +6,7 @@ from sanea.core.models.account import Account
 from sanea.core.models.choices import ComputerStatus, ConfigDeliveryStatus, ConnectionStatus
 from sanea.core.models.computer import Computer
 
+
 def test_domain_model_text_has_russian_translation() -> None:
 
     with override("ru"):

@@ -14,10 +14,10 @@ from pydantic import ValidationError as PydanticValidationError
 from sanelib.exceptions import PayloadTooLargeError
 from sanelib.protocol import (
     ActivityLookup,
-    encode_activity_lookup_result,
-    encode_activity_receipt,
     RegistrationConfirmResponse,
     RegistrationIssueResponse,
+    encode_activity_lookup_result,
+    encode_activity_receipt,
     encode_registration_message,
 )
 

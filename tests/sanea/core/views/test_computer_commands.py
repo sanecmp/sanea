@@ -10,6 +10,7 @@ from django.utils.formats import date_format
 
 from sanea.core.models import ClientCommand, Computer, User
 
+
 def test_command_history_refreshes_results_without_filters_or_computer_overview(
     request_client: Callable[..., Client], user_create: Callable[..., User], computer_record: Computer,
     url_computer_commands: str,

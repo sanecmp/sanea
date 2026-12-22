@@ -4,7 +4,12 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 
 from sanea.core.models import Computer, ComputerStatus
-from sanea.core.services.registration_window import RegistrationWindow, is_registration_discovery_available, registration_window
+from sanea.core.services.registration_window import (
+    RegistrationWindow,
+    is_registration_discovery_available,
+    registration_window,
+)
+
 
 def test_open_reuses_active_code_without_extending_window() -> None:
     now = [100.0]

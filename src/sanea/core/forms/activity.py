@@ -13,6 +13,7 @@ from ..models import Account, AccountMode, Computer, Person
 from .account_choices import AccountChoiceField
 from .period import PeriodFilterForm
 
+
 class ActivityFilterForm(PeriodFilterForm):
     """Select the monitored accounts and local-date reporting period."""
 

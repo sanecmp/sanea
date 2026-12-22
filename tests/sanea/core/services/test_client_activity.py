@@ -6,12 +6,21 @@ import pytest
 from django.db import DatabaseError
 from pytest_djangoapp.fixtures.db import Queries
 from sanelib.protocol import (
-    ActivityBatch, ActivityLookup, Actor, ApplicationIdentity, ApplicationSnapshot, EnforcementFailure,
-    EnforcementFailureReason, ObservationSource, RecoveryNotice, SessionSnapshot,
+    ActivityBatch,
+    ActivityLookup,
+    Actor,
+    ApplicationIdentity,
+    ApplicationSnapshot,
+    EnforcementFailure,
+    EnforcementFailureReason,
+    ObservationSource,
+    RecoveryNotice,
+    SessionSnapshot,
 )
 
 from sanea.core.models import Account, ActivityIssue, ActivitySession, ApplicationRun, Computer, SessionSegment
 from sanea.core.services.client_activity import lookup_activity, store_activity_batch
+
 
 @pytest.fixture
 def monitored_account() -> Account:
@@ -19,10 +28,14 @@ def monitored_account() -> Account:
 
 def test_revision_replacement_and_conflicts(monitored_account: Account, db_queries: Queries) -> None:
     records = tuple(
-        SessionSnapshot(ident=uuid4(), revision=7, started=100, observed_at=120, segments=((100, 120),), sess_ident=f"{index}")
+        SessionSnapshot(
+            ident=uuid4(), revision=7, started=100, observed_at=120, segments=((100, 120),), sess_ident=f"{index}",
+        )
         for index in range(10)
     )
-    updates = tuple(run.model_copy(update={"revision": 8, "observed_at": 130, "segments": ((100, 130),)}) for run in records)
+    updates = tuple(
+        run.model_copy(update={"revision": 8, "observed_at": 130, "segments": ((100, 130),)}) for run in records
+    )
 
     with db_queries.scope(expect=9):
         store_activity_batch(monitored_account, ActivityBatch(records=records))
@@ -32,11 +45,13 @@ def test_revision_replacement_and_conflicts(monitored_account: Account, db_queri
 
     finished = updates[0].model_copy(update={"revision": 9, "actor": Actor.USER, "finished": 130})
     changes = (
-        records[0], updates[0], records[0].model_copy(update={"revision": 8}), records[0].model_copy(update={"revision": 9}),
+        records[0], updates[0], records[0].model_copy(update={"revision": 8}),
+        records[0].model_copy(update={"revision": 9}),
         finished, updates[0].model_copy(update={"revision": 10}),
     )
     statuses = [
-        store_activity_batch(monitored_account, ActivityBatch(records=(record,))).results[0].status for record in changes
+        store_activity_batch(monitored_account, ActivityBatch(records=(record,))).results[0].status
+        for record in changes
     ]
 
     assert statuses == ["stale", "duplicate", "conflict", "conflict", "stored", "conflict"]
@@ -46,7 +61,9 @@ def test_revision_replacement_and_conflicts(monitored_account: Account, db_queri
 def test_failed_replacement_rolls_back_deletion_and_revision(
     monitored_account: Account, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    record = SessionSnapshot(ident=uuid4(), revision=1, started=100, observed_at=120, segments=((100, 120),), sess_ident="3")
+    record = SessionSnapshot(
+        ident=uuid4(), revision=1, started=100, observed_at=120, segments=((100, 120),), sess_ident="3",
+    )
     store_activity_batch(monitored_account, ActivityBatch(records=(record,)))
     update = record.model_copy(update={"revision": 2, "segments": ((100, 121),)})
 

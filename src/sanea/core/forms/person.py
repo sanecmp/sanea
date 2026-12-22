@@ -1,10 +1,14 @@
 """Forms for managing people."""
 
-from django.utils.translation import gettext_lazy as _, pgettext_lazy
+from typing import ClassVar
+
+from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from ..models import Account, Person
 from .account_choices import AccountChoiceField
 from .base import SaneaModelForm
+
 
 class PersonForm(SaneaModelForm):
     """Edit fields owned directly by a person."""
@@ -26,5 +30,5 @@ class PersonForm(SaneaModelForm):
     class Meta:
         model = Person
         fields = ("name",)
-        labels = {"name": pgettext_lazy("person", "Name")}
-        help_texts = {"name": ""}
+        labels: ClassVar[dict] = {"name": pgettext_lazy("person", "Name")}
+        help_texts: ClassVar[dict] = {"name": ""}
