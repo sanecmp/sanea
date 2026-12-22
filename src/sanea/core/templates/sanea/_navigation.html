@@ -1,0 +1,8 @@
+{% load sitetree %}
+{% for item in sitetree_items %}
+    <a class="nav-item{% if item.is_current or item.in_current_branch or item.alias == section %} active{% endif %}"
+       href="{% sitetree_url for item %}"{% if item.is_current %} aria-current="page"{% endif %}>
+        <svg class="icon" aria-hidden="true"><use href="#icon-{{ item.alias }}"/></svg>
+        <span>{{ item.title_resolved }}</span>
+    </a>
+{% endfor %}

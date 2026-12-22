@@ -1,0 +1,47 @@
+{% extends "sanea/base.html" %}
+{% load i18n %}
+{% load staticv from etc_misc %}
+
+{% block content %}
+<div class="workspace">
+    <div class="title">
+        <h1>{% translate "Computers" %}</h1>
+        <div class="controls">
+            <a class="action outlined" href="{% url 'core:computer_commands' %}">{% translate "Commands" %}</a>
+            <a class="action main-action" href="?registration=1" data-open="registration">
+                <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>{% translate "Connect computer" %}
+            </a>
+        </div>
+    </div>
+</div>
+<div id="computers-page" hx-sync="this:replace">
+    <dialog class="m-auto rounded-2xl p-6 w-[min(94%,34rem)] backdrop:bg-black/40" id="registration"{% if registration_expanded %} open{% endif %}>
+        <div class="flex justify-between items-center mb-3">
+            <h2>{% translate "Connect computer" %}</h2>
+            <button type="button" class="btn btn-ghost btn-circle btn-sm" aria-label="{% translate 'Close' %}" data-close>×</button>
+        </div>
+        <div id="registration-window">
+            {% include "sanea/computers/_registration.html" %}
+        </div>
+    </dialog>
+    {% include "sanea/computers/_table.html" %}
+    <dialog id="computer-dialog" class="modal" data-editor-dialog data-dialog-fallback="computer-table"
+            aria-labelledby="computer-dialog-title"{% if computer_form or log_computer %} open{% endif %}>
+        <div id="computer-editor" class="modal-box max-w-3xl" data-dialog-editor>
+            {% if log_computer %}{% include "sanea/computers/_log.html" %}
+            {% elif computer_form %}
+                {% if read_only %}{% include "sanea/computers/_details.html" %}{% else %}{% include "sanea/computers/_editor.html" %}{% endif %}
+            {% endif %}
+        </div>
+    </dialog>
+    <div id="computer-live-refresh" hidden
+         hx-get="{{ computers_url }}" hx-trigger="every 5s [!document.hidden], computer-refresh[!document.hidden]"
+         hx-target="#computer-table" hx-swap="outerHTML" hx-sync="#computers-page:abort"></div>
+</div>
+{% endblock %}
+
+{% block extra_body %}
+<script src="{% staticv 'sanea/js/workspace.js' %}"></script>
+<script src="{% staticv 'sanea/js/registration-window.js' %}"></script>
+<script src="{% staticv 'sanea/js/computers.js' %}"></script>
+{% endblock %}

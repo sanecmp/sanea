@@ -1,0 +1,23 @@
+{% load i18n %}
+<div class="workspace" data-dialog-panel>
+    <div class="row wrap">
+        <h2 id="computer-dialog-title">{% translate "Log" %} · {{ log_computer.get_display_name }}</h2>
+        <button class="round" data-dialog-close aria-label="{% translate 'Close' %}">×</button>
+    </div>
+    <p class="hint">{{ log_computer.get_connection_status.label }}{% if log_computer.log_received %} · {{ log_computer.log_received|date:"SHORT_DATETIME_FORMAT" }}{% endif %}</p>
+    {% if log_computer.get_config_delivery_status != "applied" %}
+        <p class="summary warn">{% translate "Waiting for the computer to confirm receipt" %}</p>
+    {% endif %}
+    {% include "sanea/computers/_issues.html" %}
+    {% if log_computer.log_tail %}
+        <label>{% translate "Search Sanex log" %}<input type="search" data-log-search placeholder="WARN"></label>
+        <pre class="mt-4 max-h-96 overflow-auto bg-neutral p-4 text-xs whitespace-pre-wrap text-neutral-content rounded-xl" tabindex="0" data-log-output>{{ log_computer.log_tail }}</pre>
+        <div class="row mt-2">
+            <span class="hint" role="status" data-empty="{% translate 'No matches' %}"></span>
+            <button class="outlined" data-copy-lines data-success="{% translate 'Copied' %}"
+                    data-error="{% translate 'Could not copy. Select the log text and copy it.' %}">{% translate "Copy" %}</button>
+        </div>
+    {% else %}
+        <p class="empty">{% translate "No diagnostic logs have been received." %}</p>
+    {% endif %}
+</div>

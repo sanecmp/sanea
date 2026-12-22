@@ -1,0 +1,23 @@
+{% load i18n %}
+<div class="workspace">
+    <dialog id="exclusions-dialog" aria-labelledby="exclusions-title">
+        <form method="post" action="{% url 'core:save_exclusions' %}" data-exclusions>
+            {% csrf_token %}
+            <h2 id="exclusions-title">{% translate "Process exclusions" %}</h2>
+            <p>{% translate "For all users and computers. Excluded processes are not tracked or limited. Session time and history are unchanged." %}</p>
+            <p class="hint">{% translate "Exact Linux process name, up to 15 characters. Case-sensitive." %}</p>
+            {{ exclusions|json_script:"excluded-names" }}
+            <div class="exclusion-list"></div>
+            <template>
+                <div class="row">
+                    <input name="process" required maxlength="15" aria-label="{% translate 'Process name' %}" autocomplete="off" spellcheck="false">
+                    <button class="round" type="button" data-remove-process aria-label="{% translate 'Remove' %}">×</button>
+                </div>
+            </template>
+            <button type="button" class="text" data-add-process>＋ {% translate "Add process" %}</button>
+            <p class="summary warn" data-conflicts hidden>{% translate "Limits will not apply to excluded processes:" %} <span></span></p>
+            {% translate "Save for everyone" as submit_label %}
+            {% include "sanea/_dialog_actions.html" %}
+        </form>
+    </dialog>
+</div>

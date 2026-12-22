@@ -1,0 +1,6 @@
+{% load i18n %}
+<p role="alert" class="error" data-failure="{% translate 'Could not save. Reload the page and try again.' %}"></p>
+<div class="controls">
+    <button type="button" class="text" data-close>{% translate "Cancel" %}</button>
+    <button type="submit" class="main-action">{{ submit_label|default:_("Save") }}</button>
+</div>

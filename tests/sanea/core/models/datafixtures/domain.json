@@ -1,0 +1,110 @@
+{
+  "computer": {
+    "hostname": "child-laptop",
+    "version": "0.1.0",
+    "status": "allowed",
+    "certificate_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "public_key_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "timezone": "Asia/Novosibirsk"
+  },
+  "person": {
+    "name": "Иван"
+  },
+  "account": {
+    "uid": 1001,
+    "login": "child",
+    "name": "Иван",
+    "present": true,
+    "mode": "restrict"
+  },
+  "schedule": {
+    "pk": 201,
+    "name": "Иван на child-laptop"
+  },
+  "interval": {
+    "pk": 501,
+    "weekdays": 16,
+    "since": 900,
+    "till": 1200,
+    "max_sessions": 3,
+    "max_duration": 7200,
+    "break_duration": 7200
+  },
+  "application": {
+    "pk": 701,
+    "name": "Browser"
+  },
+  "quota": {
+    "max_launches": 5,
+    "max_time": 3600
+  },
+  "detection": {
+    "prc_name": "browser",
+    "prc_name_match": "exact"
+  },
+  "expected_config": {
+    "ident": 1842,
+    "timezone": "Asia/Novosibirsk",
+    "sync_interval": 300,
+    "discovery_interval": 30,
+    "walk_interval": 1,
+    "save_interval": 5,
+    "min_prc_duration": 5,
+    "ignored_prcs": [
+      "gnome-control-c",
+      "gnome-software",
+      "gnome-system-mo",
+      "gnome-tweaks",
+      "nautilus"
+    ],
+    "accounts": [
+      {
+        "uid": 1001,
+        "mode": "restrict",
+        "schedule": 201
+      }
+    ],
+    "schedules": [
+      {
+        "ident": 201,
+        "intervals": [
+          {
+            "ident": 501,
+            "weekdays": [
+              4
+            ],
+            "since": 900,
+            "till": 1200,
+            "max_sessions": 3,
+            "max_duration": 7200,
+            "break_duration": 7200,
+            "apps": [
+              {
+                "application": 701,
+                "max_time": 3600,
+                "max_launches": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "applications": [
+      {
+        "ident": 701,
+        "name": "Browser",
+        "detections": [
+          {
+            "app_id": null,
+            "prc_name": "browser",
+            "prc_name_match": "exact",
+            "exe": null,
+            "exe_match": null,
+            "wnd_title": null,
+            "wnd_title_match": null
+          }
+        ]
+      }
+    ]
+  }
+}

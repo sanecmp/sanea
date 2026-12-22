@@ -1,0 +1,73 @@
+{% load i18n %}
+<dialog id="quick-limit" aria-labelledby="quick-heading">
+    <form method="post" novalidate
+          data-load-error="{% translate 'Could not load this schedule. No settings have changed.' %}"
+          data-save-error="{% translate 'Could not save. Reload the page and try again.' %}"
+          data-no-interval="{% translate 'Choose a schedule with allowed times.' %}"
+          data-choose="{% translate 'Select an application' %}"
+          data-invalid="{% translate 'Enter a whole number of minutes, at least one.' %}"
+          data-day="{% translate 'Time per day' %}"
+          data-interval="{% translate 'Time for this interval' %}"
+          data-enable="{% translate 'Enable and save' %}"
+          data-save="{% translate 'Save' %}"
+          data-save-all="{% translate 'Save for everyone' %}">
+        {% csrf_token %}
+        <button type="button" class="dismiss" aria-label="{% translate 'Close' %}" data-dismiss>×</button>
+        <div class="profile">
+            <span class="app-logo" aria-hidden="true"></span>
+            <div>
+                <h2 id="quick-heading">{% translate "Application limit" %} <span data-name></span></h2>
+                <p data-recipient></p>
+            </div>
+        </div>
+        <p class="hint" role="status" data-loading>{% translate "Loading…" %}</p>
+        <label data-candidates hidden>{% translate "Application" %}
+            <select name="application" data-select-search="never" required></select>
+        </label>
+        <div data-fields hidden>
+            <label data-slots>{% translate "When the limit applies" %}
+                <select name="interval" data-select-search="never"></select>
+            </label>
+            <p class="hint" data-reason hidden></p>
+            <div data-editable>
+                <label class="duration" for="quick-minutes"></label>
+                <div class="time">
+                    <span class="number">
+                        <input id="quick-minutes" name="minutes" required type="number" min="1" step="1" inputmode="numeric" aria-describedby="quick-error">
+                        <small>{% translate "min" %}</small>
+                    </span>
+                    <button class="outlined" type="button" data-time="15">15</button>
+                    <button class="outlined" type="button" data-time="30">30</button>
+                    <button class="outlined" type="button" data-time="45">45</button>
+                    <button class="outlined" type="button" data-time="60">60</button>
+                </div>
+                <p class="hint" data-launches hidden>
+                    <span data-unlimited-time hidden>{% translate "Time is currently unlimited." %}</span>
+                    {% translate "Launch limit stays unchanged:" %} <strong></strong>
+                </p>
+                <div class="note" data-enable-note hidden>
+                    <strong>{% translate "Limits will be enabled" %}</strong>
+                    <p data-new>{% translate "Only this application will be limited. Sign-in remains available around the clock." %}</p>
+                    <p data-existing>{% translate "The saved schedule and all its limits will take effect." %}</p>
+                </div>
+                <div class="note" data-shared hidden>
+                    <strong>{% translate "Shared schedule" %} · <span></span></strong>
+                    {% translate "Each account has its own counters." %}
+                    <div class="people"></div>
+                </div>
+                <p class="hint" data-other hidden>{% translate "Other intervals stay unchanged." %} <span></span></p>
+                <button type="button" class="text" data-rules aria-haspopup="dialog">
+                    <span>{% translate "Detection rules" %} (<span data-count></span>)</span>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg>
+                </button>
+                <p class="hint" data-global hidden>{% translate "Changes to detection rules apply on all computers." %}</p>
+            </div>
+        </div>
+        <p id="quick-error" role="alert" hidden></p>
+        <div class="controls">
+            <button type="button" class="text" data-dismiss>{% translate "Cancel" %}</button>
+            <a class="action outlined" data-configure hidden>{% translate "Configure" %}</a>
+            <button type="submit" class="main-action" hidden></button>
+        </div>
+    </form>
+</dialog>

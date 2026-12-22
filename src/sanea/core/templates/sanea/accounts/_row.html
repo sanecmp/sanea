@@ -1,0 +1,22 @@
+{% load i18n %}
+<div class="listitem account-row">
+    {% if grouped_by_user %}
+        <div class="profile">
+            <div>
+                <h3>{{ account.computer.get_display_name }}</h3>
+                <p>{{ account.login }}</p>
+            </div>
+        </div>
+    {% else %}
+        {% include "sanea/accounts/_profile.html" %}
+    {% endif %}
+    <div>
+        {% if account.mode == "restrict" %}
+            <h3 title="{% translate 'Monitoring and limits' %}">{% blocktranslate with name=account.schedule.name %}Limits on schedule “{{ name }}”{% endblocktranslate %}</h3>
+        {% else %}
+            <h3>{% include "sanea/accounts/_mode.html" %}</h3>
+        {% endif %}
+        {% include "sanea/accounts/_delivery.html" %}
+    </div>
+    <a class="action outlined" href="{% url 'core:account_limits' account.pk %}{% if origin %}?from={{ origin }}{% endif %}">{% translate "Configure" %}</a>
+</div>

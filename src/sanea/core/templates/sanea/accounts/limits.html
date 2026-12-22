@@ -1,0 +1,23 @@
+{% extends "sanea/base.html" %}
+{% load i18n %}
+{% load staticv from etc_misc %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block content %}
+<div class="workspace">
+    <noscript>{% translate "Enable JavaScript to edit the schedule." %}</noscript>
+    {{ limits_form.draft|json_script:"schedule-data" }}
+    {{ limits_form.app_choices|json_script:"app-options" }}
+    {{ limits_form.catalogue|json_script:"app-catalogue" }}
+    {% include "sanea/accounts/_schedule.html" %}
+    {% if account %}{% include "sanea/accounts/_link.html" %}{% endif %}
+    {% include "sanea/dashboard/_detections.html" %}
+</div>
+{% include "sanea/_exclusions.html" %}
+{% endblock %}
+
+{% block extra_body %}
+<script src="{% staticv 'sanea/js/workspace.js' %}"></script>
+<script type="module" src="{% staticv 'sanea/js/schedule-editor.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,1482 @@
+# Simplified Chinese translations for Sanea.
+msgid ""
+msgstr ""
+"Project-Id-Version: sanea 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 17:42+0700\n"
+"PO-Revision-Date: 2026-12-22 17:42+0700\n"
+"Last-Translator: Sanea maintainers\n"
+"Language-Team: Simplified Chinese\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Sanea"
+msgstr "Sanea"
+
+msgid "Check the schedule and application limits."
+msgstr "请检查时间表和应用限额。"
+
+msgid "The rules changed. Reload the card before saving."
+msgstr "规则已更改。请重新加载此页后再保存。"
+
+msgid "Set at least one of maximum launches or maximum time."
+msgstr "请设置启动次数上限或使用时长上限。"
+
+msgid "This application is already listed in the same rule."
+msgstr "此规则中已有该应用。"
+
+msgid "Add at least one allowed interval."
+msgstr "请至少添加一个允许使用的时段。"
+
+msgid "A schedule with this name already exists."
+msgstr "已存在同名时间表。"
+
+msgid "7 days"
+msgstr "7 天"
+
+msgid "30 days"
+msgstr "30 天"
+
+msgid "User"
+msgstr "用户"
+
+msgid "All users"
+msgstr "所有用户"
+
+msgid "Computer"
+msgstr "电脑"
+
+msgid "All computers"
+msgstr "所有电脑"
+
+msgid "Account"
+msgstr "账户"
+
+msgid "All accounts"
+msgstr "所有账户"
+
+msgid "The account does not belong to this user."
+msgstr "此账户不属于该用户。"
+
+msgid "The account does not belong to this computer."
+msgstr "此账户不在该电脑上。"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Command"
+msgstr "命令"
+
+msgid "Command status"
+msgstr "命令状态"
+
+msgid "Pending"
+msgstr "待处理"
+
+msgid "Synchronization"
+msgstr "同步"
+
+msgid "Synchronization allowed"
+msgstr "允许同步"
+
+msgid "Synchronization blocked"
+msgstr "同步已禁用"
+
+msgid "Blocking synchronization stops settings and data exchange, not computer use."
+msgstr "禁用同步只会停止交换设置和数据，不影响电脑使用。"
+
+msgid "Timezone"
+msgstr "时区"
+
+msgid "Sync interval, sec"
+msgstr "同步间隔（秒）"
+
+msgid "Discovery interval, sec"
+msgstr "发现间隔（秒）"
+
+msgid "Scan interval, sec"
+msgstr "扫描间隔（秒）"
+
+msgid "Save interval, sec"
+msgstr "保存间隔（秒）"
+
+msgid "Minimum app duration, sec"
+msgstr "应用最短运行时间（秒）"
+
+msgid "Connection"
+msgstr "连接"
+
+msgid "Configuration"
+msgstr "配置"
+
+msgid "Offered settings"
+msgstr "已提供的设置"
+
+msgid "Confirmed settings"
+msgstr "已确认的设置"
+
+msgid "Pending commands"
+msgstr "待处理命令"
+
+msgid "State"
+msgstr "状态"
+
+msgid "Intervals"
+msgstr "时段"
+
+msgid "Technical details"
+msgstr "技术详情"
+
+msgid "Contact"
+msgstr "联系"
+
+msgid "IP address"
+msgstr "IP 地址"
+
+msgid "Period"
+msgstr "时间范围"
+
+msgid "Selected day"
+msgstr "所选日期"
+
+msgid "Select a day."
+msgstr "请选择日期。"
+
+msgid "Link later"
+msgstr "稍后关联"
+
+msgid "This creates a profile in Sanea, not a login on the computer."
+msgstr "这只会在 Sanea 中创建用户资料，不会在电脑上创建登录账户。"
+
+msgctxt "person"
+msgid "Name"
+msgstr "姓名"
+
+msgid "Weekdays"
+msgstr "工作日"
+
+msgid "Weekends"
+msgstr "周末"
+
+msgid "Every day"
+msgstr "每天"
+
+msgid "Mon"
+msgstr "周一"
+
+msgid "Tue"
+msgstr "周二"
+
+msgid "Wed"
+msgstr "周三"
+
+msgid "Thu"
+msgstr "周四"
+
+msgid "Fri"
+msgstr "周五"
+
+msgid "Sat"
+msgstr "周六"
+
+msgid "Sun"
+msgstr "周日"
+
+msgid "This limit is paused. Resume it in the schedule."
+msgstr "此限额已暂停。请在时间表中恢复。"
+
+msgid "This application is blocked. Change the limit in the schedule."
+msgstr "此应用已被禁止使用。请在时间表中修改限额。"
+
+msgid "This limit includes seconds. Change it in the schedule."
+msgstr "此限额包含秒数。请在时间表中修改。"
+
+msgid "Some detection rules are already in use. Select an existing application from the list."
+msgstr "部分识别规则已被使用。请从列表中选择已有应用。"
+
+msgid "Target version"
+msgstr "目标版本"
+
+msgid "For example: 0.3.1"
+msgstr "例如：0.3.1"
+
+msgid "Enter a version number, for example 0.3.1."
+msgstr "请输入版本号，例如 0.3.1。"
+
+msgid "Computer on which this local account exists."
+msgstr "此本地账户所在的电脑。"
+
+msgid "UID"
+msgstr "UID"
+
+msgid "Local account UID used by logind and process accounting."
+msgstr "logind 和进程统计使用的本地账户 UID。"
+
+msgid "Login"
+msgstr "登录名"
+
+msgid "Login most recently reported by sanex."
+msgstr "sanex 上次报告的登录名。"
+
+msgid "Display name"
+msgstr "显示名称"
+
+msgid "Display name most recently reported by sanex."
+msgstr "sanex 上次报告的显示名称。"
+
+msgid "Present"
+msgstr "存在"
+
+msgid "Whether the account is present in the latest complete snapshot."
+msgstr "账户是否出现在最新的完整快照中。"
+
+msgid "Person"
+msgstr "人员"
+
+msgid "Optional person to whom this concrete local account belongs."
+msgstr "此本地账户所属的人员（可选）。"
+
+msgid "Mode"
+msgstr "模式"
+
+msgid "Schedule"
+msgstr "时间表"
+
+msgid "Accounts"
+msgstr "账户列表"
+
+msgid "Choose a schedule with allowed times."
+msgstr "请选择含允许使用时段的时间表。"
+
+msgid "Run identifier"
+msgstr "运行标识符"
+
+msgid "Revision"
+msgstr "修订号"
+
+msgid "Snapshot digest"
+msgstr "快照摘要"
+
+msgid "Started"
+msgstr "开始时间"
+
+msgid "Last observed"
+msgstr "上次观测时间"
+
+msgid "Finished"
+msgstr "结束时间"
+
+msgid "Actor"
+msgstr "操作方"
+
+msgid "Session identifier"
+msgstr "会话标识符"
+
+msgid "Login session"
+msgstr "登录会话"
+
+msgid "Login sessions"
+msgstr "登录会话列表"
+
+msgid "Process name"
+msgstr "进程名称"
+
+msgid "Executable"
+msgstr "可执行文件"
+
+msgid "Observation source"
+msgstr "观测来源"
+
+msgid "Application identifier"
+msgstr "应用标识符"
+
+msgid "Application name"
+msgstr "应用名称"
+
+msgid "Application run"
+msgstr "应用运行记录"
+
+msgid "Application runs"
+msgstr "应用运行记录列表"
+
+msgid "Open segment"
+msgstr "未结束的片段"
+
+msgid "Session segment"
+msgstr "会话片段"
+
+msgid "Session segments"
+msgstr "会话片段列表"
+
+msgid "Application segment"
+msgstr "应用使用片段"
+
+msgid "Application segments"
+msgstr "应用使用片段列表"
+
+msgid "Issue identifier"
+msgstr "问题标识符"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Timestamp"
+msgstr "时间戳"
+
+msgid "Reason"
+msgstr "原因"
+
+msgid "Window identifier"
+msgstr "窗口标识符"
+
+msgid "Activity issue"
+msgstr "活动记录问题"
+
+msgid "Activity issues"
+msgstr "活动记录问题列表"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Parent-facing application name; it is not a recognition condition."
+msgstr "供家长查看的应用名称，不用于识别应用。"
+
+msgid "Application"
+msgstr "应用"
+
+msgid "Applications"
+msgstr "应用"
+
+msgid "Provide at least one valid detection rule and remove duplicate rules."
+msgstr "请至少提供一条有效的识别规则，并删除重复规则。"
+
+msgid "Optional exact application identity from recorded activity."
+msgstr "活动记录中的确切应用标识符（可选）。"
+
+msgid "Process name match"
+msgstr "进程名称匹配方式"
+
+msgid "Executable match"
+msgstr "可执行文件匹配方式"
+
+msgid "Window title"
+msgstr "窗口标题"
+
+msgid "Window title match"
+msgstr "窗口标题匹配方式"
+
+msgid "Detection rule"
+msgstr "识别规则"
+
+msgid "Detection rules"
+msgstr "识别规则"
+
+msgid "Check the recognition conditions, matching methods and regular expressions."
+msgstr "请检查识别条件、匹配方式和正则表达式。"
+
+msgid "Created"
+msgstr "创建时间"
+
+msgid "Updated"
+msgstr "更新时间"
+
+msgid "Do not monitor"
+msgstr "不监控"
+
+msgid "Monitor only"
+msgstr "仅监控"
+
+msgid "Monitor and restrict"
+msgstr "监控并限制"
+
+msgid "Allowed"
+msgstr "已允许"
+
+msgid "Blocked"
+msgstr "已阻止"
+
+msgid "Online"
+msgstr "在线"
+
+msgid "Overdue"
+msgstr "连接延迟"
+
+msgid "Offline"
+msgstr "离线"
+
+msgid "Waiting for sync"
+msgstr "等待同步"
+
+msgctxt "configuration delivery status"
+msgid "Applied"
+msgstr "已应用"
+
+msgid "Exact"
+msgstr "完全匹配"
+
+msgid "Contains"
+msgstr "包含"
+
+msgid "Regular expression"
+msgstr "正则表达式"
+
+msgid "Done"
+msgstr "已完成"
+
+msgid "Failed"
+msgstr "失败"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Global update"
+msgstr "全局更新"
+
+msgid "Command type understood by sanex."
+msgstr "sanex 支持的命令类型。"
+
+msgid "Payload"
+msgstr "载荷"
+
+msgid "Command parameters sent to sanex."
+msgstr "发送给 sanex 的命令参数。"
+
+msgid "Result status"
+msgstr "结果状态"
+
+msgid "Result error"
+msgstr "错误信息"
+
+msgid "Completed"
+msgstr "完成时间"
+
+msgid "Client command"
+msgstr "客户端命令"
+
+msgid "Client commands"
+msgstr "客户端命令列表"
+
+msgid "Only failed commands can be repeated."
+msgstr "只能重试失败的命令。"
+
+msgid "Command payload must be an object."
+msgstr "命令载荷必须是对象。"
+
+msgid "A completed command requires completion time."
+msgstr "已完成的命令必须有完成时间。"
+
+msgid "Result details require a terminal status."
+msgstr "只有达到最终状态才能提供结果详情。"
+
+msgid "A familiar name shown in the web interface."
+msgstr "在网页界面中显示的易记名称。"
+
+msgid "Hostname"
+msgstr "主机名"
+
+msgid "Hostname most recently reported by sanex."
+msgstr "sanex 上次报告的主机名。"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Installed sanex package version."
+msgstr "已安装的 sanex 软件包版本。"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Registration and client-access state."
+msgstr "注册和客户端访问状态。"
+
+msgid "Client certificate fingerprint"
+msgstr "客户端证书指纹"
+
+msgid "SHA-256 fingerprint of the issued client certificate."
+msgstr "已签发客户端证书的 SHA-256 指纹。"
+
+msgid "Public key fingerprint"
+msgstr "公钥指纹"
+
+msgid "SHA-256 fingerprint of the registration CSR public key."
+msgstr "注册请求（CSR）中公钥的 SHA-256 指纹。"
+
+msgid "Client certificate"
+msgstr "客户端证书"
+
+msgid "Issued client certificate retained for registration recovery."
+msgstr "为恢复注册而保留的已签发客户端证书。"
+
+msgid "Last IP address"
+msgstr "上次 IP 地址"
+
+msgid "Source address of the latest authenticated request."
+msgstr "上次已验证请求的来源地址。"
+
+msgid "Last seen"
+msgstr "上次连接"
+
+msgid "Time of the latest authenticated request."
+msgstr "上次已验证请求的时间。"
+
+msgid "Technical log"
+msgstr "技术日志"
+
+msgid "Latest diagnostic log received from sanex."
+msgstr "上次从 sanex 收到的诊断日志。"
+
+msgid "Technical log received"
+msgstr "收到技术日志的时间"
+
+msgid "Server time when the latest diagnostic log was received."
+msgstr "收到最新诊断日志时的服务器时间。"
+
+msgid "IANA timezone used to evaluate weekly schedules."
+msgstr "用于计算每周时间表的 IANA 时区。"
+
+msgid "Synchronization interval"
+msgstr "同步间隔"
+
+msgid "Seconds between successful complete synchronization cycles."
+msgstr "两次成功完成完整同步之间的秒数。"
+
+msgid "Discovery interval"
+msgstr "发现间隔"
+
+msgid "Seconds between discovery attempts while synchronization is required."
+msgstr "需要同步时两次发现尝试之间的秒数。"
+
+msgid "Walk interval"
+msgstr "扫描间隔"
+
+msgid "Maximum seconds between session, window and process scans."
+msgstr "两次扫描会话、窗口和进程之间的最长间隔（秒）。"
+
+msgid "Save interval"
+msgstr "保存间隔"
+
+msgid "Maximum seconds between persistent runtime-state saves."
+msgstr "两次将运行状态写入磁盘之间的最长间隔（秒）。"
+
+msgid "Minimum process duration"
+msgstr "进程最短运行时间"
+
+msgid "Minimum process duration in seconds retained in statistics."
+msgstr "计入统计的进程最短运行时间（秒）。"
+
+msgid "Current configuration"
+msgstr "当前配置"
+
+msgid "Configuration currently offered to this computer."
+msgstr "当前提供给此电脑的配置。"
+
+msgid "Applied configuration"
+msgstr "已应用的配置"
+
+msgid "Configuration most recently confirmed by sanex."
+msgstr "sanex 上次确认的配置。"
+
+msgid "Computers"
+msgstr "电脑"
+
+msgid "Must be an available IANA timezone name."
+msgstr "必须是可用的 IANA 时区名称。"
+
+msgid "Must not exceed sync_interval."
+msgstr "不能超过 sync_interval。"
+
+msgid "Must not exceed save_interval."
+msgstr "不能超过 save_interval。"
+
+msgid "The configuration must belong to this computer."
+msgstr "配置必须属于此电脑。"
+
+msgid "Identifier"
+msgstr "标识符"
+
+msgid "JSON payload"
+msgstr "JSON 数据"
+
+msgid "Complete ready-to-send sanex configuration."
+msgstr "可直接发送的完整 sanex 配置。"
+
+msgid "Computer configuration"
+msgstr "电脑配置"
+
+msgid "Computer configurations"
+msgstr "电脑配置列表"
+
+msgid "Exact sanex package version to install."
+msgstr "要安装的 sanex 软件包的确切版本。"
+
+msgid "Active"
+msgstr "启用"
+
+msgid "Global sanex update"
+msgstr "sanex 全局更新"
+
+msgid "Global sanex updates"
+msgstr "sanex 全局更新列表"
+
+msgid "Name shown to the parent in the browser interface."
+msgstr "家长在浏览器中看到的名称。"
+
+msgid "People"
+msgstr "人员"
+
+msgid "Exact case-sensitive name from /proc/PID/comm, up to 15 characters."
+msgstr "/proc/PID/comm 中的确切名称，区分大小写，最多 15 个字符。"
+
+msgid "Ignore process"
+msgstr "忽略进程"
+
+msgid "Include this exact name in configurations sent to sanex."
+msgstr "在发送给 sanex 的配置中加入此名称，保持原样。"
+
+msgid "Ignored process"
+msgstr "已忽略的进程"
+
+msgid "Ignored processes"
+msgstr "已忽略的进程列表"
+
+msgid "Exclusions changed. Reload the page."
+msgstr "排除项已更改。请重新加载页面。"
+
+msgid "Check the process names and remove duplicates."
+msgstr "请检查进程名称并删除重复项。"
+
+msgid "Schedules"
+msgstr "时间表"
+
+msgid "Weekday mask with Monday in the lowest bit and Sunday in the seventh bit."
+msgstr "星期掩码，最低位代表周一，第七位代表周日。"
+
+msgid "Start minute"
+msgstr "开始分钟"
+
+msgid "End minute"
+msgstr "结束分钟"
+
+msgid "Include in schedule"
+msgstr "纳入时间表"
+
+msgid "Apply limits"
+msgstr "应用限制"
+
+msgid "When disabled, allow access during this interval without session or application limits."
+msgstr "关闭后，此时段允许使用电脑，且不限制会话或应用。"
+
+msgid "Maximum sessions"
+msgstr "会话次数上限"
+
+msgid "Maximum duration"
+msgstr "时长上限"
+
+msgid "Maximum duration of one session in seconds; empty means unlimited."
+msgstr "单次会话最长时长（秒）。留空表示不限。"
+
+msgid "Break duration"
+msgstr "休息时长"
+
+msgid "Required break duration in seconds; zero disables the break."
+msgstr "强制休息时长（秒）。设为零则无需休息。"
+
+msgid "Interval"
+msgstr "时段"
+
+msgid "Enabled intervals must not overlap."
+msgstr "启用的时段不能重叠。"
+
+msgid "Maximum time"
+msgstr "时间上限"
+
+msgid "Maximum total usage time in seconds; empty means unlimited."
+msgstr "累计使用时长上限（秒）。留空表示不限。"
+
+msgid "Maximum launches"
+msgstr "启动次数上限"
+
+msgid "Application limit"
+msgstr "应用限额"
+
+msgid "Application limits"
+msgstr "应用限额"
+
+msgid "Optional person represented by this browser user."
+msgstr "此网页用户代表的人员（可选）。"
+
+msgid "Fingerprint must contain 64 lowercase hexadecimal characters."
+msgstr "指纹必须包含 64 个小写十六进制字符。"
+
+msgid "Activity"
+msgstr "活动"
+
+msgid "Users"
+msgstr "用户"
+
+msgid "Commands"
+msgstr "命令"
+
+msgid "Breadcrumbs"
+msgstr "导航路径"
+
+msgid "Could not save. Reload the page and try again."
+msgstr "保存失败。请重新加载页面后重试。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Process exclusions"
+msgstr "排除的进程"
+
+msgid "For all users and computers. Excluded processes are not tracked or limited. Session time and history are unchanged."
+msgstr "适用于所有用户和电脑。排除的进程不会被记录或限制。会话时长和历史记录不变。"
+
+msgid "Exact Linux process name, up to 15 characters. Case-sensitive."
+msgstr "Linux 进程的确切名称，最多 15 个字符，区分大小写。"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Add process"
+msgstr "添加进程"
+
+msgid "Limits will not apply to excluded processes:"
+msgstr "以下排除的进程将不受限制："
+
+msgid "Save for everyone"
+msgstr "为所有人保存"
+
+msgid "Synchronization unavailable"
+msgstr "无法同步"
+
+msgid "Waiting for the computer to confirm receipt"
+msgstr "等待电脑确认接收"
+
+msgid "Computer offline · waiting for connection"
+msgstr "电脑离线 · 等待连接"
+
+msgid "The computer received the settings"
+msgstr "电脑已收到设置"
+
+msgid "Not monitored"
+msgstr "未监控"
+
+msgid "Current status"
+msgstr "当前状态"
+
+msgid "Who uses this account?"
+msgstr "谁在使用此账户？"
+
+msgid "Unassigned"
+msgstr "未分配"
+
+msgid "Create user"
+msgstr "创建用户"
+
+msgid "Only the user link changes. The schedule and limits stay the same."
+msgstr "仅更改关联的用户。时间表和限额保持不变。"
+
+msgid "Save link"
+msgstr "保存关联"
+
+msgid "Monitoring and limits"
+msgstr "监控和限制"
+
+msgid "Monitoring only"
+msgstr "仅监控"
+
+msgid "No monitoring"
+msgstr "不监控"
+
+#, python-format
+msgid "Limits on schedule “%(name)s”"
+msgstr "按“%(name)s”时间表限制"
+
+msgid "Configure"
+msgstr "设置"
+
+#, python-brace-format
+msgid "Schedule “{previous}” will be replaced by “{next}”."
+msgstr "时间表“{previous}”将替换为“{next}”。"
+
+#, python-brace-format
+msgid "Schedule “{previous}” will be replaced by a copy of “{next}”."
+msgstr "时间表“{previous}”将替换为“{next}”的副本。"
+
+msgid "Times are local to each computer."
+msgstr "时间以各电脑的本地时间为准。"
+
+msgid "Save without assigning"
+msgstr "保存但不分配"
+
+msgid "Accounts with limits"
+msgstr "受限账户"
+
+msgid "Select at least one day for each interval."
+msgstr "每个时段请至少选择一天。"
+
+msgid "Check the start and end times. Use HH:MM; an interval must end later on the same day."
+msgstr "请检查起止时间（时:分）。结束时间必须晚于开始时间且在同一天。"
+
+msgid "Applied ranges must not overlap."
+msgstr "生效的时段不能重叠。"
+
+msgid "Check the highlighted limits and application names."
+msgstr "请检查标出的限额和应用名称。"
+
+msgid "Enter minutes, launches or both."
+msgstr "请输入分钟数、启动次数或两者。"
+
+msgid "The schedule currently blocks access."
+msgstr "当前时间表不允许使用电脑。"
+
+msgid "The schedule allows access. The computer also checks breaks and remaining sessions."
+msgstr "时间表允许使用电脑。电脑还会检查休息时间和剩余会话次数。"
+
+msgid "Next scheduled start"
+msgstr "下次允许开始的时间"
+
+msgid "Interval disabled"
+msgstr "时段已停用"
+
+msgid "After saving"
+msgstr "保存后"
+
+msgid "Choose whether to change the shared schedule or create a copy."
+msgstr "请选择修改共享时间表或创建副本。"
+
+msgid "The new schedule blocks access now. An active session may end. Save anyway?"
+msgstr "新时间表将立即禁止使用电脑，当前会话可能会结束。仍要保存吗？"
+
+msgid "Set user"
+msgstr "指定用户"
+
+msgid "Use another schedule"
+msgstr "使用其他时间表"
+
+msgid "Do not collect activity or restrict access."
+msgstr "不记录活动，也不限制使用。"
+
+msgid "Record sessions and applications without restricting access."
+msgstr "记录会话和应用使用情况，不限制使用。"
+
+msgid "Record activity and enforce the schedule and quotas."
+msgstr "记录活动并执行时间表和限额。"
+
+msgid "The saved schedule will be kept. Draft changes to limits will not be saved."
+msgstr "保留已保存的时间表。对限额的未保存修改将丢失。"
+
+#, python-format
+msgid "Schedule “%(name)s”"
+msgstr "时间表“%(name)s”"
+
+msgid "When can the computer be used?"
+msgstr "什么时候可以使用电脑？"
+
+msgid "Shared schedule"
+msgstr "共享时间表"
+
+msgid "Change for everyone"
+msgstr "为所有人更改"
+
+msgid "Create a separate copy"
+msgstr "创建独立副本"
+
+msgid "Each account has its own counters."
+msgstr "每个账户单独计数。"
+
+msgid "The schedule and limits will be independent. Application detection rules stay shared."
+msgstr "时间表和限额相互独立，应用识别规则仍然共享。"
+
+msgid "Outside these hours access is blocked. The day ends at 24:00."
+msgstr "这些时段以外禁止使用电脑。每天在 24:00 结束。"
+
+msgid "Add interval"
+msgstr "添加时段"
+
+msgid "Interval actions"
+msgstr "时段操作"
+
+msgid "Enable this interval"
+msgstr "启用此时段"
+
+msgid "Temporarily disable this interval"
+msgstr "暂时停用此时段"
+
+msgid "Turn on limits for this interval"
+msgstr "启用此时段的限制"
+
+msgid "Turn off limits for this interval"
+msgstr "关闭此时段的限制"
+
+msgid "Remove interval"
+msgstr "移除时段"
+
+msgid "Start time"
+msgstr "开始时间"
+
+msgid "End time"
+msgstr "结束时间"
+
+msgid "Access is allowed without session or application limits during this interval."
+msgstr "此时段允许使用电脑，且不限制会话或应用。"
+
+msgid "Sessions"
+msgstr "会话"
+
+msgid "One session"
+msgstr "单次会话"
+
+msgid "min"
+msgstr "分钟"
+
+msgid "Break"
+msgstr "休息"
+
+msgid "Sessions per interval"
+msgstr "每时段会话次数"
+
+msgid "Empty means unlimited. Zero break means no break."
+msgstr "留空表示不限。休息时间为零表示无需休息。"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Limits apply to the selected interval. Leave one field empty for no limit, or enter zero to block the application."
+msgstr "限额适用于所选时段。某项留空表示该项不限，输入零可禁止使用此应用。"
+
+msgid "Separate rules have separate application counters. Time already used may not count towards the new limit."
+msgstr "不同规则分别统计应用使用量。已用时间可能不计入新限额。"
+
+msgid "Discard changes"
+msgstr "放弃更改"
+
+msgid "Limit paused"
+msgstr "限额已暂停"
+
+msgid "Minutes"
+msgstr "分钟数"
+
+msgid "Launches"
+msgstr "启动次数"
+
+msgid "Application actions"
+msgstr "应用操作"
+
+msgid "Resume limit"
+msgstr "恢复限额"
+
+msgid "Pause limit"
+msgstr "暂停限额"
+
+msgid "Remove application"
+msgstr "移除应用"
+
+msgid "Could not load this schedule. No settings have changed."
+msgstr "无法加载此时间表。设置未更改。"
+
+msgid "A copy has its own schedule and limits. Application detection rules stay shared. Limits will be enabled after saving."
+msgstr "副本有独立的时间表和限额。应用识别规则仍然共享。保存后限额将生效。"
+
+msgid "Copy settings"
+msgstr "复制设置"
+
+msgid "Use together"
+msgstr "共同使用"
+
+msgid "Enter process name"
+msgstr "输入进程名称"
+
+msgid "Schedule name"
+msgstr "时间表名称"
+
+msgid "This schedule"
+msgstr "此时间表"
+
+msgid "Assign to"
+msgstr "分配给"
+
+msgid "Select accounts to enable monitoring and limits, or leave all unchecked to assign later."
+msgstr "选择账户以启用监控和限制。若要稍后分配，请暂不勾选任何账户。"
+
+msgid "Not linked to a user"
+msgstr "未关联用户"
+
+msgid "Enable JavaScript to edit the schedule."
+msgstr "请启用 JavaScript 以编辑时间表。"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "No matches"
+msgstr "无匹配项"
+
+msgid "Main navigation"
+msgstr "主导航"
+
+msgid "Sign out"
+msgstr "退出登录"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Command ID"
+msgstr "命令 ID"
+
+msgid "Queued"
+msgstr "已加入队列"
+
+msgid "Last updated"
+msgstr "上次更新"
+
+msgid "Result"
+msgstr "结果"
+
+msgid "Error"
+msgstr "错误"
+
+msgid "Repeat command"
+msgstr "重试命令"
+
+msgid "Command history pages"
+msgstr "命令历史分页"
+
+#, python-format
+msgid "Page %(current)s of %(total)s"
+msgstr "第 %(current)s 页，共 %(total)s 页"
+
+msgid "Previous"
+msgstr "上一页"
+
+msgid "Next"
+msgstr "下一页"
+
+msgid "No commands match the selected filters."
+msgstr "没有符合所选筛选条件的命令。"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Command history"
+msgstr "命令历史"
+
+msgid "Log"
+msgstr "日志"
+
+msgctxt "computer"
+msgid "Edit"
+msgstr "编辑"
+
+msgid "No issues were reported for this period."
+msgstr "此时间范围内未报告问题。"
+
+#, python-format
+msgid "Only the latest %(limit)s issues are shown. Narrow the filters to see a smaller period."
+msgstr "仅显示最近 %(limit)s 个问题。请选择更短的时间范围。"
+
+msgid "Search Sanex log"
+msgstr "搜索 Sanex 日志"
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Could not copy. Select the log text and copy it."
+msgstr "复制失败。请选中日志文本并复制。"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "No diagnostic logs have been received."
+msgstr "尚未收到诊断日志。"
+
+msgid "Registration is open"
+msgstr "注册已开放"
+
+msgid "The first computer using this code will be registered."
+msgstr "首台使用此代码的电脑将被注册。"
+
+msgid "Registration code"
+msgstr "注册码"
+
+msgid "On the computer being registered, run as root:"
+msgstr "在要注册的电脑上以 root 身份运行："
+
+msgid "Registration closes in"
+msgstr "注册将在以下时间后关闭"
+
+msgid "Registration time remaining"
+msgstr "剩余注册时间"
+
+msgid "Refresh registration state"
+msgstr "刷新注册状态"
+
+msgid "Open registration and run the command on the new computer."
+msgstr "请开放注册，然后在新电脑上运行命令。"
+
+msgid "Open registration for 30 seconds"
+msgstr "开放注册 30 秒"
+
+msgid "Computer list"
+msgstr "电脑列表"
+
+msgid "Computer settings"
+msgstr "电脑设置"
+
+msgid "Waiting for accounts from this computer."
+msgstr "正在等待此电脑发送账户信息。"
+
+msgid "No computers have been registered."
+msgstr "尚未注册电脑。"
+
+msgid "Update sanex"
+msgstr "更新 sanex"
+
+msgid "The selected version will be offered to all allowed computers."
+msgstr "将向所有获准的电脑提供所选版本。"
+
+msgid "Replace update"
+msgstr "替换更新"
+
+msgid "Schedule update"
+msgstr "安排更新"
+
+msgid "The update was cancelled. Updates already accepted by UMA may still finish."
+msgstr "更新已取消。UMA 已接受的更新仍可能完成。"
+
+msgid "The update is active. There are no allowed computers yet; newly allowed computers will receive it."
+msgstr "更新已启用。目前还没有获准的电脑，新获准的电脑将收到此更新。"
+
+#, python-format
+msgid "Update queued for %(created)s computer."
+msgid_plural "Update queued for %(created)s computers."
+msgstr[0] "已将 %(created)s 台电脑的更新加入队列。"
+
+#, python-format
+msgid "Active update: sanex %(version)s."
+msgstr "当前更新：sanex %(version)s。"
+
+msgid "Cancel update"
+msgstr "取消更新"
+
+msgid "Connect computer"
+msgstr "连接电脑"
+
+msgid "Filters"
+msgstr "筛选条件"
+
+msgid "Clear filters"
+msgstr "清除筛选条件"
+
+msgid "Any <strong>one</strong> rule is enough. If several match, time is counted only once."
+msgstr "只要符合<strong>任意一条</strong>规则即可。即使符合多条规则，也只计时一次。"
+
+msgid "Add rule"
+msgstr "添加规则"
+
+msgid "Fill in the condition or remove it."
+msgstr "请填写或移除此条件。"
+
+msgid "Shorten the condition value."
+msgstr "请缩短条件值。"
+
+msgid "This rule is already on the list."
+msgstr "列表中已有此规则。"
+
+msgid "Save rules"
+msgstr "保存规则"
+
+msgid "or"
+msgstr "或"
+
+msgid "Edit rule"
+msgstr "编辑规则"
+
+msgid "Remove rule"
+msgstr "移除规则"
+
+msgid "Add condition"
+msgstr "添加条件"
+
+msgctxt "detection editor"
+msgid "Done"
+msgstr "完成"
+
+msgid "and"
+msgstr "且"
+
+msgid "Property"
+msgstr "属性"
+
+msgid "For example, desktop:firefox"
+msgstr "例如 desktop:firefox"
+
+msgid "For example, firefox"
+msgstr "例如 firefox"
+
+msgid "For example, /usr/lib/firefox/firefox"
+msgstr "例如 /usr/lib/firefox/firefox"
+
+msgid "Executable path"
+msgstr "可执行文件路径"
+
+msgid "For example, Mozilla Firefox"
+msgstr "例如 Mozilla Firefox"
+
+msgid "Comparison"
+msgstr "比较方式"
+
+msgid "Remove condition"
+msgstr "移除条件"
+
+msgid "Select an application"
+msgstr "选择应用"
+
+msgid "Enter a whole number of minutes, at least one."
+msgstr "请输入至少为 1 的整数分钟数。"
+
+msgid "Time per day"
+msgstr "每日时长"
+
+msgid "Time for this interval"
+msgstr "此时段可用时长"
+
+msgid "Enable and save"
+msgstr "启用并保存"
+
+msgid "Loading…"
+msgstr "加载中…"
+
+msgid "When the limit applies"
+msgstr "限额生效时间"
+
+msgid "Time is currently unlimited."
+msgstr "当前没有时间限制。"
+
+msgid "Launch limit stays unchanged:"
+msgstr "启动次数上限保持不变："
+
+msgid "Limits will be enabled"
+msgstr "将启用限制"
+
+msgid "Only this application will be limited. Sign-in remains available around the clock."
+msgstr "仅限制此应用。仍可随时登录。"
+
+msgid "The saved schedule and all its limits will take effect."
+msgstr "已保存的时间表及其所有限额将生效。"
+
+msgid "Other intervals stay unchanged."
+msgstr "其他时段保持不变。"
+
+msgid "Changes to detection rules apply on all computers."
+msgstr "识别规则的更改适用于所有电脑。"
+
+msgid "Correct the filters to view activity."
+msgstr "请修正筛选条件以查看活动。"
+
+msgid "Connect your first computer"
+msgstr "连接第一台电脑"
+
+msgid "Enable monitoring for an account to see its activity here."
+msgstr "为账户启用监控后，即可在此查看其活动。"
+
+msgid "Register a computer"
+msgstr "注册电脑"
+
+msgid "No accounts with activity collection enabled match this selection."
+msgstr "所选范围内没有启用活动记录的账户。"
+
+msgid "Manage accounts"
+msgstr "管理账户"
+
+msgid "No activity data has been received for these accounts yet."
+msgstr "尚未收到这些账户的活动数据。"
+
+msgid "Screen time"
+msgstr "屏幕使用时间"
+
+msgid "hourly, in minutes"
+msgstr "按小时统计，单位：分钟"
+
+msgid "daily, in minutes"
+msgstr "按天统计，单位：分钟"
+
+msgid "Last received"
+msgstr "上次接收"
+
+msgid "Total"
+msgstr "总计"
+
+msgid "No screen time was recorded for this period."
+msgstr "此时间范围内没有屏幕使用记录。"
+
+msgid "No application use was recorded for this period."
+msgstr "此时间范围内没有应用使用记录。"
+
+msgid "All applications"
+msgstr "全部应用"
+
+msgid "Search applications"
+msgstr "搜索应用"
+
+msgid "Last used"
+msgstr "上次使用"
+
+msgid "No duration yet"
+msgstr "暂无时长记录"
+
+msgid "Edit limit"
+msgstr "编辑限额"
+
+msgid "Limit"
+msgstr "限制"
+
+msgid "Edit user"
+msgstr "编辑用户"
+
+msgid "New user"
+msgstr "新用户"
+
+msgid "Shared schedules"
+msgstr "共享时间表"
+
+msgid "Add user"
+msgstr "添加用户"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "No accounts linked"
+msgstr "未关联账户"
+
+msgid "Link an account"
+msgstr "关联账户"
+
+msgid "No people have been added."
+msgstr "尚未添加用户。"
+
+msgid "Limits paused"
+msgstr "限制已暂停"
+
+msgid "Not assigned to anyone"
+msgstr "未分配给任何人"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "No schedules yet. You can create one before adding users."
+msgstr "暂无时间表。你可以先创建时间表，再添加用户。"
+
+msgid "Create schedule"
+msgstr "创建时间表"
+
+msgid "Sign in"
+msgstr "登录"
+
+msgid "Use your parent account to continue."
+msgstr "请使用家长账户登录。"
+
+msgid "Account settings saved."
+msgstr "账户设置已保存。"
+
+msgid "Edit schedule"
+msgstr "编辑时间表"
+
+msgid "New schedule"
+msgstr "新时间表"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Email"
+msgstr "电子邮箱"
+
+msgid "Sign in is disabled."
+msgstr "登录已禁用。"
+
+msgid "There is more than one user with this e-mail. Please use your username to log in."
+msgstr "多个用户使用此电子邮箱。请使用用户名登录。"
+
+msgid "Command queued again."
+msgstr "命令已重新加入队列。"
+
+msgid "An identical command is already pending."
+msgstr "已有相同命令等待执行。"
+
+msgid "Computer settings saved."
+msgstr "电脑设置已保存。"
+
+msgid "Screen time by hour"
+msgstr "每小时屏幕使用时间"
+
+msgid "Screen time by day"
+msgstr "每日屏幕使用时间"
+
+msgid "No user"
+msgstr "无用户"
+
+msgid "h"
+msgstr "小时"
+
+msgid "sec"
+msgstr "秒"
+
+msgid "Unknown reason"
+msgstr "原因未知"
+
+msgid "This window does not support automatic closing."
+msgstr "此窗口不支持自动关闭。"
+
+msgid "The application window could not be closed."
+msgstr "无法关闭应用窗口。"
+
+msgid "The application did not close its window in time."
+msgstr "应用未及时关闭窗口。"
+
+msgid "Application limit reached. No window is available to close."
+msgstr "已达到应用限额。没有可关闭的窗口。"
+
+msgid "Restored from backup. Some usage and quota data may be missing."
+msgstr "已从备份恢复。部分使用记录和配额数据可能缺失。"
+
+msgid "Accounting restarted without a backup. Previous quota usage may be missing."
+msgstr "未使用备份就重新开始统计。之前的配额使用记录可能缺失。"
+
+msgid "Activity could not be reconciled with the computer."
+msgstr "无法与电脑核对活动数据。"
+
+msgid "The computer isolated a damaged activity record."
+msgstr "电脑已隔离一条损坏的活动记录。"
+
+msgid "The computer could not send an oversized activity record."
+msgstr "电脑无法发送一条过大的活动记录。"
+
+msgid "Person saved."
+msgstr "用户已保存。"
+
+msgid "Choose an existing user or enter a new name."
+msgstr "请选择已有用户或输入新名称。"
+
+msgid "Check the user and account."
+msgstr "请检查用户和账户。"
+
+msgid "The assignment changed. Reload the page."
+msgstr "分配已更改。请重新加载页面。"
+
+msgid "Invalid process list."
+msgstr "进程列表无效。"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Last 7 days"
+msgstr "过去 7 天"
+
+msgid "Last 30 days"
+msgstr "过去 30 天"

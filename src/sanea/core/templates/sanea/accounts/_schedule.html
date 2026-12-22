@@ -1,0 +1,208 @@
+{% load i18n %}
+<form id="schedule-card" hidden method="post" action="{{ save_url }}" novalidate
+      data-pending="{% translate 'Waiting for the computer to confirm receipt' %}"
+      data-status="{% translate 'Current status' %}"
+      data-zone="{{ account.computer.timezone }}"
+      data-replace="{% translate 'Schedule “{previous}” will be replaced by “{next}”.' %}"
+      data-replace-copy="{% translate 'Schedule “{previous}” will be replaced by a copy of “{next}”.' %}"
+      data-local="{% translate 'Times are local to each computer.' %}"
+      data-unassigned="{% translate 'Save without assigning' %}"
+      data-assigned="{% translate 'Accounts with limits' %}"
+      data-empty="{% translate 'Add at least one allowed interval.' %}"
+      data-day="{% translate 'Select at least one day for each interval.' %}"
+      data-time="{% translate 'Check the start and end times. Use HH:MM; an interval must end later on the same day.' %}"
+      data-overlap="{% translate 'Applied ranges must not overlap.' %}"
+      data-invalid="{% translate 'Check the highlighted limits and application names.' %}"
+      data-quota="{% translate 'Enter minutes, launches or both.' %}"
+      data-duplicate="{% translate 'This application is already listed in the same rule.' %}"
+      data-closed="{% translate 'The schedule currently blocks access.' %}"
+      data-open="{% translate 'The schedule allows access. The computer also checks breaks and remaining sessions.' %}"
+      data-next="{% translate 'Next scheduled start' %}"
+      data-omitted="{% translate 'Interval disabled' %}"
+      data-interval-label="{% translate 'Interval' %}"
+      data-after="{% translate 'After saving' %}"
+      data-choose="{% translate 'Choose whether to change the shared schedule or create a copy.' %}"
+      data-confirm="{% translate 'The new schedule blocks access now. An active session may end. Save anyway?' %}">
+    {% csrf_token %}
+    {{ limits_form.app_processes|json_script:"app-processes" }}
+    <p class="summary error" role="alert" data-save-error hidden data-failure="{% translate 'Could not save. Reload the page and try again.' %}"></p>
+    <a class="action back" href="{{ return_url }}"><svg class="icon" aria-hidden="true"><use href="#icon-back"/></svg>{{ return_label }}</a>
+    <div class="title">
+        {% if account %}
+            {% include "sanea/accounts/_profile.html" with heading="h1" show_delivery=True %}
+            <button type="button" class="outlined" data-open="assign-dialog"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>{% translate "Set user" %}</button>
+        {% else %}
+            <h1>{{ page_title }}</h1>
+        {% endif %}
+    </div>
+    {% if message %}{% include "sanea/_message.html" %}{% endif %}
+    <div class="layout">
+        <div class="card-stack">
+            {% if account %}
+                <section class="panel">
+                    <div class="row wrap">
+                        <h2>{% translate "Mode" %}</h2>
+                        {% if sources %}
+                            <button class="text" type="button" data-open="copy-settings">{% translate "Use another schedule" %}</button>
+                        {% endif %}
+                    </div>
+                    <div class="modes">
+                        <button type="button" data-mode="disabled"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>{% translate "No monitoring" %}</button>
+                        <button type="button" data-mode="observe"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>{% translate "Monitoring only" %}</button>
+                        <button type="button" data-mode="restrict"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>{% translate "Monitoring and limits" %}</button>
+                    </div>
+                    <p class="hint" data-mode-info="disabled">{% translate "Do not collect activity or restrict access." %}</p>
+                    <p class="hint" data-mode-info="observe">{% translate "Record sessions and applications without restricting access." %}</p>
+                    <p class="hint" data-mode-info="restrict">{% translate "Record activity and enforce the schedule and quotas." %}</p>
+                    <p class="hint" data-suspended hidden>{% translate "The saved schedule will be kept. Draft changes to limits will not be saved." %}</p>
+                    <div data-mode-info="observe">{% include "sanea/_exclusions_link.html" %}</div>
+                </section>
+            {% else %}
+                {% include "sanea/accounts/_targets.html" %}
+            {% endif %}
+            <section class="panel" data-schedule>
+                <h2>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+                    {% if account.schedule_id and not limits_form.draft.shared %}
+                        <span data-current-schedule>{% blocktranslate with name=account.schedule.name %}Schedule “{{ name }}”{% endblocktranslate %}</span>
+                    {% endif %}
+                    <span data-hours>{% translate "When can the computer be used?" %}</span>
+                </h2>
+                {% if account %}
+                    <div class="summary sharing" data-sharing hidden>
+                        <strong data-shared-name>{% translate "Shared schedule" %} · <span data-name></span></strong>
+                        <strong data-replacement aria-live="polite" hidden></strong>
+                        <ul data-recipients></ul>
+                        <div class="quick">
+                            <button type="button" data-scope="all">{% translate "Change for everyone" %}</button>
+                            <button type="button" data-scope="copy">{% translate "Create a separate copy" %}</button>
+                        </div>
+                        <p class="hint" data-together>{% translate "Each account has its own counters." %}</p>
+                        <p class="hint" data-apart>{% translate "The schedule and limits will be independent. Application detection rules stay shared." %}</p>
+                    </div>
+                {% endif %}
+                <p class="hint">{% translate "Outside these hours access is blocked. The day ends at 24:00." %}</p>
+                <div class="row wrap interval-picker">
+                    <select data-interval aria-label="{% translate 'Interval' %}" data-select-search="never"></select>
+                    <button class="text" type="button" data-add-slot>＋ {% translate "Add interval" %}</button>
+                </div>
+                <div data-slot>
+                    <div class="row wrap">
+                        <div class="quick">
+                            <button type="button" data-days="31">{% translate "Weekdays" %}</button>
+                            <button type="button" data-days="96">{% translate "Weekends" %}</button>
+                            <button type="button" data-days="127">{% translate "Every day" %}</button>
+                        </div>
+                        <details class="rule-actions" name="rule-actions">
+                            <summary aria-label="{% translate 'Interval actions' %}" title="{% translate 'Interval actions' %}">⋯</summary>
+                            <div>
+                                <button type="button" data-flag="enabled" data-on="{% translate 'Enable this interval' %}" data-off="{% translate 'Temporarily disable this interval' %}"></button>
+                                <button type="button" data-flag="quotas_enabled" data-on="{% translate 'Turn on limits for this interval' %}" data-off="{% translate 'Turn off limits for this interval' %}"></button>
+                                <button type="button" data-remove-slot>{% translate "Remove interval" %}</button>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="period">
+                        <div class="days"></div>
+                        <div class="controls">
+                            <input type="text" data-clock="since" aria-label="{% translate 'Start time' %}" maxlength="5" placeholder="00:00">
+                            – <input type="text" data-clock="till" aria-label="{% translate 'End time' %}" maxlength="5" placeholder="24:00">
+                        </div>
+                    </div>
+                    <p class="hint" data-unlimited hidden>{% translate "Access is allowed without session or application limits during this interval." %}</p>
+                </div>
+            </section>
+            <section class="panel" data-budgets>
+                <h2><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>{% translate "Sessions" %} <small data-selected></small></h2>
+                <div class="fields">
+                    <label>{% translate "One session" %}<span class="number"><input type="number" step="any" min="0" data-field="max_duration"><small>{% translate "min" %}</small></span></label>
+                    <label>{% translate "Break" %}<span class="number"><input type="number" step="any" min="0" required data-field="break_duration"><small>{% translate "min" %}</small></span></label>
+                    <label>{% translate "Sessions per interval" %}<input type="number" step="1" min="0" data-field="max_sessions"></label>
+                </div>
+                <p class="hint">{% translate "Empty means unlimited. Zero break means no break." %}</p>
+            </section>
+            <section class="panel" data-mode-info="restrict">
+                <div data-budgets>
+                    <div class="row wrap">
+                        <h2><svg class="icon" aria-hidden="true"><use href="#icon-apps"/></svg>{% translate "Applications" %} <small data-selected></small></h2>
+                        <button type="button" class="text" data-add-app>＋ {% translate "Add" %}</button>
+                    </div>
+                    <div data-apps></div>
+                    <p class="hint">{% translate "Limits apply to the selected interval. Leave one field empty for no limit, or enter zero to block the application." %}</p>
+                </div>
+                {% include "sanea/_exclusions_link.html" %}
+            </section>
+            <p class="summary warn" data-excluded hidden>{% translate "Limits will not apply to excluded processes:" %} <span></span></p>
+        </div>
+        <aside class="panel side" aria-live="polite">
+            <h2 data-title>{% translate "Schedule" %}</h2>
+            <div data-preview></div>
+            <p data-budget-warning class="summary warn" hidden>{% translate "Separate rules have separate application counters. Time already used may not count towards the new limit." %}</p>
+            <p data-problem class="summary error" role="alert" hidden></p>
+        </aside>
+    </div>
+    <div class="actions editing" hidden>
+        <button type="submit" class="main-action">{% translate "Save" %}</button>
+        <button type="button" class="text" data-cancel>{% translate "Discard changes" %}</button>
+        {% if account %}
+            <p>{{ account.computer.get_display_name }} · {{ account.login }}</p>
+        {% else %}
+            <p data-target-count></p>
+        {% endif %}
+    </div>
+    <template data-app>
+        <div class="listitem app">
+            <div class="profile"><span class="app-logo" aria-hidden="true"></span><div>
+                    <h3><span data-app-name></span> <small data-paused hidden>{% translate "Limit paused" %}</small></h3>
+                    <button class="text" type="button" data-edit-rules aria-haspopup="dialog">
+                        <span>{% translate "Detection rules" %} (<span data-count></span>)</span>
+                    </button>
+                </div></div>
+            <div class="controls">
+                <label>{% translate "Minutes" %}<input type="number" min="0" step="any" data-limit="max_time"></label>
+                <label>{% translate "Launches" %}<input type="number" min="0" step="1" data-limit="max_launches"></label>
+                <details class="rule-actions" name="rule-actions">
+                    <summary aria-label="{% translate 'Application actions' %}" title="{% translate 'Application actions' %}">⋯</summary>
+                    <div>
+                        <button type="button" data-flag="enabled" data-on="{% translate 'Resume limit' %}" data-off="{% translate 'Pause limit' %}"></button>
+                        <button type="button" data-remove>{% translate "Remove application" %}</button>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </template>
+</form>
+{% if sources %}
+<dialog id="copy-settings" aria-labelledby="copy-title">
+    <form method="dialog" data-load-error="{% translate 'Could not load this schedule. No settings have changed.' %}">
+        <h2 id="copy-title">{% translate "Use another schedule" %}</h2>
+        <label>{% translate "Schedule" %}
+            <select name="source" required data-select-search="never">
+                {% for source in sources %}
+                    <option data-schedule="{{ source.pk }}" value="{% url 'core:edit_schedule' source.pk %}?draft=1">{{ source.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <p class="hint">{% translate "A copy has its own schedule and limits. Application detection rules stay shared. Limits will be enabled after saving." %}</p>
+        <p role="alert" class="error" data-failure></p>
+        <div class="controls">
+            <button type="button" class="text" data-close>{% translate "Cancel" %}</button>
+            <button type="submit" class="outlined" value="copy">{% translate "Copy settings" %}</button>
+            <button type="submit" class="main-action" value="all">{% translate "Use together" %}</button>
+        </div>
+    </form>
+</dialog>
+{% endif %}
+<dialog id="add-application" aria-labelledby="application-title">
+    <form method="dialog">
+        <h2 id="application-title">{% translate "Application limit" %}</h2>
+        <label>{% translate "Application" %}<select data-select-search="never" name="app"><option value="">{% translate "Enter process name" %}</option></select></label>
+        <label>{% translate "Process name" %}<input name="process" maxlength="160" placeholder="firefox"></label>
+        <div class="controls">
+            <label>{% translate "Minutes" %}<input name="minutes" type="number" min="0" step="1"></label>
+            <label>{% translate "Launches" %}<input name="launches" type="number" min="0" step="1"></label>
+        </div>
+        {% translate "Add" as submit_label %}
+        {% include "sanea/_dialog_actions.html" %}
+    </form>
+</dialog>

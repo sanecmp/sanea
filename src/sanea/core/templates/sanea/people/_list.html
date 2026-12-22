@@ -1,0 +1,57 @@
+{% load i18n %}
+{% if message %}
+    <div id="people-message" class="mb-3" hx-swap-oob="outerHTML">{% include "sanea/_message.html" %}</div>
+{% endif %}
+<div class="workspace" id="people-list"{% if list_oob %} hx-swap-oob="outerHTML"{% endif %}>
+    <div class="card-stack">
+        {% for user in people %}
+            <section class="panel">
+                <div class="controls">
+                    <h2>{{ user.name }}</h2>
+                    <a class="action text" id="person-edit-{{ user.pk }}" href="{{ people_url }}?person={{ user.pk }}"
+                       hx-get="{{ people_url }}?person={{ user.pk }}" hx-target="#person-editor" hx-swap="innerHTML"
+                       aria-label="{% translate 'Rename' %}: {{ user.name }}">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-edit"></use></svg>{% translate "Rename" %}
+                    </a>
+                </div>
+                {% for account in user.accounts.all %}
+                    {% include "sanea/accounts/_row.html" with grouped_by_user=True %}
+                {% empty %}
+                    <div class="listitem">
+                        <p class="hint">{% translate "No accounts linked" %}</p>
+                        {% if unlinked %}
+                            <button type="button" class="outlined" data-assign="{{ user.pk }}" data-name="{{ user.name }}">{% translate "Link an account" %}</button>
+                        {% else %}
+                            <a class="action outlined" href="{% url 'core:computers' %}">{% translate "Computers" %}</a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </section>
+        {% empty %}
+            {% if not unlinked %}<p class="panel">{% translate "No people have been added." %}</p>{% endif %}
+        {% endfor %}
+        {% if unlinked %}
+            <section class="panel">
+                <h2>{% translate "Not linked to a user" %}</h2>
+                {% for account in unlinked %}{% include "sanea/accounts/_row.html" %}{% endfor %}
+            </section>
+            <dialog id="assign-dialog" aria-labelledby="assign-title">
+                <form method="post" action="{% url 'core:assign_user' %}" data-assignment>
+                    {% csrf_token %}
+                    <h2 id="assign-title">{% translate "Link an account" %}</h2>
+                    <p data-user-name></p>
+                    <input type="hidden" name="previous" value="">
+                    <input type="hidden" name="person">
+                    <label>{% translate "Account" %}
+                        <select data-select-search="never" name="account" required>
+                            {% for account in unlinked %}
+                                <option value="{{ account.pk }}">{{ account.computer.get_display_name }} · {{ account.login }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    {% include "sanea/_dialog_actions.html" %}
+                </form>
+            </dialog>
+        {% endif %}
+    </div>
+</div>

@@ -1,0 +1,27 @@
+{% load i18n %}
+<section class="panel">
+    <label>{% translate "Schedule name" %}
+        <input name="name" required maxlength="160" value="{{ schedule.name }}" autocomplete="off">
+    </label>
+    <fieldset class="targets" data-observe="{% translate 'Monitoring only' %}" data-fallback="{% translate 'This schedule' %}">
+        <legend>{% translate "Assign to" %}</legend>
+        <p class="hint">{% translate "Select accounts to enable monitoring and limits, or leave all unchecked to assign later." %}</p>
+        {% for account in limits_form.accounts %}
+            {% ifchanged account.person_id %}
+                <h3>{{ account.person.name|default:_("Not linked to a user") }}</h3>
+            {% endifchanged %}
+            <label>
+                <input type="checkbox" value="{{ account.pk }}" data-target-zone="{{ account.computer.timezone }}"
+                       {% if account.schedule_id and account.schedule_id != schedule.pk %}data-previous="{{ account.schedule.name }}"{% endif %}
+                       {% if schedule and account.schedule_id == schedule.pk and account.mode == 'restrict' %}checked{% endif %}>
+                <span>{{ account.computer.get_display_name }} · {{ account.login }}</span>
+                <small>
+                    {% if account.mode == "restrict" %}{{ account.schedule.name }}{% else %}{% include "sanea/accounts/_mode.html" %}{% endif %}
+                    {% if account.schedule_id and account.mode != "restrict" %} · {{ account.schedule.name }}{% endif %}
+                    <strong hidden></strong>
+                </small>
+                <strong class="replacement" aria-live="polite" hidden></strong>
+            </label>
+        {% endfor %}
+    </fieldset>
+</section>

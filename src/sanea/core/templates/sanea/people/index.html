@@ -1,0 +1,22 @@
+{% extends "sanea/base.html" %}
+{% load staticv from etc_misc %}
+
+{% block content %}
+{% include "sanea/people/_header.html" %}
+<div id="people-message" class="mb-3"></div>
+<dialog id="person-dialog" class="modal" data-editor-dialog data-dialog-fallback="person-add"
+        aria-labelledby="person-dialog-title"{% if person_form or show_schedules %} open{% endif %}>
+    <div id="person-editor" class="modal-box" data-dialog-editor>
+        {% if show_schedules %}
+            {% include "sanea/people/_schedules.html" %}
+        {% elif person_form %}
+            {% include "sanea/people/_editor.html" %}
+        {% endif %}
+    </div>
+</dialog>
+{% include "sanea/people/_list.html" %}
+{% endblock %}
+
+{% block extra_body %}
+<script src="{% staticv 'sanea/js/workspace.js' %}"></script>
+{% endblock %}

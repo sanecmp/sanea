@@ -1,0 +1,1 @@
+{% load i18n %}{% if account.mode == 'restrict' %}{% translate "Monitoring and limits" %}{% elif account.mode == 'observe' %}{% translate "Monitoring only" %}{% else %}{% translate "No monitoring" %}{% endif %}

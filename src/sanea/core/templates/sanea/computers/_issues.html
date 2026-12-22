@@ -1,0 +1,42 @@
+{% load i18n %}
+<section id="log-issues" aria-labelledby="issue-heading">
+    <div class="row wrap">
+        <h3 id="issue-heading">{% translate "Activity issues" %} <small>{{ issue_rows|length }}{% if issues_truncated %}+{% endif %}</small></h3>
+        {% url "core:computers" as log_url %}
+        <form id="issue-filter" method="get" action="{{ log_url }}" class="controls"
+              hx-get="{{ log_url }}" hx-target="#log-issues" hx-swap="outerHTML" hx-sync="this:replace">
+            <input type="hidden" name="log" value="{{ log_computer.pk }}">
+            <label class="sr-only" for="{{ issue_filter.period.id_for_label }}">{{ issue_filter.period.label }}</label>
+            {{ issue_filter.period.as_widget }}
+            <label class="sr-only" for="{{ issue_filter.day.id_for_label }}">{% translate "Selected day" %}</label>
+            {{ issue_filter.day.as_widget }}
+            <noscript><button type="submit" class="outlined">{% translate "Apply" %}</button></noscript>
+        </form>
+    </div>
+    {{ issue_filter.errors }}
+    {% for issue in issue_rows %}
+        {% ifchanged issue.account.pk %}
+            <p class="issue-account" title="{{ issue.account.login }} · UID {{ issue.account.uid }}">
+                {{ issue.account.person.name|default:issue.account.login|default:issue.account.uid }}
+            </p>
+        {% endifchanged %}
+        <div class="issue">
+            <time datetime="{{ issue.timestamp|date:'c' }}" title="{{ issue.timestamp|date:'Y-m-d H:i' }}">
+                {{ issue.timestamp|date:"d.m.Y" }} <span>{{ issue.timestamp|date:"H:i" }}</span>
+            </time>
+            <div>
+                {% if issue.application %}<b>{{ issue.application }}</b> · {% endif %}{{ issue.reason }}
+                {% if issue.last_observed %}
+                    <p class="hint">{% translate "Last observed" %}:
+                        <time datetime="{{ issue.last_observed|date:'c' }}" title="{{ issue.last_observed|date:'SHORT_DATETIME_FORMAT' }}">
+                            {% if issue.last_observed.date != issue.timestamp.date %}{{ issue.last_observed|date:"d.m.Y" }} {% endif %}{{ issue.last_observed|date:"H:i" }}
+                        </time>
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        {% if not issue_filter.errors %}<p class="hint">{% translate "No issues were reported for this period." %}</p>{% endif %}
+    {% endfor %}
+    {% if issues_truncated %}<p class="hint">{% blocktranslate with limit=issue_limit %}Only the latest {{ limit }} issues are shown. Narrow the filters to see a smaller period.{% endblocktranslate %}</p>{% endif %}
+</section>

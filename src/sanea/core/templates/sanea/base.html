@@ -1,0 +1,86 @@
+{% load i18n sitetree %}
+{% load staticv from etc_misc %}
+{% get_current_language as LANGUAGE_CODE %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ page_title }} · sanea{% endblock %}</title>
+    <link rel="icon" href="{% staticv 'sanea/favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% staticv 'vendor/tom-select/tom-select.min.css' %}">
+    {% block extra_head %}{% endblock %}
+    <link rel="stylesheet" href="{% staticv 'sanea/app.css' %}">
+</head>
+<body data-theme="sanea" hx-history="false" data-select-search="{% translate 'Search' %}" data-select-empty="{% translate 'No matches' %}">
+<svg class="hidden" aria-hidden="true">
+    <symbol id="icon-journal" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="M4 12h16m-9-7-7 7 7 7"/></symbol>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24">
+        <path d="M4 20v-6m5 6V5m5 15V9m5 11V3" stroke-width="2.6"/>
+    </symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>
+    </symbol>
+    <symbol id="icon-apps" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </symbol>
+    <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+    <symbol id="icon-people" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/>
+        <path d="M3 20v-2a6 6 0 0 1 12 0v2M15 14a5 5 0 0 1 6 4.9V20"/>
+    </symbol>
+    <symbol id="icon-computers" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8M12 17v4"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+        <path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15z"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>
+    </symbol>
+</svg>
+
+<header class="bg-base-100 border-b border-base-300">
+    <div class="shell masthead">
+        <a class="wordmark" href="{% url 'core:dashboard' %}" aria-label="Sanea">{% include "sanea/_brand.html" %}</a>
+        <nav aria-label="{% translate 'Main navigation' %}">
+            {% sitetree_menu from "main" include "trunk" template "sanea/_navigation.html" %}
+        </nav>
+        {% with name=request.user.get_full_name|default:request.user.username %}
+        <details class="dropdown dropdown-end profile ml-auto">
+            <summary>
+                <span class="max-w-32 truncate">{{ name }}</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg>
+            </summary>
+            <form method="post" class="dropdown-content menu rounded-box shadow-md bg-base-100 mt-2 w-40"
+                  action="{% url 'core:sign_out' %}">
+                {% csrf_token %}
+                <button class="btn btn-ghost" type="submit">{% translate "Sign out" %}</button>
+            </form>
+        </details>
+        {% endwith %}
+    </div>
+</header>
+<main class="shell py-6 md:py-9" hx-history-elt>
+    {% block breadcrumbs %}{% sitetree_breadcrumbs from "main" template "sanea/_breadcrumbs.html" %}{% endblock %}
+    {% block content %}{% endblock %}
+</main>
+<footer class="shell text-xs text-base-content/60 pb-6">sanea {{ application_version }}</footer>
+
+{% include "siteajax/cdn.html" %}
+<script>{% include "siteajax/init_csrf.js" %}</script>
+<script src="{% staticv 'vendor/tom-select/tom-select.complete.min.js' %}"></script>
+<script src="{% staticv 'sanea/js/searchable-selects.js' %}"></script>
+<script src="{% staticv 'sanea/js/editor-dialog.js' %}"></script>
+{% block extra_body %}{% endblock %}
+</body>
+</html>

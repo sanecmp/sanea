@@ -1,0 +1,18 @@
+{% load i18n %}
+<form id="computer-save" data-dialog-panel method="post" action="{{ computers_url }}"
+      hx-post="{{ computers_url }}" hx-target="#computer-editor" hx-swap="innerHTML"
+      hx-disabled-elt="find button[type='submit']">
+    {% csrf_token %}
+    <input type="hidden" name="computer" value="{{ computer.pk }}">
+    <div class="mb-4 flex items-center justify-between gap-3">
+        <h2 class="text-xl font-semibold wrap-anywhere" id="computer-dialog-title">{{ computer.get_display_name }}</h2>
+        <a class="btn btn-sm btn-circle btn-ghost" href="{{ computers_url }}" data-dialog-close aria-label="{% translate 'Close' %}">×</a>
+    </div>
+    {{ computer_form }}
+    <div class="modal-action">
+        <a class="btn btn-ghost" id="computer-cancel-{{ computer.pk }}" href="{{ computers_url }}" data-dialog-close>
+            {% translate "Cancel" %}
+        </a>
+        <button class="btn btn-primary" type="submit" name="__submit" value="computer">{% translate "Save" %}</button>
+    </div>
+</form>

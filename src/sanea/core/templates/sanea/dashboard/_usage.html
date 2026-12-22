@@ -1,0 +1,129 @@
+{% load activity i18n %}
+<div id="activity-usage" hx-get="{{ activity_url }}" hx-trigger="every 60s [!document.hidden]"
+     hx-include="#activity-filter" hx-swap="outerHTML" hx-sync="#activity-area:abort">
+    {% if not activity_report %}
+        <div class="alert alert-warning" role="alert">
+            <div>{% translate "Correct the filters to view activity." %}{{ activity_filter.errors }}</div>
+        </div>
+    {% elif not activity_has_computers %}
+        <section class="panel py-16 px-6 text-center">
+            <svg class="mx-auto w-28 mb-5" viewBox="0 0 120 90" aria-hidden="true">
+                <circle cx="60" cy="45" r="44" fill="#e1f4ef"/>
+                <g stroke="#087c71" stroke-width="3" stroke-linecap="round" fill="white">
+                    <rect x="17" y="12" width="86" height="55" rx="6"/><path d="M60 67v11m-16 0h32"/>
+                    <path d="M41 51V40m12 11V25m12 26V35m12 16V30" stroke-width="6"/>
+                </g>
+            </svg>
+            <h2>{% translate "Connect your first computer" %}</h2>
+            <p class="my-4 text-base-content/70">{% translate "Enable monitoring for an account to see its activity here." %}</p>
+            <a class="btn btn-primary" href="{% url 'core:computers' %}?registration=1">{% translate "Register a computer" %}</a>
+        </section>
+    {% elif not activity_has_accounts %}
+        <div class="panel text-center py-12 px-4">
+            <p class="mb-4">{% translate "No accounts with activity collection enabled match this selection." %}</p>
+            <a class="btn btn-primary" href="{% url 'core:people' %}">{% translate "Manage accounts" %}</a>
+        </div>
+    {% else %}
+    <div class="workspace"><div class="card-stack">
+    {% if not activity_last_received %}
+        <p class="panel text-center py-12 px-4">{% translate "No activity data has been received for these accounts yet." %}</p>
+    {% else %}
+        <section class="panel">
+            <div class="row wrap">
+                <div>
+                    <h2>{% translate "Screen time" %}</h2>
+                    <p class="hint">
+                        {{ activity_since|date:"j E" }}{% if activity_since.year != activity_till.year %} {{ activity_since|date:"Y" }}{% endif %}{% if activity_since != activity_till %} – {{ activity_till|date:"j E" }}{% endif %} {{ activity_till|date:"Y" }}
+                        · {% if hourly %}{% translate "hourly, in minutes" %}{% else %}{% translate "daily, in minutes" %}{% endif %}
+                    </p>
+                </div>
+                <strong class="total" title="{{ activity_screen_time|activity_duration }} · {% translate 'Sessions' %}: {{ activity_report.session_count }} · {{ activity_timezone }}
+{% translate 'Last observed' %}: {{ activity_last_observed|date:'SHORT_DATETIME_FORMAT' }} · {% translate 'Last received' %}: {{ activity_last_received|date:'SHORT_DATETIME_FORMAT' }}">{{ activity_screen_time|short_duration }}</strong>
+            </div>
+            {% if activity_screen_time %}
+                <div id="activity-chart" class="chart{% if activity_chart.labels|length > 7 %} dense{% endif %}" role="group"
+                     aria-label="{{ activity_granularity }}" data-total="{% translate 'Total' %}"></div>
+                {{ activity_chart|json_script:"activity-chart-data" }}
+                <div class="legend">
+                    {% for series in activity_series %}
+                        <span><i style="background:{{ series.color }}"></i>{{ series.label }}
+                            <b title="{{ series.duration|activity_duration }}">{{ series.duration|short_duration }}</b>
+                        </span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="no-data">{% translate "No screen time was recorded for this period." %}</p>
+            {% endif %}
+        </section>
+    {% endif %}
+    <div class="reports">
+        {% for card in cards %}
+        {% with account=card.account %}
+            <section class="panel">
+                <div class="row wrap">
+                    {% include "sanea/accounts/_profile.html" with heading="h2" %}
+                    <a class="action outlined" data-settings href="{% url 'core:account_limits' account.pk %}?from=activity&amp;filters={{ request.GET.urlencode|urlencode }}">{% translate "Configure" %}</a>
+                </div>
+                <p class="hint"><b>{{ card.seconds|short_duration }}</b> · {% include "sanea/accounts/_mode.html" %}</p>
+                {% for row in card.rows|slice:":5" %}
+                    {% partial application-row %}
+                {% empty %}
+                    <p class="empty">{% translate "No application use was recorded for this period." %}</p>
+                {% endfor %}
+                {% if card.rows|length > 5 %}
+                    <button class="text all-apps" type="button" aria-haspopup="dialog" data-all-apps aria-controls="apps-{{ account.pk }}">
+                        {% translate "All applications" %} ({{ card.rows|length }})
+                    </button>
+                    <dialog id="apps-{{ account.pk }}" class="app-list" aria-labelledby="apps-title-{{ account.pk }}">
+                        <div class="row">
+                            <h2 id="apps-title-{{ account.pk }}">{% translate "Applications" %} <small>{{ card.rows|length }}</small></h2>
+                            <form method="dialog"><button class="round" aria-label="{% translate 'Close' %}">×</button></form>
+                        </div>
+                        <p class="hint">{{ account.person.name|default:account.login }} · {{ account.computer.get_display_name }}</p>
+                        {% translate "Search applications" as search_label %}
+                        <input type="search" aria-label="{{ search_label }}" placeholder="{{ search_label }}" autofocus>
+                        <div data-app-list>
+                            {% with full_list=True %}
+                                {% for row in card.rows %}{% partial application-row %}{% endfor %}
+                            {% endwith %}
+                        </div>
+                        <p class="empty" role="status" hidden>{% translate "No matches" %}</p>
+                    </dialog>
+                {% endif %}
+            </section>
+        {% endwith %}
+        {% endfor %}
+    </div>
+    </div></div>
+    {% endif %}
+</div>
+{% partialdef application-row %}
+{% with app=row.app %}
+    <div class="listitem usage"{% if full_list %} data-search="{{ app.name|lower }} {{ app.prc_name|lower }}"{% endif %}>
+        <div class="profile" title="{{ app.prc_name }} · {{ app.exe }}
+{% translate 'Launches' %}: {{ app.launches }} · {% translate 'Last used' %}: {{ app.last_used|activity_datetime|date:'d.m H:i' }}">
+            <span class="app-logo" data-app="{{ app.name|lower }}" aria-hidden="true">{{ app.name|first|upper }}</span>
+            <div>
+                <h3>{{ app.name }}</h3>
+                {% if row.limits %}
+                    <span class="hint">
+                        {% for interval, limit in row.limits|slice:":2" %}
+                            {{ interval }}:{% if limit.max_time != None %} {{ limit.max_time|short_duration }}{% endif %}{% if limit.max_launches != None %}{% if limit.max_time != None %} ·{% endif %} {% translate "Launches" %}: {{ limit.max_launches }}{% endif %}{% if not forloop.last %}<br>{% endif %}
+                        {% endfor %}
+                        {% if row.limits|length > 2 %}…{% endif %}
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+        {% if app.duration == None %}
+            <span title="{% translate 'No duration yet' %}">—</span>
+        {% else %}
+            <span title="{{ app.duration|activity_duration }}">{{ app.duration|short_duration }}</span>
+        {% endif %}
+        <button class="text" type="button" aria-haspopup="dialog"
+                data-quick-limit="{% url 'core:quick_limit' account.pk app.run_id %}" data-name="{{ app.name }}">
+            {% if row.limits %}{% translate "Edit limit" %}{% else %}{% translate "Limit" %}{% endif %}
+        </button>
+    </div>
+{% endwith %}
+{% endpartialdef %}

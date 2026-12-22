@@ -1,0 +1,1483 @@
+# Hindi translations for Sanea.
+msgid ""
+msgstr ""
+"Project-Id-Version: sanea 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 17:42+0700\n"
+"PO-Revision-Date: 2026-12-22 17:42+0700\n"
+"Last-Translator: Sanea maintainers\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Sanea"
+msgstr "Sanea"
+
+msgid "Check the schedule and application limits."
+msgstr "समय-सारणी और ऐप की सीमाएँ जाँचें।"
+
+msgid "The rules changed. Reload the card before saving."
+msgstr "नियम बदल गए हैं। सहेजने से पहले पेज दोबारा लोड करें।"
+
+msgid "Set at least one of maximum launches or maximum time."
+msgstr "ऐप खोलने की अधिकतम संख्या या उपयोग का अधिकतम समय तय करें।"
+
+msgid "This application is already listed in the same rule."
+msgstr "यह ऐप पहले से इस नियम में है।"
+
+msgid "Add at least one allowed interval."
+msgstr "कम से कम एक अनुमत समयावधि जोड़ें।"
+
+msgid "A schedule with this name already exists."
+msgstr "इस नाम की समय-सारणी पहले से मौजूद है।"
+
+msgid "7 days"
+msgstr "7 दिन"
+
+msgid "30 days"
+msgstr "30 दिन"
+
+msgid "User"
+msgstr "उपयोगकर्ता"
+
+msgid "All users"
+msgstr "सभी उपयोगकर्ता"
+
+msgid "Computer"
+msgstr "कंप्यूटर"
+
+msgid "All computers"
+msgstr "सभी कंप्यूटर"
+
+msgid "Account"
+msgstr "खाता"
+
+msgid "All accounts"
+msgstr "सभी खाते"
+
+msgid "The account does not belong to this user."
+msgstr "यह खाता इस उपयोगकर्ता का नहीं है।"
+
+msgid "The account does not belong to this computer."
+msgstr "यह खाता इस कंप्यूटर पर नहीं है।"
+
+msgid "All"
+msgstr "सभी"
+
+msgid "Command"
+msgstr "कमांड"
+
+msgid "Command status"
+msgstr "कमांड की स्थिति"
+
+msgid "Pending"
+msgstr "लंबित"
+
+msgid "Synchronization"
+msgstr "सिंक"
+
+msgid "Synchronization allowed"
+msgstr "सिंक की अनुमति है"
+
+msgid "Synchronization blocked"
+msgstr "सिंक बंद है"
+
+msgid "Blocking synchronization stops settings and data exchange, not computer use."
+msgstr "सिंक बंद करने से सिर्फ़ सेटिंग और डेटा का आदान-प्रदान रुकता है। कंप्यूटर का इस्तेमाल जारी रहता है।"
+
+msgid "Timezone"
+msgstr "समय क्षेत्र"
+
+msgid "Sync interval, sec"
+msgstr "सिंक का अंतराल (सेकंड)"
+
+msgid "Discovery interval, sec"
+msgstr "खोज का अंतराल (सेकंड)"
+
+msgid "Scan interval, sec"
+msgstr "स्कैन का अंतराल (सेकंड)"
+
+msgid "Save interval, sec"
+msgstr "सहेजने का अंतराल (सेकंड)"
+
+msgid "Minimum app duration, sec"
+msgstr "ऐप चलने का न्यूनतम समय (सेकंड)"
+
+msgid "Connection"
+msgstr "कनेक्शन"
+
+msgid "Configuration"
+msgstr "कॉन्फ़िगरेशन"
+
+msgid "Offered settings"
+msgstr "उपलब्ध सेटिंग"
+
+msgid "Confirmed settings"
+msgstr "पुष्ट सेटिंग"
+
+msgid "Pending commands"
+msgstr "लंबित कमांड"
+
+msgid "State"
+msgstr "स्थिति"
+
+msgid "Intervals"
+msgstr "समयावधियाँ"
+
+msgid "Technical details"
+msgstr "तकनीकी जानकारी"
+
+msgid "Contact"
+msgstr "संपर्क"
+
+msgid "IP address"
+msgstr "IP पता"
+
+msgid "Period"
+msgstr "अवधि"
+
+msgid "Selected day"
+msgstr "चुना हुआ दिन"
+
+msgid "Select a day."
+msgstr "कोई दिन चुनें।"
+
+msgid "Link later"
+msgstr "बाद में जोड़ें"
+
+msgid "This creates a profile in Sanea, not a login on the computer."
+msgstr "इससे Sanea में प्रोफ़ाइल बनती है, कंप्यूटर पर लॉगिन खाता नहीं।"
+
+msgctxt "person"
+msgid "Name"
+msgstr "नाम"
+
+msgid "Weekdays"
+msgstr "सोम से शुक्र"
+
+msgid "Weekends"
+msgstr "सप्ताहांत"
+
+msgid "Every day"
+msgstr "हर दिन"
+
+msgid "Mon"
+msgstr "सोम"
+
+msgid "Tue"
+msgstr "मंगल"
+
+msgid "Wed"
+msgstr "बुध"
+
+msgid "Thu"
+msgstr "गुरु"
+
+msgid "Fri"
+msgstr "शुक्र"
+
+msgid "Sat"
+msgstr "शनि"
+
+msgid "Sun"
+msgstr "रवि"
+
+msgid "This limit is paused. Resume it in the schedule."
+msgstr "यह सीमा रोकी गई है। इसे समय-सारणी में फिर चालू करें।"
+
+msgid "This application is blocked. Change the limit in the schedule."
+msgstr "यह ऐप ब्लॉक है। समय-सारणी में इसकी सीमा बदलें।"
+
+msgid "This limit includes seconds. Change it in the schedule."
+msgstr "इस सीमा में सेकंड भी हैं। इसे समय-सारणी में बदलें।"
+
+msgid "Some detection rules are already in use. Select an existing application from the list."
+msgstr "पहचान के कुछ नियम पहले से उपयोग में हैं। सूची से मौजूदा ऐप चुनें।"
+
+msgid "Target version"
+msgstr "लक्षित संस्करण"
+
+msgid "For example: 0.3.1"
+msgstr "उदाहरण: 0.3.1"
+
+msgid "Enter a version number, for example 0.3.1."
+msgstr "संस्करण संख्या दर्ज करें, जैसे 0.3.1।"
+
+msgid "Computer on which this local account exists."
+msgstr "वह कंप्यूटर जिस पर यह स्थानीय खाता है।"
+
+msgid "UID"
+msgstr "UID"
+
+msgid "Local account UID used by logind and process accounting."
+msgstr "logind और प्रक्रिया की गणना के लिए स्थानीय खाते का UID।"
+
+msgid "Login"
+msgstr "लॉगिन नाम"
+
+msgid "Login most recently reported by sanex."
+msgstr "sanex से मिला पिछला लॉगिन नाम।"
+
+msgid "Display name"
+msgstr "दिखाया जाने वाला नाम"
+
+msgid "Display name most recently reported by sanex."
+msgstr "sanex से मिला पिछला प्रदर्शन नाम।"
+
+msgid "Present"
+msgstr "मौजूद"
+
+msgid "Whether the account is present in the latest complete snapshot."
+msgstr "क्या खाता नवीनतम पूर्ण स्नैपशॉट में मौजूद है।"
+
+msgid "Person"
+msgstr "व्यक्ति"
+
+msgid "Optional person to whom this concrete local account belongs."
+msgstr "इस स्थानीय खाते का स्वामी (वैकल्पिक)।"
+
+msgid "Mode"
+msgstr "मोड"
+
+msgid "Schedule"
+msgstr "समय-सारणी"
+
+msgid "Accounts"
+msgstr "खाते"
+
+msgid "Choose a schedule with allowed times."
+msgstr "अनुमत समयावधियों वाली समय-सारणी चुनें।"
+
+msgid "Run identifier"
+msgstr "रन आईडी"
+
+msgid "Revision"
+msgstr "संशोधन"
+
+msgid "Snapshot digest"
+msgstr "स्नैपशॉट का हैश"
+
+msgid "Started"
+msgstr "आरंभ"
+
+msgid "Last observed"
+msgstr "पिछली बार देखा गया"
+
+msgid "Finished"
+msgstr "समाप्ति"
+
+msgid "Actor"
+msgstr "कर्ता"
+
+msgid "Session identifier"
+msgstr "सत्र आईडी"
+
+msgid "Login session"
+msgstr "लॉगिन सत्र"
+
+msgid "Login sessions"
+msgstr "लॉगिन सत्र"
+
+msgid "Process name"
+msgstr "प्रक्रिया का नाम"
+
+msgid "Executable"
+msgstr "निष्पादन योग्य फ़ाइल"
+
+msgid "Observation source"
+msgstr "निगरानी का स्रोत"
+
+msgid "Application identifier"
+msgstr "ऐप आईडी"
+
+msgid "Application name"
+msgstr "ऐप का नाम"
+
+msgid "Application run"
+msgstr "ऐप का रन"
+
+msgid "Application runs"
+msgstr "ऐप के रन"
+
+msgid "Open segment"
+msgstr "खुला खंड"
+
+msgid "Session segment"
+msgstr "सत्र का खंड"
+
+msgid "Session segments"
+msgstr "सत्र के खंड"
+
+msgid "Application segment"
+msgstr "ऐप का खंड"
+
+msgid "Application segments"
+msgstr "ऐप के खंड"
+
+msgid "Issue identifier"
+msgstr "समस्या की आईडी"
+
+msgid "Type"
+msgstr "प्रकार"
+
+msgid "Timestamp"
+msgstr "टाइमस्टैम्प"
+
+msgid "Reason"
+msgstr "कारण"
+
+msgid "Window identifier"
+msgstr "विंडो आईडी"
+
+msgid "Activity issue"
+msgstr "गतिविधि दर्ज करने की समस्या"
+
+msgid "Activity issues"
+msgstr "गतिविधि दर्ज करने की समस्याएँ"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Parent-facing application name; it is not a recognition condition."
+msgstr "अभिभावकों को दिखने वाला नाम। इसका उपयोग ऐप की पहचान के लिए नहीं होता।"
+
+msgid "Application"
+msgstr "ऐप"
+
+msgid "Applications"
+msgstr "ऐप"
+
+msgid "Provide at least one valid detection rule and remove duplicate rules."
+msgstr "पहचान का कम से कम एक मान्य नियम दें और दोहराए गए नियम हटाएँ।"
+
+msgid "Optional exact application identity from recorded activity."
+msgstr "दर्ज गतिविधि से ऐप की सटीक पहचान (वैकल्पिक)।"
+
+msgid "Process name match"
+msgstr "प्रक्रिया के नाम का मिलान"
+
+msgid "Executable match"
+msgstr "निष्पादन योग्य फ़ाइल का मिलान"
+
+msgid "Window title"
+msgstr "विंडो का शीर्षक"
+
+msgid "Window title match"
+msgstr "विंडो के शीर्षक का मिलान"
+
+msgid "Detection rule"
+msgstr "पहचान का नियम"
+
+msgid "Detection rules"
+msgstr "पहचान के नियम"
+
+msgid "Check the recognition conditions, matching methods and regular expressions."
+msgstr "पहचान की शर्तें, मिलान के तरीके और रेगुलर एक्सप्रेशन जाँचें।"
+
+msgid "Created"
+msgstr "बनाया गया"
+
+msgid "Updated"
+msgstr "अपडेट किया गया"
+
+msgid "Do not monitor"
+msgstr "निगरानी न करें"
+
+msgid "Monitor only"
+msgstr "सिर्फ़ निगरानी करें"
+
+msgid "Monitor and restrict"
+msgstr "निगरानी करें और सीमाएँ लगाएँ"
+
+msgid "Allowed"
+msgstr "अनुमत"
+
+msgid "Blocked"
+msgstr "ब्लॉक किया गया"
+
+msgid "Online"
+msgstr "ऑनलाइन"
+
+msgid "Overdue"
+msgstr "देरी"
+
+msgid "Offline"
+msgstr "ऑफ़लाइन"
+
+msgid "Waiting for sync"
+msgstr "सिंक की प्रतीक्षा है"
+
+msgctxt "configuration delivery status"
+msgid "Applied"
+msgstr "लागू"
+
+msgid "Exact"
+msgstr "सटीक"
+
+msgid "Contains"
+msgstr "शामिल है"
+
+msgid "Regular expression"
+msgstr "रेगुलर एक्सप्रेशन"
+
+msgid "Done"
+msgstr "पूरा हुआ"
+
+msgid "Failed"
+msgstr "विफल"
+
+msgid "Cancelled"
+msgstr "रद्द"
+
+msgid "Global update"
+msgstr "सभी कंप्यूटरों का अपडेट"
+
+msgid "Command type understood by sanex."
+msgstr "sanex में समर्थित कमांड का प्रकार।"
+
+msgid "Payload"
+msgstr "डेटा"
+
+msgid "Command parameters sent to sanex."
+msgstr "sanex को भेजे गए कमांड के पैरामीटर।"
+
+msgid "Result status"
+msgstr "परिणाम की स्थिति"
+
+msgid "Result error"
+msgstr "त्रुटि संदेश"
+
+msgid "Completed"
+msgstr "पूरा हुआ"
+
+msgid "Client command"
+msgstr "क्लाइंट कमांड"
+
+msgid "Client commands"
+msgstr "क्लाइंट कमांड"
+
+msgid "Only failed commands can be repeated."
+msgstr "सिर्फ़ विफल कमांड दोबारा चलाए जा सकते हैं।"
+
+msgid "Command payload must be an object."
+msgstr "कमांड का डेटा एक ऑब्जेक्ट होना चाहिए।"
+
+msgid "A completed command requires completion time."
+msgstr "पूरे हुए कमांड के लिए समाप्ति का समय ज़रूरी है।"
+
+msgid "Result details require a terminal status."
+msgstr "परिणाम का विवरण देने के लिए अंतिम स्थिति ज़रूरी है।"
+
+msgid "A familiar name shown in the web interface."
+msgstr "वेब इंटरफ़ेस में दिखने वाला परिचित नाम।"
+
+msgid "Hostname"
+msgstr "होस्ट का नाम"
+
+msgid "Hostname most recently reported by sanex."
+msgstr "sanex से मिला होस्ट का पिछला नाम।"
+
+msgid "Version"
+msgstr "संस्करण"
+
+msgid "Installed sanex package version."
+msgstr "इंस्टॉल किए गए sanex पैकेज का संस्करण।"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Registration and client-access state."
+msgstr "पंजीकरण और क्लाइंट की पहुँच की स्थिति।"
+
+msgid "Client certificate fingerprint"
+msgstr "क्लाइंट प्रमाणपत्र का फ़िंगरप्रिंट"
+
+msgid "SHA-256 fingerprint of the issued client certificate."
+msgstr "जारी किए गए क्लाइंट प्रमाणपत्र का SHA-256 फ़िंगरप्रिंट।"
+
+msgid "Public key fingerprint"
+msgstr "सार्वजनिक कुंजी का फ़िंगरप्रिंट"
+
+msgid "SHA-256 fingerprint of the registration CSR public key."
+msgstr "पंजीकरण की CSR में सार्वजनिक कुंजी का SHA-256 फ़िंगरप्रिंट।"
+
+msgid "Client certificate"
+msgstr "क्लाइंट प्रमाणपत्र"
+
+msgid "Issued client certificate retained for registration recovery."
+msgstr "पंजीकरण बहाल करने के लिए सहेजा गया क्लाइंट प्रमाणपत्र।"
+
+msgid "Last IP address"
+msgstr "पिछला IP पता"
+
+msgid "Source address of the latest authenticated request."
+msgstr "पिछले प्रमाणित अनुरोध का स्रोत पता।"
+
+msgid "Last seen"
+msgstr "पिछला संपर्क"
+
+msgid "Time of the latest authenticated request."
+msgstr "पिछले प्रमाणित अनुरोध का समय।"
+
+msgid "Technical log"
+msgstr "तकनीकी लॉग"
+
+msgid "Latest diagnostic log received from sanex."
+msgstr "sanex से मिला नवीनतम निदान लॉग।"
+
+msgid "Technical log received"
+msgstr "तकनीकी लॉग मिलने का समय"
+
+msgid "Server time when the latest diagnostic log was received."
+msgstr "नवीनतम निदान लॉग मिलने पर सर्वर का समय।"
+
+msgid "IANA timezone used to evaluate weekly schedules."
+msgstr "साप्ताहिक समय-सारणी के लिए IANA समय क्षेत्र।"
+
+msgid "Synchronization interval"
+msgstr "सिंक का अंतराल"
+
+msgid "Seconds between successful complete synchronization cycles."
+msgstr "दो सफल पूर्ण सिंक के बीच का समय सेकंड में।"
+
+msgid "Discovery interval"
+msgstr "खोज का अंतराल"
+
+msgid "Seconds between discovery attempts while synchronization is required."
+msgstr "सिंक ज़रूरी होने पर खोज के प्रयासों के बीच सेकंड की संख्या।"
+
+msgid "Walk interval"
+msgstr "स्कैन का अंतराल"
+
+msgid "Maximum seconds between session, window and process scans."
+msgstr "सत्र, विंडो और प्रक्रियाओं के दो स्कैन के बीच अधिकतम सेकंड।"
+
+msgid "Save interval"
+msgstr "सहेजने का अंतराल"
+
+msgid "Maximum seconds between persistent runtime-state saves."
+msgstr "रनटाइम की स्थिति डिस्क पर सहेजने के बीच अधिकतम सेकंड।"
+
+msgid "Minimum process duration"
+msgstr "प्रक्रिया का न्यूनतम समय"
+
+msgid "Minimum process duration in seconds retained in statistics."
+msgstr "आँकड़ों में शामिल करने के लिए प्रक्रिया का न्यूनतम समय सेकंड में।"
+
+msgid "Current configuration"
+msgstr "मौजूदा कॉन्फ़िगरेशन"
+
+msgid "Configuration currently offered to this computer."
+msgstr "इस कंप्यूटर के लिए उपलब्ध मौजूदा कॉन्फ़िगरेशन।"
+
+msgid "Applied configuration"
+msgstr "लागू कॉन्फ़िगरेशन"
+
+msgid "Configuration most recently confirmed by sanex."
+msgstr "sanex से पुष्टि किया गया पिछला कॉन्फ़िगरेशन।"
+
+msgid "Computers"
+msgstr "कंप्यूटर"
+
+msgid "Must be an available IANA timezone name."
+msgstr "उपलब्ध IANA समय क्षेत्र का नाम दें।"
+
+msgid "Must not exceed sync_interval."
+msgstr "sync_interval से अधिक नहीं होना चाहिए।"
+
+msgid "Must not exceed save_interval."
+msgstr "save_interval से अधिक नहीं होना चाहिए।"
+
+msgid "The configuration must belong to this computer."
+msgstr "कॉन्फ़िगरेशन इसी कंप्यूटर का होना चाहिए।"
+
+msgid "Identifier"
+msgstr "आईडी"
+
+msgid "JSON payload"
+msgstr "JSON डेटा"
+
+msgid "Complete ready-to-send sanex configuration."
+msgstr "sanex को भेजने के लिए पूरा कॉन्फ़िगरेशन।"
+
+msgid "Computer configuration"
+msgstr "कंप्यूटर का कॉन्फ़िगरेशन"
+
+msgid "Computer configurations"
+msgstr "कंप्यूटर के कॉन्फ़िगरेशन"
+
+msgid "Exact sanex package version to install."
+msgstr "इंस्टॉल किए जाने वाले sanex पैकेज का सटीक संस्करण।"
+
+msgid "Active"
+msgstr "सक्रिय"
+
+msgid "Global sanex update"
+msgstr "सभी कंप्यूटरों के लिए sanex अपडेट"
+
+msgid "Global sanex updates"
+msgstr "सभी कंप्यूटरों के sanex अपडेट"
+
+msgid "Name shown to the parent in the browser interface."
+msgstr "ब्राउज़र में अभिभावक को दिखने वाला नाम।"
+
+msgid "People"
+msgstr "लोग"
+
+msgid "Exact case-sensitive name from /proc/PID/comm, up to 15 characters."
+msgstr "/proc/PID/comm में दिया गया सटीक नाम, अधिकतम 15 अक्षर। बड़े और छोटे अक्षर अलग माने जाते हैं।"
+
+msgid "Ignore process"
+msgstr "प्रक्रिया अनदेखी करें"
+
+msgid "Include this exact name in configurations sent to sanex."
+msgstr "sanex को भेजे गए कॉन्फ़िगरेशन में यही नाम शामिल करें।"
+
+msgid "Ignored process"
+msgstr "अनदेखी की गई प्रक्रिया"
+
+msgid "Ignored processes"
+msgstr "अनदेखी की गई प्रक्रियाएँ"
+
+msgid "Exclusions changed. Reload the page."
+msgstr "अपवाद बदल गए हैं। पेज दोबारा लोड करें।"
+
+msgid "Check the process names and remove duplicates."
+msgstr "प्रक्रियाओं के नाम जाँचें और दोहराए गए नाम हटाएँ।"
+
+msgid "Schedules"
+msgstr "समय-सारणियाँ"
+
+msgid "Weekday mask with Monday in the lowest bit and Sunday in the seventh bit."
+msgstr "सप्ताह के दिनों का बिट मास्क। सबसे निचला बिट सोमवार और सातवाँ रविवार है।"
+
+msgid "Start minute"
+msgstr "आरंभ का मिनट"
+
+msgid "End minute"
+msgstr "समाप्ति का मिनट"
+
+msgid "Include in schedule"
+msgstr "समय-सारणी में शामिल करें"
+
+msgid "Apply limits"
+msgstr "सीमाएँ लागू करें"
+
+msgid "When disabled, allow access during this interval without session or application limits."
+msgstr "बंद होने पर इस अवधि में सत्र या ऐप की सीमा के बिना उपयोग की अनुमति है।"
+
+msgid "Maximum sessions"
+msgstr "अधिकतम सत्र"
+
+msgid "Maximum duration"
+msgstr "अधिकतम अवधि"
+
+msgid "Maximum duration of one session in seconds; empty means unlimited."
+msgstr "एक सत्र की अधिकतम अवधि सेकंड में। खाली छोड़ने पर कोई सीमा नहीं।"
+
+msgid "Break duration"
+msgstr "विराम की अवधि"
+
+msgid "Required break duration in seconds; zero disables the break."
+msgstr "अनिवार्य विराम सेकंड में। शून्य रखने पर विराम ज़रूरी नहीं।"
+
+msgid "Interval"
+msgstr "समयावधि"
+
+msgid "Enabled intervals must not overlap."
+msgstr "सक्रिय समयावधियाँ आपस में नहीं टकरानी चाहिए।"
+
+msgid "Maximum time"
+msgstr "अधिकतम समय"
+
+msgid "Maximum total usage time in seconds; empty means unlimited."
+msgstr "उपयोग का अधिकतम कुल समय सेकंड में। खाली छोड़ने पर कोई सीमा नहीं।"
+
+msgid "Maximum launches"
+msgstr "खोलने की अधिकतम संख्या"
+
+msgid "Application limit"
+msgstr "ऐप की सीमा"
+
+msgid "Application limits"
+msgstr "ऐप की सीमाएँ"
+
+msgid "Optional person represented by this browser user."
+msgstr "इस वेब खाते से जुड़ा व्यक्ति (वैकल्पिक)।"
+
+msgid "Fingerprint must contain 64 lowercase hexadecimal characters."
+msgstr "फ़िंगरप्रिंट में 64 हेक्साडेसिमल अक्षर होने चाहिए, सभी अक्षर छोटे हों।"
+
+msgid "Activity"
+msgstr "गतिविधि"
+
+msgid "Users"
+msgstr "उपयोगकर्ता"
+
+msgid "Commands"
+msgstr "कमांड"
+
+msgid "Breadcrumbs"
+msgstr "नेविगेशन पथ"
+
+msgid "Could not save. Reload the page and try again."
+msgstr "सहेजा नहीं जा सका। पेज दोबारा लोड करके फिर कोशिश करें।"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Process exclusions"
+msgstr "अपवाद वाली प्रक्रियाएँ"
+
+msgid "For all users and computers. Excluded processes are not tracked or limited. Session time and history are unchanged."
+msgstr "सभी उपयोगकर्ताओं और कंप्यूटरों के लिए। अपवाद वाली प्रक्रियाएँ न दर्ज होती हैं, न ही उन पर सीमा लगती है। सत्र का समय और इतिहास नहीं बदलते।"
+
+msgid "Exact Linux process name, up to 15 characters. Case-sensitive."
+msgstr "Linux प्रक्रिया का सटीक नाम, अधिकतम 15 अक्षर। बड़े और छोटे अक्षर अलग माने जाते हैं।"
+
+msgid "Remove"
+msgstr "हटाएँ"
+
+msgid "Add process"
+msgstr "प्रक्रिया जोड़ें"
+
+msgid "Limits will not apply to excluded processes:"
+msgstr "इन प्रक्रियाओं पर सीमाएँ लागू नहीं होंगी:"
+
+msgid "Save for everyone"
+msgstr "सभी के लिए सहेजें"
+
+msgid "Synchronization unavailable"
+msgstr "सिंक उपलब्ध नहीं है"
+
+msgid "Waiting for the computer to confirm receipt"
+msgstr "कंप्यूटर से प्राप्ति की पुष्टि का इंतज़ार है"
+
+msgid "Computer offline · waiting for connection"
+msgstr "कंप्यूटर ऑफ़लाइन है · कनेक्शन का इंतज़ार है"
+
+msgid "The computer received the settings"
+msgstr "कंप्यूटर को सेटिंग मिल गई हैं"
+
+msgid "Not monitored"
+msgstr "निगरानी नहीं हो रही है"
+
+msgid "Current status"
+msgstr "वर्तमान स्थिति"
+
+msgid "Who uses this account?"
+msgstr "इस खाते का उपयोग कौन करता है?"
+
+msgid "Unassigned"
+msgstr "किसी को नहीं सौंपा गया"
+
+msgid "Create user"
+msgstr "उपयोगकर्ता बनाएँ"
+
+msgid "Only the user link changes. The schedule and limits stay the same."
+msgstr "सिर्फ़ खाते से जुड़ा उपयोगकर्ता बदलेगा। समय-सारणी और सीमाएँ नहीं बदलेंगी।"
+
+msgid "Save link"
+msgstr "लिंक सहेजें"
+
+msgid "Monitoring and limits"
+msgstr "निगरानी और सीमाएँ"
+
+msgid "Monitoring only"
+msgstr "सिर्फ़ निगरानी"
+
+msgid "No monitoring"
+msgstr "निगरानी बंद"
+
+#, python-format
+msgid "Limits on schedule “%(name)s”"
+msgstr "“%(name)s” समय-सारणी के अनुसार सीमाएँ"
+
+msgid "Configure"
+msgstr "सेटिंग करें"
+
+#, python-brace-format
+msgid "Schedule “{previous}” will be replaced by “{next}”."
+msgstr "“{previous}” की जगह “{next}” समय-सारणी लागू होगी।"
+
+#, python-brace-format
+msgid "Schedule “{previous}” will be replaced by a copy of “{next}”."
+msgstr "“{previous}” की जगह “{next}” की कॉपी लागू होगी।"
+
+msgid "Times are local to each computer."
+msgstr "हर कंप्यूटर का स्थानीय समय लागू होता है।"
+
+msgid "Save without assigning"
+msgstr "बिना सौंपे सहेजें"
+
+msgid "Accounts with limits"
+msgstr "सीमा वाले खाते"
+
+msgid "Select at least one day for each interval."
+msgstr "हर समयावधि के लिए कम से कम एक दिन चुनें।"
+
+msgid "Check the start and end times. Use HH:MM; an interval must end later on the same day."
+msgstr "आरंभ और समाप्ति का समय (HH:MM) जाँचें। समाप्ति उसी दिन और आरंभ के बाद होनी चाहिए।"
+
+msgid "Applied ranges must not overlap."
+msgstr "लागू समयावधियाँ आपस में नहीं टकरानी चाहिए।"
+
+msgid "Check the highlighted limits and application names."
+msgstr "चिह्नित सीमाएँ और ऐप के नाम जाँचें।"
+
+msgid "Enter minutes, launches or both."
+msgstr "मिनट, खोलने की संख्या या दोनों दर्ज करें।"
+
+msgid "The schedule currently blocks access."
+msgstr "समय-सारणी के अनुसार अभी उपयोग की अनुमति नहीं है।"
+
+msgid "The schedule allows access. The computer also checks breaks and remaining sessions."
+msgstr "समय-सारणी अभी उपयोग की अनुमति देती है। कंप्यूटर विराम और बचे हुए सत्र भी जाँचता है।"
+
+msgid "Next scheduled start"
+msgstr "अगला निर्धारित आरंभ"
+
+msgid "Interval disabled"
+msgstr "समयावधि बंद है"
+
+msgid "After saving"
+msgstr "सहेजने के बाद"
+
+msgid "Choose whether to change the shared schedule or create a copy."
+msgstr "चुनें कि साझा समय-सारणी बदलनी है या कॉपी बनानी है।"
+
+msgid "The new schedule blocks access now. An active session may end. Save anyway?"
+msgstr "नई समय-सारणी अभी उपयोग रोक देगी। चालू सत्र समाप्त हो सकता है। फिर भी सहेजें?"
+
+msgid "Set user"
+msgstr "उपयोगकर्ता चुनें"
+
+msgid "Use another schedule"
+msgstr "दूसरी समय-सारणी इस्तेमाल करें"
+
+msgid "Do not collect activity or restrict access."
+msgstr "गतिविधि दर्ज न करें और पहुँच सीमित न करें।"
+
+msgid "Record sessions and applications without restricting access."
+msgstr "पहुँच सीमित किए बिना सत्र और ऐप दर्ज करें।"
+
+msgid "Record activity and enforce the schedule and quotas."
+msgstr "गतिविधि दर्ज करें और समय-सारणी व सीमाएँ लागू करें।"
+
+msgid "The saved schedule will be kept. Draft changes to limits will not be saved."
+msgstr "सहेजी गई समय-सारणी बनी रहेगी। सीमाओं में अभी के बदलाव नहीं सहेजे जाएँगे।"
+
+#, python-format
+msgid "Schedule “%(name)s”"
+msgstr "“%(name)s” समय-सारणी"
+
+msgid "When can the computer be used?"
+msgstr "कंप्यूटर का उपयोग कब कर सकते हैं?"
+
+msgid "Shared schedule"
+msgstr "साझा समय-सारणी"
+
+msgid "Change for everyone"
+msgstr "सभी के लिए बदलें"
+
+msgid "Create a separate copy"
+msgstr "अलग कॉपी बनाएँ"
+
+msgid "Each account has its own counters."
+msgstr "हर खाते की गिनती अलग होती है।"
+
+msgid "The schedule and limits will be independent. Application detection rules stay shared."
+msgstr "समय-सारणी और सीमाएँ अलग होंगी। ऐप पहचानने के नियम साझा रहेंगे।"
+
+msgid "Outside these hours access is blocked. The day ends at 24:00."
+msgstr "इन समयावधियों के बाहर उपयोग बंद है। दिन 24:00 बजे समाप्त होता है।"
+
+msgid "Add interval"
+msgstr "समयावधि जोड़ें"
+
+msgid "Interval actions"
+msgstr "समयावधि के विकल्प"
+
+msgid "Enable this interval"
+msgstr "यह समयावधि चालू करें"
+
+msgid "Temporarily disable this interval"
+msgstr "यह समयावधि कुछ समय के लिए बंद करें"
+
+msgid "Turn on limits for this interval"
+msgstr "इस समयावधि की सीमाएँ चालू करें"
+
+msgid "Turn off limits for this interval"
+msgstr "इस समयावधि की सीमाएँ बंद करें"
+
+msgid "Remove interval"
+msgstr "समयावधि हटाएँ"
+
+msgid "Start time"
+msgstr "आरंभ का समय"
+
+msgid "End time"
+msgstr "समाप्ति का समय"
+
+msgid "Access is allowed without session or application limits during this interval."
+msgstr "इस समयावधि में सत्र या ऐप की सीमा के बिना उपयोग की अनुमति है।"
+
+msgid "Sessions"
+msgstr "सत्र"
+
+msgid "One session"
+msgstr "एक सत्र"
+
+msgid "min"
+msgstr "मिनट"
+
+msgid "Break"
+msgstr "विराम"
+
+msgid "Sessions per interval"
+msgstr "प्रति समयावधि सत्र"
+
+msgid "Empty means unlimited. Zero break means no break."
+msgstr "खाली छोड़ने पर कोई सीमा नहीं। शून्य रखने पर विराम नहीं होगा।"
+
+msgid "Add"
+msgstr "जोड़ें"
+
+msgid "Limits apply to the selected interval. Leave one field empty for no limit, or enter zero to block the application."
+msgstr "सीमाएँ चुनी हुई समयावधि पर लागू हैं। किसी सीमा को हटाने के लिए उसका फ़ील्ड खाली छोड़ें। ऐप ब्लॉक करने के लिए शून्य दर्ज करें।"
+
+msgid "Separate rules have separate application counters. Time already used may not count towards the new limit."
+msgstr "हर नियम ऐप का उपयोग अलग गिनता है। पहले इस्तेमाल किया गया समय नई सीमा में शायद न गिना जाए।"
+
+msgid "Discard changes"
+msgstr "बदलाव छोड़ें"
+
+msgid "Limit paused"
+msgstr "सीमा रोकी गई है"
+
+msgid "Minutes"
+msgstr "मिनट"
+
+msgid "Launches"
+msgstr "खोलने की संख्या"
+
+msgid "Application actions"
+msgstr "ऐप के विकल्प"
+
+msgid "Resume limit"
+msgstr "सीमा फिर चालू करें"
+
+msgid "Pause limit"
+msgstr "सीमा रोकें"
+
+msgid "Remove application"
+msgstr "ऐप हटाएँ"
+
+msgid "Could not load this schedule. No settings have changed."
+msgstr "समय-सारणी लोड नहीं हुई। कोई सेटिंग नहीं बदली।"
+
+msgid "A copy has its own schedule and limits. Application detection rules stay shared. Limits will be enabled after saving."
+msgstr "कॉपी की समय-सारणी और सीमाएँ अलग होंगी। ऐप पहचानने के नियम साझा रहेंगे। सहेजने पर सीमाएँ लागू होंगी।"
+
+msgid "Copy settings"
+msgstr "सेटिंग कॉपी करें"
+
+msgid "Use together"
+msgstr "साझा करें"
+
+msgid "Enter process name"
+msgstr "प्रक्रिया का नाम दर्ज करें"
+
+msgid "Schedule name"
+msgstr "समय-सारणी का नाम"
+
+msgid "This schedule"
+msgstr "यह समय-सारणी"
+
+msgid "Assign to"
+msgstr "इन्हें सौंपें"
+
+msgid "Select accounts to enable monitoring and limits, or leave all unchecked to assign later."
+msgstr "निगरानी और सीमाएँ चालू करने के लिए खाते चुनें। बाद में सौंपने के लिए अभी कोई खाता न चुनें।"
+
+msgid "Not linked to a user"
+msgstr "किसी उपयोगकर्ता से नहीं जुड़ा है"
+
+msgid "Enable JavaScript to edit the schedule."
+msgstr "समय-सारणी बदलने के लिए JavaScript चालू करें।"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "No matches"
+msgstr "कोई मिलान नहीं"
+
+msgid "Main navigation"
+msgstr "मुख्य नेविगेशन"
+
+msgid "Sign out"
+msgstr "साइन आउट करें"
+
+msgid "Apply"
+msgstr "लागू करें"
+
+msgid "Command ID"
+msgstr "कमांड आईडी"
+
+msgid "Queued"
+msgstr "कतार में"
+
+msgid "Last updated"
+msgstr "पिछला अपडेट"
+
+msgid "Result"
+msgstr "परिणाम"
+
+msgid "Error"
+msgstr "त्रुटि"
+
+msgid "Repeat command"
+msgstr "कमांड दोहराएँ"
+
+msgid "Command history pages"
+msgstr "कमांड इतिहास के पेज"
+
+#, python-format
+msgid "Page %(current)s of %(total)s"
+msgstr "पेज %(current)s / %(total)s"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Next"
+msgstr "अगला"
+
+msgid "No commands match the selected filters."
+msgstr "चुने गए फ़िल्टर से कोई कमांड मेल नहीं खाता।"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Command history"
+msgstr "कमांड का इतिहास"
+
+msgid "Log"
+msgstr "लॉग"
+
+msgctxt "computer"
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "No issues were reported for this period."
+msgstr "इस अवधि में किसी समस्या की सूचना नहीं मिली।"
+
+#, python-format
+msgid "Only the latest %(limit)s issues are shown. Narrow the filters to see a smaller period."
+msgstr "सिर्फ़ पिछली %(limit)s समस्याएँ दिखाई गई हैं। छोटी अवधि चुनें।"
+
+msgid "Search Sanex log"
+msgstr "Sanex लॉग में खोजें"
+
+msgid "Copied"
+msgstr "कॉपी हो गया"
+
+msgid "Could not copy. Select the log text and copy it."
+msgstr "कॉपी नहीं हो सका। लॉग का टेक्स्ट चुनकर कॉपी करें।"
+
+msgid "Copy"
+msgstr "कॉपी करें"
+
+msgid "No diagnostic logs have been received."
+msgstr "अभी तक कोई निदान लॉग नहीं मिला।"
+
+msgid "Registration is open"
+msgstr "पंजीकरण खुला है"
+
+msgid "The first computer using this code will be registered."
+msgstr "इस कोड का सबसे पहले उपयोग करने वाला कंप्यूटर पंजीकृत होगा।"
+
+msgid "Registration code"
+msgstr "पंजीकरण कोड"
+
+msgid "On the computer being registered, run as root:"
+msgstr "जिस कंप्यूटर को पंजीकृत करना है, उस पर root के रूप में चलाएँ:"
+
+msgid "Registration closes in"
+msgstr "पंजीकरण बंद होने में शेष समय"
+
+msgid "Registration time remaining"
+msgstr "पंजीकरण का बचा हुआ समय"
+
+msgid "Refresh registration state"
+msgstr "पंजीकरण की स्थिति रीफ़्रेश करें"
+
+msgid "Open registration and run the command on the new computer."
+msgstr "पंजीकरण खोलें और नए कंप्यूटर पर कमांड चलाएँ।"
+
+msgid "Open registration for 30 seconds"
+msgstr "30 सेकंड के लिए पंजीकरण खोलें"
+
+msgid "Computer list"
+msgstr "कंप्यूटरों की सूची"
+
+msgid "Computer settings"
+msgstr "कंप्यूटर की सेटिंग"
+
+msgid "Waiting for accounts from this computer."
+msgstr "इस कंप्यूटर से खातों की जानकारी का इंतज़ार है।"
+
+msgid "No computers have been registered."
+msgstr "अभी कोई कंप्यूटर पंजीकृत नहीं है।"
+
+msgid "Update sanex"
+msgstr "sanex अपडेट करें"
+
+msgid "The selected version will be offered to all allowed computers."
+msgstr "चुना हुआ संस्करण सभी अनुमत कंप्यूटरों को दिया जाएगा।"
+
+msgid "Replace update"
+msgstr "अपडेट बदलें"
+
+msgid "Schedule update"
+msgstr "अपडेट निर्धारित करें"
+
+msgid "The update was cancelled. Updates already accepted by UMA may still finish."
+msgstr "अपडेट रद्द कर दिया गया है। UMA पहले से स्वीकार किए गए अपडेट अब भी पूरे कर सकता है।"
+
+msgid "The update is active. There are no allowed computers yet; newly allowed computers will receive it."
+msgstr "अपडेट सक्रिय है। अभी किसी कंप्यूटर को अनुमति नहीं मिली है। अनुमति मिलते ही कंप्यूटरों को अपडेट मिलेगा।"
+
+#, python-format
+msgid "Update queued for %(created)s computer."
+msgid_plural "Update queued for %(created)s computers."
+msgstr[0] "%(created)s कंप्यूटर का अपडेट कतार में है।"
+msgstr[1] "%(created)s कंप्यूटरों का अपडेट कतार में है।"
+
+#, python-format
+msgid "Active update: sanex %(version)s."
+msgstr "सक्रिय अपडेट: sanex %(version)s।"
+
+msgid "Cancel update"
+msgstr "अपडेट रद्द करें"
+
+msgid "Connect computer"
+msgstr "कंप्यूटर जोड़ें"
+
+msgid "Filters"
+msgstr "फ़िल्टर"
+
+msgid "Clear filters"
+msgstr "फ़िल्टर साफ़ करें"
+
+msgid "Any <strong>one</strong> rule is enough. If several match, time is counted only once."
+msgstr "किसी <strong>एक</strong> नियम से मिलान काफ़ी है। कई नियमों से मिलान होने पर भी समय एक बार ही गिना जाता है।"
+
+msgid "Add rule"
+msgstr "नियम जोड़ें"
+
+msgid "Fill in the condition or remove it."
+msgstr "शर्त भरें या हटाएँ।"
+
+msgid "Shorten the condition value."
+msgstr "शर्त का मान छोटा करें।"
+
+msgid "This rule is already on the list."
+msgstr "यह नियम पहले से सूची में है।"
+
+msgid "Save rules"
+msgstr "नियम सहेजें"
+
+msgid "or"
+msgstr "या"
+
+msgid "Edit rule"
+msgstr "नियम संपादित करें"
+
+msgid "Remove rule"
+msgstr "नियम हटाएँ"
+
+msgid "Add condition"
+msgstr "शर्त जोड़ें"
+
+msgctxt "detection editor"
+msgid "Done"
+msgstr "हो गया"
+
+msgid "and"
+msgstr "और"
+
+msgid "Property"
+msgstr "गुण"
+
+msgid "For example, desktop:firefox"
+msgstr "जैसे desktop:firefox"
+
+msgid "For example, firefox"
+msgstr "जैसे firefox"
+
+msgid "For example, /usr/lib/firefox/firefox"
+msgstr "जैसे /usr/lib/firefox/firefox"
+
+msgid "Executable path"
+msgstr "निष्पादन योग्य फ़ाइल का पथ"
+
+msgid "For example, Mozilla Firefox"
+msgstr "जैसे Mozilla Firefox"
+
+msgid "Comparison"
+msgstr "तुलना"
+
+msgid "Remove condition"
+msgstr "शर्त हटाएँ"
+
+msgid "Select an application"
+msgstr "ऐप चुनें"
+
+msgid "Enter a whole number of minutes, at least one."
+msgstr "मिनटों की पूर्ण संख्या दर्ज करें, कम से कम एक।"
+
+msgid "Time per day"
+msgstr "प्रतिदिन समय"
+
+msgid "Time for this interval"
+msgstr "इस अवधि के लिए समय"
+
+msgid "Enable and save"
+msgstr "चालू करें और सहेजें"
+
+msgid "Loading…"
+msgstr "लोड हो रहा है…"
+
+msgid "When the limit applies"
+msgstr "सीमा कब लागू होती है"
+
+msgid "Time is currently unlimited."
+msgstr "अभी समय की कोई सीमा नहीं है।"
+
+msgid "Launch limit stays unchanged:"
+msgstr "खोलने की सीमा नहीं बदलेगी:"
+
+msgid "Limits will be enabled"
+msgstr "सीमाएँ चालू होंगी"
+
+msgid "Only this application will be limited. Sign-in remains available around the clock."
+msgstr "सिर्फ़ इस ऐप पर सीमा लगेगी। कभी भी साइन इन कर सकेंगे।"
+
+msgid "The saved schedule and all its limits will take effect."
+msgstr "सहेजी गई समय-सारणी और उसकी सभी सीमाएँ लागू होंगी।"
+
+msgid "Other intervals stay unchanged."
+msgstr "दूसरी समयावधियाँ नहीं बदलेंगी।"
+
+msgid "Changes to detection rules apply on all computers."
+msgstr "पहचान के नियमों में बदलाव सभी कंप्यूटरों पर लागू होंगे।"
+
+msgid "Correct the filters to view activity."
+msgstr "गतिविधि देखने के लिए फ़िल्टर ठीक करें।"
+
+msgid "Connect your first computer"
+msgstr "अपना पहला कंप्यूटर जोड़ें"
+
+msgid "Enable monitoring for an account to see its activity here."
+msgstr "यहाँ किसी खाते की गतिविधि देखने के लिए उसकी निगरानी चालू करें।"
+
+msgid "Register a computer"
+msgstr "कंप्यूटर पंजीकृत करें"
+
+msgid "No accounts with activity collection enabled match this selection."
+msgstr "इस चयन में ऐसा कोई खाता नहीं है जिसकी गतिविधि दर्ज हो रही है।"
+
+msgid "Manage accounts"
+msgstr "खाते प्रबंधित करें"
+
+msgid "No activity data has been received for these accounts yet."
+msgstr "इन खातों की गतिविधि का डेटा अभी नहीं मिला है।"
+
+msgid "Screen time"
+msgstr "स्क्रीन समय"
+
+msgid "hourly, in minutes"
+msgstr "हर घंटे, मिनट में"
+
+msgid "daily, in minutes"
+msgstr "हर दिन, मिनट में"
+
+msgid "Last received"
+msgstr "पिछली बार मिला"
+
+msgid "Total"
+msgstr "कुल"
+
+msgid "No screen time was recorded for this period."
+msgstr "इस अवधि में स्क्रीन का समय दर्ज नहीं हुआ।"
+
+msgid "No application use was recorded for this period."
+msgstr "इस अवधि में किसी ऐप का उपयोग दर्ज नहीं हुआ।"
+
+msgid "All applications"
+msgstr "सभी ऐप"
+
+msgid "Search applications"
+msgstr "ऐप खोजें"
+
+msgid "Last used"
+msgstr "पिछला उपयोग"
+
+msgid "No duration yet"
+msgstr "अभी अवधि दर्ज नहीं हुई"
+
+msgid "Edit limit"
+msgstr "सीमा बदलें"
+
+msgid "Limit"
+msgstr "सीमा लगाएँ"
+
+msgid "Edit user"
+msgstr "उपयोगकर्ता संपादित करें"
+
+msgid "New user"
+msgstr "नया उपयोगकर्ता"
+
+msgid "Shared schedules"
+msgstr "साझा समय-सारणियाँ"
+
+msgid "Add user"
+msgstr "उपयोगकर्ता जोड़ें"
+
+msgid "Rename"
+msgstr "नाम बदलें"
+
+msgid "No accounts linked"
+msgstr "कोई खाता नहीं जुड़ा है"
+
+msgid "Link an account"
+msgstr "खाता जोड़ें"
+
+msgid "No people have been added."
+msgstr "अभी कोई उपयोगकर्ता नहीं जोड़ा गया।"
+
+msgid "Limits paused"
+msgstr "सीमाएँ रोकी गई हैं"
+
+msgid "Not assigned to anyone"
+msgstr "किसी को नहीं सौंपा गया"
+
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "No schedules yet. You can create one before adding users."
+msgstr "अभी कोई समय-सारणी नहीं है। आप उपयोगकर्ता जोड़ने से पहले भी इसे बना सकते हैं।"
+
+msgid "Create schedule"
+msgstr "समय-सारणी बनाएँ"
+
+msgid "Sign in"
+msgstr "साइन इन करें"
+
+msgid "Use your parent account to continue."
+msgstr "जारी रखने के लिए अपने अभिभावक खाते का उपयोग करें।"
+
+msgid "Account settings saved."
+msgstr "खाते की सेटिंग सहेजी गई हैं।"
+
+msgid "Edit schedule"
+msgstr "समय-सारणी बदलें"
+
+msgid "New schedule"
+msgstr "नई समय-सारणी"
+
+msgid "Username"
+msgstr "उपयोगकर्ता नाम"
+
+msgid "Email"
+msgstr "ईमेल"
+
+msgid "Sign in is disabled."
+msgstr "साइन इन बंद है।"
+
+msgid "There is more than one user with this e-mail. Please use your username to log in."
+msgstr "इस ईमेल से कई उपयोगकर्ता जुड़े हैं। साइन इन करने के लिए अपना उपयोगकर्ता नाम इस्तेमाल करें।"
+
+msgid "Command queued again."
+msgstr "कमांड फिर कतार में जोड़ा गया।"
+
+msgid "An identical command is already pending."
+msgstr "ऐसा ही एक कमांड पहले से लंबित है।"
+
+msgid "Computer settings saved."
+msgstr "कंप्यूटर की सेटिंग सहेजी गई हैं।"
+
+msgid "Screen time by hour"
+msgstr "हर घंटे का स्क्रीन समय"
+
+msgid "Screen time by day"
+msgstr "हर दिन का स्क्रीन समय"
+
+msgid "No user"
+msgstr "कोई उपयोगकर्ता नहीं"
+
+msgid "h"
+msgstr "घंटे"
+
+msgid "sec"
+msgstr "सेकंड"
+
+msgid "Unknown reason"
+msgstr "कारण अज्ञात है"
+
+msgid "This window does not support automatic closing."
+msgstr "यह विंडो अपने आप बंद नहीं हो सकती।"
+
+msgid "The application window could not be closed."
+msgstr "ऐप की विंडो बंद नहीं हो सकी।"
+
+msgid "The application did not close its window in time."
+msgstr "ऐप ने समय पर विंडो बंद नहीं की।"
+
+msgid "Application limit reached. No window is available to close."
+msgstr "ऐप की सीमा पूरी हो गई। बंद करने के लिए कोई विंडो उपलब्ध नहीं है।"
+
+msgid "Restored from backup. Some usage and quota data may be missing."
+msgstr "बैकअप से बहाल किया गया। उपयोग और बची सीमा का कुछ डेटा गायब हो सकता है।"
+
+msgid "Accounting restarted without a backup. Previous quota usage may be missing."
+msgstr "गणना बिना बैकअप के फिर शुरू हुई। पहले इस्तेमाल हुए कोटे का डेटा गायब हो सकता है।"
+
+msgid "Activity could not be reconciled with the computer."
+msgstr "कंप्यूटर से गतिविधि डेटा का मिलान नहीं हो सका।"
+
+msgid "The computer isolated a damaged activity record."
+msgstr "कंप्यूटर ने गतिविधि का एक खराब रिकॉर्ड अलग कर दिया।"
+
+msgid "The computer could not send an oversized activity record."
+msgstr "रिकॉर्ड बहुत बड़ा था, इसलिए कंप्यूटर गतिविधि का रिकॉर्ड नहीं भेज सका।"
+
+msgid "Person saved."
+msgstr "उपयोगकर्ता सहेजा गया।"
+
+msgid "Choose an existing user or enter a new name."
+msgstr "मौजूदा उपयोगकर्ता चुनें या नया नाम दर्ज करें।"
+
+msgid "Check the user and account."
+msgstr "उपयोगकर्ता और खाता जाँचें।"
+
+msgid "The assignment changed. Reload the page."
+msgstr "लिंक बदल गया है। पेज दोबारा लोड करें।"
+
+msgid "Invalid process list."
+msgstr "प्रक्रियाओं की सूची अमान्य है।"
+
+msgid "Today"
+msgstr "आज"
+
+msgid "Last 7 days"
+msgstr "पिछले 7 दिन"
+
+msgid "Last 30 days"
+msgstr "पिछले 30 दिन"

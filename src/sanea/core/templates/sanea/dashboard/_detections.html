@@ -1,0 +1,72 @@
+{% load i18n %}
+<dialog id="detections-dialog" aria-labelledby="detections-title">
+    <form method="dialog" novalidate>
+        <button type="button" class="dismiss" data-cancel aria-label="{% translate 'Close' %}">×</button>
+        <div class="profile">
+            <span class="app-logo" aria-hidden="true"></span>
+            <div>
+                <h2 id="detections-title">{% translate "Detection rules" %}</h2>
+                <p><span data-name></span> · {% translate "All computers" %}</p>
+            </div>
+        </div>
+        <p class="explanation">{% blocktranslate %}Any <strong>one</strong> rule is enough. If several match, time is counted only once.{% endblocktranslate %}</p>
+        <div data-rule-list></div>
+        <button type="button" class="text" data-add-rule>
+            <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>{% translate "Add rule" %}
+        </button>
+        <p role="alert" hidden data-missing="{% translate 'Fill in the condition or remove it.' %}"
+           data-length="{% translate 'Shorten the condition value.' %}"
+           data-duplicate="{% translate 'This rule is already on the list.' %}"></p>
+        <div class="controls">
+            <button type="button" class="text" data-cancel>{% translate "Cancel" %}</button>
+            <button type="submit" class="main-action">{% translate "Save rules" %}</button>
+        </div>
+    </form>
+    <template data-rule>
+        <div>
+            <div class="connector">{% translate "or" %}</div>
+            <div class="criterion">
+                <div class="row" data-overview>
+                    <button type="button" data-edit title="{% translate 'Edit rule' %}">
+                        <span data-summary></span>
+                        <svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>
+                    </button>
+                    <button type="button" class="round" data-remove-rule aria-label="{% translate 'Remove rule' %}">×</button>
+                </div>
+                <div data-editor hidden>
+                    <div data-conditions></div>
+                    <div class="row" data-actions>
+                        <button type="button" class="text" data-add-condition>＋ {% translate "Add condition" %}</button>
+                        <button type="button" class="outlined" data-done>{% translate "Done" context "detection editor" %}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template data-condition>
+        <div>
+            <div class="connector">{% translate "and" %}</div>
+            <div class="condition-fields">
+                <label>{% translate "Property" %}
+                    <select data-field data-select-search="never">
+                        <option value="app_id" data-max="4096" data-example="{% translate 'For example, desktop:firefox' %}">{% translate "Application identifier" %}</option>
+                        <option value="prc_name" data-max="256" data-example="{% translate 'For example, firefox' %}">{% translate "Process name" %}</option>
+                        <option value="exe" data-max="4096" data-example="{% translate 'For example, /usr/lib/firefox/firefox' %}">{% translate "Executable path" %}</option>
+                        <option value="wnd_title" data-max="512" data-example="{% translate 'For example, Mozilla Firefox' %}">{% translate "Window title" %}</option>
+                    </select>
+                </label>
+                <label>{% translate "Comparison" %}
+                    <select data-match data-select-search="never">
+                        <option value="exact">{% translate "Exact" %}</option>
+                        <option value="contains">{% translate "Contains" %}</option>
+                        <option value="regex">{% translate "Regular expression" %}</option>
+                    </select>
+                </label>
+            </div>
+            <div class="row">
+                <input type="text" required autocomplete="off" spellcheck="false">
+                <button type="button" class="round" data-remove-condition aria-label="{% translate 'Remove condition' %}">×</button>
+            </div>
+        </div>
+    </template>
+</dialog>

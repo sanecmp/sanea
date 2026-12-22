@@ -1,0 +1,1485 @@
+# Russian translations for Sanea.
+msgid ""
+msgstr ""
+"Project-Id-Version: sanea 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 17:42+0700\n"
+"PO-Revision-Date: 2026-12-22 17:42+0700\n"
+"Last-Translator: Sanea maintainers\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+msgid "Sanea"
+msgstr "Sanea"
+
+msgid "Check the schedule and application limits."
+msgstr "Проверьте расписание и лимиты приложений."
+
+msgid "The rules changed. Reload the card before saving."
+msgstr "Настройки изменились. Обновите карточку перед сохранением."
+
+msgid "Set at least one of maximum launches or maximum time."
+msgstr "Укажите максимальное количество запусков или максимальное время."
+
+msgid "This application is already listed in the same rule."
+msgstr "Для этого приложения уже задан лимит в выбранном интервале."
+
+msgid "Add at least one allowed interval."
+msgstr "Добавьте хотя бы один разрешённый интервал."
+
+msgid "A schedule with this name already exists."
+msgstr "Расписание с таким названием уже есть."
+
+msgid "7 days"
+msgstr "7 дней"
+
+msgid "30 days"
+msgstr "30 дней"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "All users"
+msgstr "Все пользователи"
+
+msgid "Computer"
+msgstr "Компьютер"
+
+msgid "All computers"
+msgstr "Все компьютеры"
+
+msgid "Account"
+msgstr "Учётная запись"
+
+msgid "All accounts"
+msgstr "Все записи"
+
+msgid "The account does not belong to this user."
+msgstr "Учётная запись не принадлежит этому пользователю."
+
+msgid "The account does not belong to this computer."
+msgstr "Учётная запись не принадлежит этому компьютеру."
+
+msgid "All"
+msgstr "Все"
+
+msgid "Command"
+msgstr "Команда"
+
+msgid "Command status"
+msgstr "Состояние команды"
+
+msgid "Pending"
+msgstr "Ожидание"
+
+msgid "Synchronization"
+msgstr "Синхронизация"
+
+msgid "Synchronization allowed"
+msgstr "Разрешена"
+
+msgid "Synchronization blocked"
+msgstr "Запрещена"
+
+msgid "Blocking synchronization stops settings and data exchange, not computer use."
+msgstr "Запрет синхронизации останавливает обмен настройками и данными, но не запрещает пользоваться компьютером."
+
+msgid "Timezone"
+msgstr "Часовой пояс"
+
+msgid "Sync interval, sec"
+msgstr "Синхронизация, с"
+
+msgid "Discovery interval, sec"
+msgstr "Поиск сервера, с"
+
+msgid "Scan interval, sec"
+msgstr "Проверка активности, с"
+
+msgid "Save interval, sec"
+msgstr "Сохранение, с"
+
+msgid "Minimum app duration, sec"
+msgstr "Мин. время приложения, с"
+
+msgid "Connection"
+msgstr "Связь"
+
+msgid "Configuration"
+msgstr "Настройки"
+
+msgid "Offered settings"
+msgstr "Отправленные настройки"
+
+msgid "Confirmed settings"
+msgstr "Принятые настройки"
+
+msgid "Pending commands"
+msgstr "Ожидающие команды"
+
+msgid "State"
+msgstr "Состояние"
+
+msgid "Intervals"
+msgstr "Интервалы"
+
+msgid "Technical details"
+msgstr "Технические сведения"
+
+msgid "Contact"
+msgstr "Контакт"
+
+msgid "IP address"
+msgstr "IP-адрес"
+
+msgid "Period"
+msgstr "Период"
+
+msgid "Selected day"
+msgstr "Выбранный день"
+
+msgid "Select a day."
+msgstr "Выберите день."
+
+msgid "Link later"
+msgstr "Привязать позже"
+
+msgid "This creates a profile in Sanea, not a login on the computer."
+msgstr "Профиль появится в Sanea. На компьютере новая учётная запись не создаётся."
+
+msgctxt "person"
+msgid "Name"
+msgstr "Имя"
+
+msgid "Weekdays"
+msgstr "Будни"
+
+msgid "Weekends"
+msgstr "Выходные"
+
+msgid "Every day"
+msgstr "Все дни"
+
+msgid "Mon"
+msgstr "Пн"
+
+msgid "Tue"
+msgstr "Вт"
+
+msgid "Wed"
+msgstr "Ср"
+
+msgid "Thu"
+msgstr "Чт"
+
+msgid "Fri"
+msgstr "Пт"
+
+msgid "Sat"
+msgstr "Сб"
+
+msgid "Sun"
+msgstr "Вс"
+
+msgid "This limit is paused. Resume it in the schedule."
+msgstr "Лимит приостановлен. Включить его можно в расписании."
+
+msgid "This application is blocked. Change the limit in the schedule."
+msgstr "Приложение заблокировано. Измените лимит в расписании."
+
+msgid "This limit includes seconds. Change it in the schedule."
+msgstr "Лимит задан с точностью до секунды. Измените его в расписании."
+
+msgid "Some detection rules are already in use. Select an existing application from the list."
+msgstr "Некоторые правила обнаружения уже используются. Выберите приложение из списка."
+
+msgid "Target version"
+msgstr "Целевая версия"
+
+msgid "For example: 0.3.1"
+msgstr "Например: 0.3.1"
+
+msgid "Enter a version number, for example 0.3.1."
+msgstr "Укажите номер версии, например 0.3.1."
+
+msgid "Computer on which this local account exists."
+msgstr "Компьютер, на котором существует эта локальная учётная запись."
+
+msgid "UID"
+msgstr "UID"
+
+msgid "Local account UID used by logind and process accounting."
+msgstr "UID локальной учётной записи, используемый logind и учётом процессов."
+
+msgid "Login"
+msgstr "Логин"
+
+msgid "Login most recently reported by sanex."
+msgstr "Логин, последний раз переданный sanex."
+
+msgid "Display name"
+msgstr "Отображаемое имя"
+
+msgid "Display name most recently reported by sanex."
+msgstr "Отображаемое имя, последнее переданное sanex."
+
+msgid "Present"
+msgstr "Присутствует"
+
+msgid "Whether the account is present in the latest complete snapshot."
+msgstr "Присутствует ли учётная запись в последнем полном снимке."
+
+msgid "Person"
+msgstr "Человек"
+
+msgid "Optional person to whom this concrete local account belongs."
+msgstr "Человек, которому принадлежит эта локальная учётная запись."
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "Schedule"
+msgstr "Расписание"
+
+msgid "Accounts"
+msgstr "Учётные записи"
+
+msgid "Choose a schedule with allowed times."
+msgstr "Выберите расписание с разрешёнными интервалами."
+
+msgid "Run identifier"
+msgstr "Идентификатор запуска"
+
+msgid "Revision"
+msgstr "Редакция"
+
+msgid "Snapshot digest"
+msgstr "Контрольная сумма снимка"
+
+msgid "Started"
+msgstr "Начало"
+
+msgid "Last observed"
+msgstr "Последнее наблюдение"
+
+msgid "Finished"
+msgstr "Завершение"
+
+msgid "Actor"
+msgstr "Инициатор"
+
+msgid "Session identifier"
+msgstr "Идентификатор сеанса"
+
+msgid "Login session"
+msgstr "Пользовательский сеанс"
+
+msgid "Login sessions"
+msgstr "Пользовательские сеансы"
+
+msgid "Process name"
+msgstr "Имя процесса"
+
+msgid "Executable"
+msgstr "Исполняемый файл"
+
+msgid "Observation source"
+msgstr "Источник наблюдения"
+
+msgid "Application identifier"
+msgstr "Идентификатор приложения"
+
+msgid "Application name"
+msgstr "Название приложения"
+
+msgid "Application run"
+msgstr "Запуск приложения"
+
+msgid "Application runs"
+msgstr "Запуски приложений"
+
+msgid "Open segment"
+msgstr "Открытый отрезок"
+
+msgid "Session segment"
+msgstr "Отрезок сеанса"
+
+msgid "Session segments"
+msgstr "Отрезки сеанса"
+
+msgid "Application segment"
+msgstr "Отрезок работы приложения"
+
+msgid "Application segments"
+msgstr "Отрезки работы приложения"
+
+msgid "Issue identifier"
+msgstr "Идентификатор проблемы"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Timestamp"
+msgstr "Метка времени"
+
+msgid "Reason"
+msgstr "Причина"
+
+msgid "Window identifier"
+msgstr "Идентификатор окна"
+
+msgid "Activity issue"
+msgstr "Проблема учёта"
+
+msgid "Activity issues"
+msgstr "Проблемы учёта и ограничений"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "Parent-facing application name; it is not a recognition condition."
+msgstr "Название приложения для родителя; оно не является условием распознавания."
+
+msgid "Application"
+msgstr "Приложение"
+
+msgid "Applications"
+msgstr "Приложения"
+
+msgid "Provide at least one valid detection rule and remove duplicate rules."
+msgstr "Укажите хотя бы одно правило обнаружения и уберите повторы."
+
+msgid "Optional exact application identity from recorded activity."
+msgstr "Необязательный точный идентификатор приложения из собранной статистики."
+
+msgid "Process name match"
+msgstr "Сопоставление имени процесса"
+
+msgid "Executable match"
+msgstr "Сопоставление исполняемого файла"
+
+msgid "Window title"
+msgstr "Заголовок окна"
+
+msgid "Window title match"
+msgstr "Сопоставление заголовка окна"
+
+msgid "Detection rule"
+msgstr "Правило обнаружения"
+
+msgid "Detection rules"
+msgstr "Правила обнаружения"
+
+msgid "Check the recognition conditions, matching methods and regular expressions."
+msgstr "Проверьте условия обнаружения, способы сопоставления и регулярные выражения."
+
+msgid "Created"
+msgstr "Дата создания"
+
+msgid "Updated"
+msgstr "Дата изменения"
+
+msgid "Do not monitor"
+msgstr "Не отслеживать"
+
+msgid "Monitor only"
+msgstr "Только наблюдение"
+
+msgid "Monitor and restrict"
+msgstr "Наблюдение и ограничения"
+
+msgid "Allowed"
+msgstr "Разрешён"
+
+msgid "Blocked"
+msgstr "Заблокирован"
+
+msgid "Online"
+msgstr "На связи"
+
+msgid "Overdue"
+msgstr "Задержка"
+
+msgid "Offline"
+msgstr "Не в сети"
+
+msgid "Waiting for sync"
+msgstr "Заданы"
+
+msgctxt "configuration delivery status"
+msgid "Applied"
+msgstr "Подтверждены"
+
+msgid "Exact"
+msgstr "Точное совпадение"
+
+msgid "Contains"
+msgstr "Содержит"
+
+msgid "Regular expression"
+msgstr "Регулярное выражение"
+
+msgid "Done"
+msgstr "Выполнено"
+
+msgid "Failed"
+msgstr "Ошибка"
+
+msgid "Cancelled"
+msgstr "Отменено"
+
+msgid "Global update"
+msgstr "Общее обновление"
+
+msgid "Command type understood by sanex."
+msgstr "Тип команды, поддерживаемый sanex."
+
+msgid "Payload"
+msgstr "Параметры"
+
+msgid "Command parameters sent to sanex."
+msgstr "Параметры команды, передаваемые sanex."
+
+msgid "Result status"
+msgstr "Статус результата"
+
+msgid "Result error"
+msgstr "Ошибка выполнения"
+
+msgid "Completed"
+msgstr "Время завершения"
+
+msgid "Client command"
+msgstr "Команда клиенту"
+
+msgid "Client commands"
+msgstr "Команды клиентам"
+
+msgid "Only failed commands can be repeated."
+msgstr "Повторять можно только неудачные команды."
+
+msgid "Command payload must be an object."
+msgstr "Параметры команды должны быть объектом."
+
+msgid "A completed command requires completion time."
+msgstr "Для завершённой команды требуется время завершения."
+
+msgid "Result details require a terminal status."
+msgstr "Для данных результата требуется итоговый статус."
+
+msgid "A familiar name shown in the web interface."
+msgstr "Понятное имя, отображаемое в веб-интерфейсе."
+
+msgid "Hostname"
+msgstr "Имя хоста"
+
+msgid "Hostname most recently reported by sanex."
+msgstr "Имя хоста, последнее переданное sanex."
+
+msgid "Version"
+msgstr "Версия"
+
+msgid "Installed sanex package version."
+msgstr "Версия установленного пакета sanex."
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Registration and client-access state."
+msgstr "Состояние регистрации и доступа клиента."
+
+msgid "Client certificate fingerprint"
+msgstr "Отпечаток сертификата клиента"
+
+msgid "SHA-256 fingerprint of the issued client certificate."
+msgstr "SHA-256-отпечаток выданного клиентского сертификата."
+
+msgid "Public key fingerprint"
+msgstr "Отпечаток открытого ключа"
+
+msgid "SHA-256 fingerprint of the registration CSR public key."
+msgstr "SHA-256-отпечаток открытого ключа CSR регистрации."
+
+msgid "Client certificate"
+msgstr "Сертификат клиента"
+
+msgid "Issued client certificate retained for registration recovery."
+msgstr "Выданный сертификат клиента, сохранённый для восстановления регистрации."
+
+msgid "Last IP address"
+msgstr "Последний IP-адрес"
+
+msgid "Source address of the latest authenticated request."
+msgstr "Адрес источника последнего аутентифицированного запроса."
+
+msgid "Last seen"
+msgstr "Недавняя активность"
+
+msgid "Time of the latest authenticated request."
+msgstr "Время последнего аутентифицированного запроса."
+
+msgid "Technical log"
+msgstr "Технический журнал"
+
+msgid "Latest diagnostic log received from sanex."
+msgstr "Последний диагностический журнал, полученный от sanex."
+
+msgid "Technical log received"
+msgstr "Технический журнал получен"
+
+msgid "Server time when the latest diagnostic log was received."
+msgstr "Серверное время получения последнего диагностического журнала."
+
+msgid "IANA timezone used to evaluate weekly schedules."
+msgstr "Часовой пояс IANA для расчёта недельных расписаний."
+
+msgid "Synchronization interval"
+msgstr "Интервал синхронизации"
+
+msgid "Seconds between successful complete synchronization cycles."
+msgstr "Число секунд между успешными полными циклами синхронизации."
+
+msgid "Discovery interval"
+msgstr "Интервал обнаружения"
+
+msgid "Seconds between discovery attempts while synchronization is required."
+msgstr "Число секунд между попытками обнаружения при необходимости синхронизации."
+
+msgid "Walk interval"
+msgstr "Интервал обхода"
+
+msgid "Maximum seconds between session, window and process scans."
+msgstr "Максимальное число секунд между проверками сеансов, окон и процессов."
+
+msgid "Save interval"
+msgstr "Интервал сохранения"
+
+msgid "Maximum seconds between persistent runtime-state saves."
+msgstr "Максимальное число секунд между сохранениями рабочего состояния."
+
+msgid "Minimum process duration"
+msgstr "Минимальная длительность процесса"
+
+msgid "Minimum process duration in seconds retained in statistics."
+msgstr "Минимальная длительность процесса в секундах для сохранения в статистике."
+
+msgid "Current configuration"
+msgstr "Текущая конфигурация"
+
+msgid "Configuration currently offered to this computer."
+msgstr "Конфигурация, которую компьютер получит при следующей синхронизации."
+
+msgid "Applied configuration"
+msgstr "Применённая конфигурация"
+
+msgid "Configuration most recently confirmed by sanex."
+msgstr "Последняя конфигурация, подтверждённая sanex."
+
+msgid "Computers"
+msgstr "Компьютеры"
+
+msgid "Must be an available IANA timezone name."
+msgstr "Необходимо указать доступное имя часового пояса IANA."
+
+msgid "Must not exceed sync_interval."
+msgstr "Значение не должно превышать sync_interval."
+
+msgid "Must not exceed save_interval."
+msgstr "Значение не должно превышать save_interval."
+
+msgid "The configuration must belong to this computer."
+msgstr "Конфигурация должна принадлежать этому компьютеру."
+
+msgid "Identifier"
+msgstr "Идентификатор"
+
+msgid "JSON payload"
+msgstr "Данные JSON"
+
+msgid "Complete ready-to-send sanex configuration."
+msgstr "Готовая к отправке конфигурация sanex в формате JSON."
+
+msgid "Computer configuration"
+msgstr "Конфигурация компьютера"
+
+msgid "Computer configurations"
+msgstr "Конфигурации компьютеров"
+
+msgid "Exact sanex package version to install."
+msgstr "Точная версия пакета sanex для установки."
+
+msgid "Active"
+msgstr "Активно"
+
+msgid "Global sanex update"
+msgstr "Глобальное обновление sanex"
+
+msgid "Global sanex updates"
+msgstr "Глобальные обновления sanex"
+
+msgid "Name shown to the parent in the browser interface."
+msgstr "Имя, отображаемое родителю в браузере."
+
+msgid "People"
+msgstr "Люди"
+
+msgid "Exact case-sensitive name from /proc/PID/comm, up to 15 characters."
+msgstr "Точное имя с учётом регистра из /proc/PID/comm, не более 15 символов."
+
+msgid "Ignore process"
+msgstr "Игнорировать процесс"
+
+msgid "Include this exact name in configurations sent to sanex."
+msgstr "Добавлять это точное имя в конфигурации, отправляемые sanex."
+
+msgid "Ignored process"
+msgstr "Игнорируемый процесс"
+
+msgid "Ignored processes"
+msgstr "Игнорируемые процессы"
+
+msgid "Exclusions changed. Reload the page."
+msgstr "Список исключений изменился. Обновите страницу."
+
+msgid "Check the process names and remove duplicates."
+msgstr "Проверьте имена процессов и уберите повторы."
+
+msgid "Schedules"
+msgstr "Расписания"
+
+msgid "Weekday mask with Monday in the lowest bit and Sunday in the seventh bit."
+msgstr "Маска дней недели: младший бит соответствует понедельнику, седьмой — воскресенью."
+
+msgid "Start minute"
+msgstr "Начальная минута"
+
+msgid "End minute"
+msgstr "Конечная минута"
+
+msgid "Include in schedule"
+msgstr "Включить в расписание"
+
+msgid "Apply limits"
+msgstr "Применять ограничения"
+
+msgid "When disabled, allow access during this interval without session or application limits."
+msgstr "Если выключено, в этом интервале можно работать без ограничений на сеансы и приложения."
+
+msgid "Maximum sessions"
+msgstr "Максимум сеансов"
+
+msgid "Maximum duration"
+msgstr "Максимальная длительность"
+
+msgid "Maximum duration of one session in seconds; empty means unlimited."
+msgstr "Максимальная длительность одного сеанса в секундах; пустое значение снимает ограничение."
+
+msgid "Break duration"
+msgstr "Длительность перерыва"
+
+msgid "Required break duration in seconds; zero disables the break."
+msgstr "Длительность обязательного перерыва в секундах; ноль отключает перерыв."
+
+msgid "Interval"
+msgstr "Интервал"
+
+msgid "Enabled intervals must not overlap."
+msgstr "Действующие интервалы не должны пересекаться."
+
+msgid "Maximum time"
+msgstr "Максимальное время"
+
+msgid "Maximum total usage time in seconds; empty means unlimited."
+msgstr "Максимальное суммарное время использования в секундах; пустое значение снимает ограничение."
+
+msgid "Maximum launches"
+msgstr "Максимум запусков"
+
+msgid "Application limit"
+msgstr "Лимит приложения"
+
+msgid "Application limits"
+msgstr "Лимиты"
+
+msgid "Optional person represented by this browser user."
+msgstr "Человек, с которым при необходимости связан этот пользователь браузерного интерфейса."
+
+msgid "Fingerprint must contain 64 lowercase hexadecimal characters."
+msgstr "Отпечаток должен содержать 64 шестнадцатеричных символа в нижнем регистре."
+
+msgid "Activity"
+msgstr "Активность"
+
+msgid "Users"
+msgstr "Пользователи"
+
+msgid "Commands"
+msgstr "Команды"
+
+msgid "Breadcrumbs"
+msgstr "Путь к странице"
+
+msgid "Could not save. Reload the page and try again."
+msgstr "Не удалось сохранить. Обновите страницу и попробуйте ещё раз."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Process exclusions"
+msgstr "Исключения процессов"
+
+msgid "For all users and computers. Excluded processes are not tracked or limited. Session time and history are unchanged."
+msgstr "Для всех пользователей и компьютеров. Sanex не будет учитывать эти процессы и применять к ним лимиты. История и время сеансов не изменятся."
+
+msgid "Exact Linux process name, up to 15 characters. Case-sensitive."
+msgstr "Точное имя процесса Linux, до 15 символов. Регистр важен."
+
+msgid "Remove"
+msgstr "Убрать"
+
+msgid "Add process"
+msgstr "Добавить процесс"
+
+msgid "Limits will not apply to excluded processes:"
+msgstr "Лимиты не сработают для исключённых процессов:"
+
+msgid "Save for everyone"
+msgstr "Сохранить для всех"
+
+msgid "Synchronization unavailable"
+msgstr "Синхронизация недоступна"
+
+msgid "Waiting for the computer to confirm receipt"
+msgstr "Ждём подтверждения от компьютера"
+
+msgid "Computer offline · waiting for connection"
+msgstr "Компьютер не в сети · ждём подключения"
+
+msgid "The computer received the settings"
+msgstr "Компьютер получил настройки"
+
+msgid "Not monitored"
+msgstr "Наблюдение не ведётся"
+
+msgid "Current status"
+msgstr "Текущий статус"
+
+msgid "Who uses this account?"
+msgstr "Кто пользуется этой записью?"
+
+msgid "Unassigned"
+msgstr "Без привязки"
+
+msgid "Create user"
+msgstr "Создать пользователя"
+
+msgid "Only the user link changes. The schedule and limits stay the same."
+msgstr "Меняется только привязка. Расписание и лимиты останутся прежними."
+
+msgid "Save link"
+msgstr "Сохранить привязку"
+
+msgid "Monitoring and limits"
+msgstr "Наблюдение и ограничения"
+
+msgid "Monitoring only"
+msgstr "Только наблюдение"
+
+msgid "No monitoring"
+msgstr "Без наблюдения"
+
+#, python-format
+msgid "Limits on schedule “%(name)s”"
+msgstr "Ограничения по расписанию «%(name)s»"
+
+msgid "Configure"
+msgstr "Настроить"
+
+#, python-brace-format
+msgid "Schedule “{previous}” will be replaced by “{next}”."
+msgstr "Расписание «{previous}» будет заменено на «{next}»."
+
+#, python-brace-format
+msgid "Schedule “{previous}” will be replaced by a copy of “{next}”."
+msgstr "Вместо расписания «{previous}» будет назначена копия «{next}»."
+
+msgid "Times are local to each computer."
+msgstr "Часы указаны по местному времени каждого компьютера."
+
+msgid "Save without assigning"
+msgstr "Без назначения"
+
+msgid "Accounts with limits"
+msgstr "Учётных записей с ограничениями"
+
+msgid "Select at least one day for each interval."
+msgstr "Выберите хотя бы один день для каждого интервала."
+
+msgid "Check the start and end times. Use HH:MM; an interval must end later on the same day."
+msgstr "Проверьте время в формате ЧЧ:ММ. Интервал должен заканчиваться позже начала в тот же день."
+
+msgid "Applied ranges must not overlap."
+msgstr "Применяемые диапазоны не должны пересекаться."
+
+msgid "Check the highlighted limits and application names."
+msgstr "Проверьте значения лимитов и названия приложений."
+
+msgid "Enter minutes, launches or both."
+msgstr "Укажите время в минутах, число запусков или оба значения."
+
+msgid "The schedule currently blocks access."
+msgstr "Сейчас вход запрещён по расписанию."
+
+msgid "The schedule allows access. The computer also checks breaks and remaining sessions."
+msgstr "Сейчас расписание разрешает вход. Перерыв и остаток сеансов проверяет компьютер."
+
+msgid "Next scheduled start"
+msgstr "Ближайшее время по расписанию"
+
+msgid "Interval disabled"
+msgstr "Интервал отключён"
+
+msgid "After saving"
+msgstr "После сохранения"
+
+msgid "Choose whether to change the shared schedule or create a copy."
+msgstr "Выберите, изменить расписание для всех или создать отдельную копию."
+
+msgid "The new schedule blocks access now. An active session may end. Save anyway?"
+msgstr "По новому расписанию вход сейчас запрещён. Текущий сеанс может завершиться. Сохранить?"
+
+msgid "Set user"
+msgstr "Указать пользователя"
+
+msgid "Use another schedule"
+msgstr "Выбрать другое расписание"
+
+msgid "Do not collect activity or restrict access."
+msgstr "Не собирать статистику и не ограничивать доступ."
+
+msgid "Record sessions and applications without restricting access."
+msgstr "Учитывать время за компьютером и в приложениях, не ограничивая доступ."
+
+msgid "Record activity and enforce the schedule and quotas."
+msgstr "Учёт сеансов и приложений с ограничениями по расписанию."
+
+msgid "The saved schedule will be kept. Draft changes to limits will not be saved."
+msgstr "Прежнее расписание сохранится. Изменения в черновике ограничений не сохранятся."
+
+#, python-format
+msgid "Schedule “%(name)s”"
+msgstr "Расписание «%(name)s»"
+
+msgid "When can the computer be used?"
+msgstr "Когда можно пользоваться компьютером"
+
+msgid "Shared schedule"
+msgstr "Общее расписание"
+
+msgid "Change for everyone"
+msgstr "Изменить для всех"
+
+msgid "Create a separate copy"
+msgstr "Создать отдельную копию"
+
+msgid "Each account has its own counters."
+msgstr "Время и запуски считаются отдельно для каждой учётной записи."
+
+msgid "The schedule and limits will be independent. Application detection rules stay shared."
+msgstr "Расписание и лимиты будут независимыми. Правила обнаружения приложений останутся общими."
+
+msgid "Outside these hours access is blocked. The day ends at 24:00."
+msgstr "Вне этих интервалов вход запрещён. Конец дня — 24:00."
+
+msgid "Add interval"
+msgstr "Добавить интервал"
+
+msgid "Interval actions"
+msgstr "Действия с интервалом"
+
+msgid "Enable this interval"
+msgstr "Включить интервал"
+
+msgid "Temporarily disable this interval"
+msgstr "Временно отключить интервал"
+
+msgid "Turn on limits for this interval"
+msgstr "Включить лимиты в этом интервале"
+
+msgid "Turn off limits for this interval"
+msgstr "Отключить лимиты в этом интервале"
+
+msgid "Remove interval"
+msgstr "Удалить интервал"
+
+msgid "Start time"
+msgstr "Время начала"
+
+msgid "End time"
+msgstr "Время окончания"
+
+msgid "Access is allowed without session or application limits during this interval."
+msgstr "В этом интервале можно работать без лимитов на сеансы и приложения."
+
+msgid "Sessions"
+msgstr "Сеансы"
+
+msgid "One session"
+msgstr "Один сеанс"
+
+msgid "min"
+msgstr "мин"
+
+msgid "Break"
+msgstr "Перерыв"
+
+msgid "Sessions per interval"
+msgstr "Сеансов за интервал"
+
+msgid "Empty means unlimited. Zero break means no break."
+msgstr "Пустое поле — без лимита. Перерыв 0 минут — без перерыва."
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Limits apply to the selected interval. Leave one field empty for no limit, or enter zero to block the application."
+msgstr "Лимиты действуют в выбранном интервале. Пустое поле — без ограничения, ноль — запрет приложения."
+
+msgid "Separate rules have separate application counters. Time already used may not count towards the new limit."
+msgstr "Для отдельных правил время приложений считается независимо. Уже потраченное время может не войти в новый лимит."
+
+msgid "Discard changes"
+msgstr "Отменить изменения"
+
+msgid "Limit paused"
+msgstr "Лимит приостановлен"
+
+msgid "Minutes"
+msgstr "Минуты"
+
+msgid "Launches"
+msgstr "Запуски"
+
+msgid "Application actions"
+msgstr "Действия с приложением"
+
+msgid "Resume limit"
+msgstr "Включить лимит"
+
+msgid "Pause limit"
+msgstr "Приостановить лимит"
+
+msgid "Remove application"
+msgstr "Убрать приложение"
+
+msgid "Could not load this schedule. No settings have changed."
+msgstr "Не удалось загрузить расписание. Настройки не изменились."
+
+msgid "A copy has its own schedule and limits. Application detection rules stay shared. Limits will be enabled after saving."
+msgstr "У копии свои расписание и лимиты. Правила обнаружения приложений останутся общими. Ограничения включатся после сохранения."
+
+msgid "Copy settings"
+msgstr "Скопировать"
+
+msgid "Use together"
+msgstr "Использовать общее"
+
+msgid "Enter process name"
+msgstr "Ввести имя процесса"
+
+msgid "Schedule name"
+msgstr "Название расписания"
+
+msgid "This schedule"
+msgstr "Это расписание"
+
+msgid "Assign to"
+msgstr "Кому назначить"
+
+msgid "Select accounts to enable monitoring and limits, or leave all unchecked to assign later."
+msgstr "Выбор включает наблюдение и ограничения. Назначить расписание можно и позже."
+
+msgid "Not linked to a user"
+msgstr "Без привязки к пользователю"
+
+msgid "Enable JavaScript to edit the schedule."
+msgstr "Для настройки расписания включите JavaScript."
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "No matches"
+msgstr "Нет совпадений"
+
+msgid "Main navigation"
+msgstr "Основная навигация"
+
+msgid "Sign out"
+msgstr "Выйти"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Command ID"
+msgstr "Идентификатор команды"
+
+msgid "Queued"
+msgstr "Поставлено в очередь"
+
+msgid "Last updated"
+msgstr "Последнее обновление"
+
+msgid "Result"
+msgstr "Результат"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Repeat command"
+msgstr "Повторить команду"
+
+msgid "Command history pages"
+msgstr "Страницы истории команд"
+
+#, python-format
+msgid "Page %(current)s of %(total)s"
+msgstr "Страница %(current)s из %(total)s"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "No commands match the selected filters."
+msgstr "Нет команд, соответствующих выбранным фильтрам."
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Command history"
+msgstr "История команд"
+
+msgid "Log"
+msgstr "Журнал"
+
+msgctxt "computer"
+msgid "Edit"
+msgstr "Редактировать"
+
+msgid "No issues were reported for this period."
+msgstr "За этот период сообщений о проблемах не поступало."
+
+#, python-format
+msgid "Only the latest %(limit)s issues are shown. Narrow the filters to see a smaller period."
+msgstr "Показаны только последние %(limit)s сообщений. Уменьшите период с помощью фильтра."
+
+msgid "Search Sanex log"
+msgstr "Поиск в журнале Sanex"
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Could not copy. Select the log text and copy it."
+msgstr "Не удалось скопировать. Выделите текст журнала и скопируйте его."
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "No diagnostic logs have been received."
+msgstr "Диагностические журналы ещё не получены."
+
+msgid "Registration is open"
+msgstr "Регистрация открыта"
+
+msgid "The first computer using this code will be registered."
+msgstr "Будет зарегистрирован первый компьютер, использовавший этот код."
+
+msgid "Registration code"
+msgstr "Код регистрации"
+
+msgid "On the computer being registered, run as root:"
+msgstr "На регистрируемом компьютере выполните от root:"
+
+msgid "Registration closes in"
+msgstr "До закрытия регистрации"
+
+msgid "Registration time remaining"
+msgstr "Оставшееся время регистрации"
+
+msgid "Refresh registration state"
+msgstr "Обновить состояние регистрации"
+
+msgid "Open registration and run the command on the new computer."
+msgstr "Откройте регистрацию и выполните команду на новом компьютере."
+
+msgid "Open registration for 30 seconds"
+msgstr "Открыть регистрацию на 30 секунд"
+
+msgid "Computer list"
+msgstr "Список компьютеров"
+
+msgid "Computer settings"
+msgstr "Настройки компьютера"
+
+msgid "Waiting for accounts from this computer."
+msgstr "Ждём список учётных записей с компьютера."
+
+msgid "No computers have been registered."
+msgstr "Компьютеры не зарегистрированы."
+
+msgid "Update sanex"
+msgstr "Обновление Sanex"
+
+msgid "The selected version will be offered to all allowed computers."
+msgstr "Для всех компьютеров с разрешённой синхронизацией."
+
+msgid "Replace update"
+msgstr "Заменить обновление"
+
+msgid "Schedule update"
+msgstr "Запланировать обновление"
+
+msgid "The update was cancelled. Updates already accepted by UMA may still finish."
+msgstr "Обновление отменено. Уже принятые UMA запросы могут завершиться."
+
+msgid "The update is active. There are no allowed computers yet; newly allowed computers will receive it."
+msgstr "Обновление активно. Разрешённых компьютеров пока нет; они получат обновление после разрешения."
+
+#, python-format
+msgid "Update queued for %(created)s computer."
+msgid_plural "Update queued for %(created)s computers."
+msgstr[0] "Обновление поставлено в очередь для %(created)s компьютера."
+msgstr[1] "Обновление поставлено в очередь для %(created)s компьютеров."
+msgstr[2] "Обновление поставлено в очередь для %(created)s компьютеров."
+msgstr[3] "Обновление поставлено в очередь для %(created)s компьютера."
+
+#, python-format
+msgid "Active update: sanex %(version)s."
+msgstr "Активное обновление: sanex %(version)s."
+
+msgid "Cancel update"
+msgstr "Отменить обновление"
+
+msgid "Connect computer"
+msgstr "Подключить компьютер"
+
+msgid "Filters"
+msgstr "Фильтры"
+
+msgid "Clear filters"
+msgstr "Сбросить фильтры"
+
+msgid "Any <strong>one</strong> rule is enough. If several match, time is counted only once."
+msgstr "Достаточно совпадения с <strong>любым</strong> правилом. Если подходят сразу несколько, время учитывается один раз."
+
+msgid "Add rule"
+msgstr "Добавить правило"
+
+msgid "Fill in the condition or remove it."
+msgstr "Заполните условие или удалите его."
+
+msgid "Shorten the condition value."
+msgstr "Сократите значение условия."
+
+msgid "This rule is already on the list."
+msgstr "Такое правило уже есть в списке."
+
+msgid "Save rules"
+msgstr "Сохранить правила"
+
+msgid "or"
+msgstr "или"
+
+msgid "Edit rule"
+msgstr "Изменить правило"
+
+msgid "Remove rule"
+msgstr "Удалить правило"
+
+msgid "Add condition"
+msgstr "Добавить условие"
+
+msgctxt "detection editor"
+msgid "Done"
+msgstr "Готово"
+
+msgid "and"
+msgstr "и"
+
+msgid "Property"
+msgstr "Признак"
+
+msgid "For example, desktop:firefox"
+msgstr "Например, desktop:firefox"
+
+msgid "For example, firefox"
+msgstr "Например, firefox"
+
+msgid "For example, /usr/lib/firefox/firefox"
+msgstr "Например, /usr/lib/firefox/firefox"
+
+msgid "Executable path"
+msgstr "Путь к программе"
+
+msgid "For example, Mozilla Firefox"
+msgstr "Например, Mozilla Firefox"
+
+msgid "Comparison"
+msgstr "Сравнение"
+
+msgid "Remove condition"
+msgstr "Удалить условие"
+
+msgid "Select an application"
+msgstr "Выберите приложение"
+
+msgid "Enter a whole number of minutes, at least one."
+msgstr "Укажите целое число минут, не меньше одной."
+
+msgid "Time per day"
+msgstr "Время в день"
+
+msgid "Time for this interval"
+msgstr "Время на этот интервал"
+
+msgid "Enable and save"
+msgstr "Включить и сохранить"
+
+msgid "Loading…"
+msgstr "Загрузка…"
+
+msgid "When the limit applies"
+msgstr "Когда действует лимит"
+
+msgid "Time is currently unlimited."
+msgstr "Сейчас время не ограничено."
+
+msgid "Launch limit stays unchanged:"
+msgstr "Лимит запусков не изменится:"
+
+msgid "Limits will be enabled"
+msgstr "Включатся ограничения"
+
+msgid "Only this application will be limited. Sign-in remains available around the clock."
+msgstr "Лимит коснётся только этого приложения. Вход на компьютер останется круглосуточным."
+
+msgid "The saved schedule and all its limits will take effect."
+msgstr "Включится сохранённое расписание со всеми ограничениями. Если сейчас вход запрещён, сеанс может завершиться."
+
+msgid "Other intervals stay unchanged."
+msgstr "Лимиты в других интервалах не изменятся."
+
+msgid "Changes to detection rules apply on all computers."
+msgstr "Правила обнаружения изменятся на всех компьютерах."
+
+msgid "Correct the filters to view activity."
+msgstr "Исправьте фильтры, чтобы просмотреть активность."
+
+msgid "Connect your first computer"
+msgstr "Подключите первый компьютер"
+
+msgid "Enable monitoring for an account to see its activity here."
+msgstr "Затем включите сбор статистики для учётной записи. Здесь появятся данные о сеансах и приложениях."
+
+msgid "Register a computer"
+msgstr "Зарегистрировать компьютер"
+
+msgid "No accounts with activity collection enabled match this selection."
+msgstr "Для выбранных условий нет учётных записей с включённым сбором событий."
+
+msgid "Manage accounts"
+msgstr "Настроить учётные записи"
+
+msgid "No activity data has been received for these accounts yet."
+msgstr "Для этих учётных записей данные об активности ещё не получены."
+
+msgid "Screen time"
+msgstr "Время за компьютером"
+
+msgid "hourly, in minutes"
+msgstr "по часам, в минутах"
+
+msgid "daily, in minutes"
+msgstr "по дням, в минутах"
+
+msgid "Last received"
+msgstr "Получено"
+
+msgid "Total"
+msgstr "Всего"
+
+msgid "No screen time was recorded for this period."
+msgstr "За этот период время за компьютером не зафиксировано."
+
+msgid "No application use was recorded for this period."
+msgstr "За этот период использование приложений не зафиксировано."
+
+msgid "All applications"
+msgstr "Все приложения"
+
+msgid "Search applications"
+msgstr "Поиск приложений"
+
+msgid "Last used"
+msgstr "Последний раз"
+
+msgid "No duration yet"
+msgstr "Длительности пока нет"
+
+msgid "Edit limit"
+msgstr "Изменить лимит"
+
+msgid "Limit"
+msgstr "Ограничить"
+
+msgid "Edit user"
+msgstr "Изменить пользователя"
+
+msgid "New user"
+msgstr "Новый пользователь"
+
+msgid "Shared schedules"
+msgstr "Общие расписания"
+
+msgid "Add user"
+msgstr "Добавить пользователя"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "No accounts linked"
+msgstr "Нет учётных записей"
+
+msgid "Link an account"
+msgstr "Привязать учётную запись"
+
+msgid "No people have been added."
+msgstr "Здесь появятся пользователи и их учётные записи."
+
+msgid "Limits paused"
+msgstr "ограничения приостановлены"
+
+msgid "Not assigned to anyone"
+msgstr "Никому не назначено"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "No schedules yet. You can create one before adding users."
+msgstr "Расписаний пока нет. Создать расписание можно ещё до добавления пользователей."
+
+msgid "Create schedule"
+msgstr "Создать расписание"
+
+msgid "Sign in"
+msgstr "Войти"
+
+msgid "Use your parent account to continue."
+msgstr "Для продолжения войдите в учетную запись родителя."
+
+msgid "Account settings saved."
+msgstr "Настройки учётной записи сохранены."
+
+msgid "Edit schedule"
+msgstr "Редактирование расписания"
+
+msgid "New schedule"
+msgstr "Новое расписание"
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "Email"
+msgstr "Адрес электронной почты"
+
+msgid "Sign in is disabled."
+msgstr "Вход отключён."
+
+msgid "There is more than one user with this e-mail. Please use your username to log in."
+msgstr "У нескольких пользователей один адрес электронной почты. Войдите по имени пользователя."
+
+msgid "Command queued again."
+msgstr "Команда снова поставлена в очередь."
+
+msgid "An identical command is already pending."
+msgstr "Такая же команда уже ожидает выполнения."
+
+msgid "Computer settings saved."
+msgstr "Настройки компьютера сохранены."
+
+msgid "Screen time by hour"
+msgstr "Время за компьютером по часам"
+
+msgid "Screen time by day"
+msgstr "Время за компьютером по дням"
+
+msgid "No user"
+msgstr "Без пользователя"
+
+msgid "h"
+msgstr "ч"
+
+msgid "sec"
+msgstr "с"
+
+msgid "Unknown reason"
+msgstr "Неизвестная причина"
+
+msgid "This window does not support automatic closing."
+msgstr "Это окно нельзя закрыть автоматически."
+
+msgid "The application window could not be closed."
+msgstr "Не удалось закрыть окно приложения."
+
+msgid "The application did not close its window in time."
+msgstr "Приложение не закрыло окно за отведённое время."
+
+msgid "Application limit reached. No window is available to close."
+msgstr "Лимит приложения исчерпан. Нет доступного окна для закрытия."
+
+msgid "Restored from backup. Some usage and quota data may be missing."
+msgstr "Учёт восстановлен из резервной копии. Часть времени и расхода лимитов могла потеряться."
+
+msgid "Accounting restarted without a backup. Previous quota usage may be missing."
+msgstr "Учёт начат заново без резервной копии. Предыдущий расход лимитов мог потеряться."
+
+msgid "Activity could not be reconciled with the computer."
+msgstr "Не удалось сверить данные об активности с компьютером."
+
+msgid "The computer isolated a damaged activity record."
+msgstr "Компьютер исключил из отправки повреждённую запись об активности."
+
+msgid "The computer could not send an oversized activity record."
+msgstr "Компьютер не смог передать слишком большую запись об активности."
+
+msgid "Person saved."
+msgstr "Пользователь сохранён."
+
+msgid "Choose an existing user or enter a new name."
+msgstr "Выберите пользователя или укажите новое имя."
+
+msgid "Check the user and account."
+msgstr "Проверьте пользователя и учётную запись."
+
+msgid "The assignment changed. Reload the page."
+msgstr "Привязка изменилась. Обновите страницу."
+
+msgid "Invalid process list."
+msgstr "Проверьте список процессов."
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Last 7 days"
+msgstr "Последние 7 дней"
+
+msgid "Last 30 days"
+msgstr "Последние 30 дней"

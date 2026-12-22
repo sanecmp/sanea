@@ -1,0 +1,18 @@
+{% load i18n %}
+{% with machine=account.computer %}
+{% if machine.status != "allowed" %}
+    {% translate "Synchronization unavailable" as label %}
+{% elif machine.get_config_delivery_status != "applied" %}
+    {% if machine.get_connection_status != "offline" %}
+        {% translate "Waiting for the computer to confirm receipt" as label %}
+    {% else %}
+        {% translate "Computer offline · waiting for connection" as label %}
+    {% endif %}
+{% elif account.mode != 'disabled' %}
+    {% translate "The computer received the settings" as label %}
+{% else %}
+    {% translate "Not monitored" as label %}
+{% endif %}
+<span class="delivery {% if machine.status != 'allowed' or machine.get_config_delivery_status != 'applied' %}wait{% elif account.mode == 'disabled' %}off{% endif %}"
+      title="{% translate 'Current status' %}: {{ label }}">{{ label }}</span>
+{% endwith %}

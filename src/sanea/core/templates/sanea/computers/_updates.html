@@ -1,0 +1,49 @@
+{% load i18n %}
+<section class="panel space-y-4 p-5" id="sanex-updates">
+    <form id="sanex-update-form" class="grid items-center gap-4 md:grid-cols-[1fr_13rem_auto]"
+          method="post" hx-post="" hx-target="#command-content" hx-disabled-elt="find button">
+        {% csrf_token %}
+        <div>
+            <h2 class="text-lg font-semibold">{% translate "Update sanex" %}</h2>
+            <p class="mt-1 text-sm text-base-content/70">
+                {% translate "The selected version will be offered to all allowed computers." %}
+            </p>
+        </div>
+        {{ update_form }}
+        <button class="btn btn-primary" id="update-save" type="submit"
+                name="__submit" value="update">
+            {% if active_update %}{% translate "Replace update" %}{% else %}{% translate "Schedule update" %}{% endif %}
+        </button>
+    </form>
+
+    {% if update_result %}
+        {% if update_result.cancelled is not None %}
+            <div class="alert alert-soft" role="status">
+                {% translate "The update was cancelled. Updates already accepted by UMA may still finish." %}
+            </div>
+        {% else %}
+            {% if not update_result.created %}
+                <div class="alert alert-warning" role="status">
+                    {% translate "The update is active. There are no allowed computers yet; newly allowed computers will receive it." %}
+                </div>
+            {% else %}
+                <div class="alert alert-success" role="status">
+                    {% blocktranslate count created=update_result.created %}Update queued for {{ created }} computer.{% plural %}Update queued for {{ created }} computers.{% endblocktranslate %}
+                </div>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+
+    {% if active_update %}
+        <div class="alert alert-info flex flex-wrap items-center justify-between gap-3" role="status">
+            <span>
+                {% blocktranslate with version=active_update.version %}Active update: sanex {{ version }}.{% endblocktranslate %}
+            </span>
+            <form method="post" hx-post="" hx-target="#command-content" hx-disabled-elt="find button">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline btn-error" id="update-cancel" type="submit"
+                        name="__submit" value="update_cancel">{% translate "Cancel update" %}</button>
+            </form>
+        </div>
+    {% endif %}
+</section>

@@ -1,0 +1,22 @@
+{% load i18n %}
+<div data-dialog-panel>
+    <div class="mb-4 flex items-center justify-between gap-3">
+        <h2 class="text-xl font-semibold wrap-anywhere" id="computer-dialog-title">{{ computer.get_display_name }}</h2>
+        <a class="btn btn-sm btn-circle btn-ghost" href="{{ computers_url }}" data-dialog-close aria-label="{% translate 'Close' %}">×</a>
+    </div>
+    {% if message %}<div class="alert alert-success mb-4" role="status">{{ message }}</div>{% endif %}
+    <div class="mb-4 flex flex-wrap gap-3 text-sm">
+        <a class="link link-primary" href="{% url 'core:computer_commands' %}?command_computer={{ computer.pk }}#command-history">{% translate "Command history" %}</a>
+        <a class="link link-primary" id="computer-log-details-{{ computer.pk }}" href="{{ computers_url }}?log={{ computer.pk }}"
+           hx-get="{{ computers_url }}?log={{ computer.pk }}" hx-target="#computer-editor" hx-swap="innerHTML">{% translate "Log" %}</a>
+    </div>
+    {{ computer_form }}
+    <div class="modal-action">
+        <a class="btn btn-ghost" href="{{ computers_url }}" data-dialog-close>{% translate "Close" %}</a>
+        <a class="btn btn-primary" id="computer-configure-{{ computer.pk }}" data-dialog-focus
+           href="{{ computers_url }}?computer={{ computer.pk }}&amp;edit=1"
+           hx-get="{{ computers_url }}?computer={{ computer.pk }}&amp;edit=1"
+           hx-target="#computer-editor" hx-swap="innerHTML">{% translate "Edit" context "computer" %}</a>
+    </div>
+</div>
+{% if table_oob %}{% include "sanea/computers/_table.html" %}{% endif %}

@@ -1,0 +1,18 @@
+{% load i18n %}
+<div class="flex items-center justify-between gap-3 mb-4">
+    <h2 class="text-xl font-semibold" id="person-dialog-title">
+        {% if person %}{% translate "Edit user" %}{% else %}{% translate "New user" %}{% endif %}
+    </h2>
+    <a class="btn btn-sm btn-circle btn-ghost" href="{{ people_url }}" data-dialog-close aria-label="{% translate 'Close' %}">×</a>
+</div>
+<form id="person-save" data-dialog-panel method="post" action="{{ people_url }}"
+      hx-post="{{ people_url }}" hx-target="#person-editor" hx-swap="innerHTML"
+      hx-disabled-elt="find button[type='submit']">
+    {% csrf_token %}
+    <input type="hidden" name="person" value="{{ person.pk|default:'new' }}">
+    <div class="grid gap-3">{{ person_form }}</div>
+    <div class="modal-action">
+        <a class="btn btn-ghost" id="person-cancel" href="{{ people_url }}" data-dialog-close>{% translate "Cancel" %}</a>
+        <button class="btn btn-primary" type="submit" name="__submit" value="person">{% translate "Save" %}</button>
+    </div>
+</form>

@@ -1,0 +1,26 @@
+{% extends "sanea/base.html" %}
+{% load staticv from etc_misc %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% staticv 'vendor/flatpickr/flatpickr.min.css' %}">
+{% endblock %}
+
+{% block content %}
+{% include "sanea/dashboard/_activity.html" %}
+<div class="workspace">
+    {% include "sanea/dashboard/_quick.html" %}
+    {% include "sanea/dashboard/_detections.html" %}
+</div>
+{% endblock %}
+
+{% block extra_body %}
+<script src="{% staticv 'vendor/flatpickr/flatpickr.min.js' %}"></script>
+{% if LANGUAGE_CODE != "en" %}
+    {% with language=LANGUAGE_CODE|slice:":2" %}
+        <script src="{% staticv 'vendor/flatpickr/'|add:language|add:'.js' %}"></script>
+    {% endwith %}
+{% endif %}
+<script src="{% staticv 'sanea/js/period-picker.js' %}"></script>
+<script src="{% staticv 'sanea/js/activity-charts.js' %}"></script>
+<script type="module" src="{% staticv 'sanea/js/quick-limit.js' %}"></script>
+{% endblock %}

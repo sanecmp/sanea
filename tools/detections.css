@@ -1,0 +1,34 @@
+.workspace #detections-dialog {
+  width:min(94%,510px); overscroll-behavior:contain;
+  .explanation {font-size:14px; line-height:1.55; margin:18px 0 14px}
+  .criterion {padding:10px 13px; border:1px solid var(--line); border-radius:11px}
+  .criterion:has([data-editor]:not([hidden])) {background:#f6faf9; border-color:#94cfc6}
+  .row {gap:6px}
+  [data-edit] {flex:1; min-width:0; text-align:left}
+  [data-edit] .icon {width:17px; margin-inline:6px}
+  [data-summary] {flex:1; min-width:0; overflow-wrap:anywhere}
+  [data-summary] small,[data-summary] b {display:block}
+  [data-summary] b {font-weight:600; font-size:15px; white-space:pre-wrap}
+  .round {width:30px; height:32px; color:#496771; flex:none}
+  .round:hover {color:var(--color-error)}
+  .connector {display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; line-height:1; color:#5a7376; margin:7px 0}
+  .connector::before,.connector::after {content:""; height:1px; background:var(--line); flex:1}
+  :first-child > .connector {display:none}
+  label {margin:0; min-width:0}
+  .condition-fields {display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px}
+  .condition-fields:has([hidden]) {grid-template-columns:1fr}
+  select {font-size:14px; padding-right:29px; background-position:right 7px center}
+  [data-actions] {margin-top:8px}
+  [data-actions] :is(.text,.outlined) {font-size:13px}
+  [data-actions] .outlined {margin-left:auto}
+  [data-add-rule] {margin-top:10px}
+  .controls {position:sticky; bottom:-26px; margin:12px -4px -6px; padding:12px 4px 6px; background:white}
+  :is(input,select,button) {scroll-margin-bottom:5rem}
+  @media (max-width:560px) {
+    .controls {bottom:-20px}
+  }
+  @media (max-width:465px) {
+    .condition-fields {grid-template-columns:1fr}
+    h2 {font-size:18px}
+  }
+}

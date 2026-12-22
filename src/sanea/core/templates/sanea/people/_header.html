@@ -1,0 +1,18 @@
+{% load i18n %}
+<div class="workspace">
+    <div class="title">
+        <h1>{% translate "Users" %}</h1>
+        <div class="controls people-actions">
+            <a class="action outlined" id="schedules-open" href="{{ people_url }}?schedules=1"
+               hx-get="{{ people_url }}?schedules=1" hx-target="#person-editor" hx-swap="innerHTML">
+                <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+                {% translate "Shared schedules" %}
+            </a>
+            <a class="action main-action" id="person-add" href="{{ people_url }}?person=new"
+               hx-get="{{ people_url }}?person=new" hx-target="#person-editor" hx-swap="innerHTML">
+                <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                {% translate "Add user" %}
+            </a>
+        </div>
+    </div>
+</div>

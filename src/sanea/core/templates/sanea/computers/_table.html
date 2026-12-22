@@ -1,0 +1,31 @@
+{% load i18n %}
+<section id="computer-table" tabindex="-1" class="grid gap-4" aria-label="{% translate 'Computer list' %}"{% if table_oob %} hx-swap-oob="outerHTML"{% endif %}>
+    {% for item in computers %}
+        <article class="panel wrap-anywhere px-4 py-5 sm:px-6">
+            <div class="workspace">
+                <div class="row wrap">
+                    <h2>
+                        <a class="flex items-center gap-2 hover:underline" id="computer-details-open-{{ item.pk }}"
+                           href="{{ computers_url }}?computer={{ item.pk }}" hx-get="{{ computers_url }}?computer={{ item.pk }}"
+                           hx-target="#computer-editor" hx-swap="innerHTML" title="{% translate 'Computer settings' %}">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-computers"/></svg>{{ item.get_display_name }}
+                            <svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>
+                        </a>
+                        <small class="font-normal tracking-normal" id="computer-connection-{{ item.pk }}">{{ item.get_connection_status.label }}</small>
+                    </h2>
+                    <a class="action text" id="computer-log-{{ item.pk }}" href="{{ computers_url }}?log={{ item.pk }}"
+                       hx-get="{{ computers_url }}?log={{ item.pk }}" hx-target="#computer-editor" hx-swap="innerHTML">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-journal"/></svg>{% translate "Log" %}
+                    </a>
+                </div>
+                {% for account in item.accounts.all %}
+                    {% include "sanea/accounts/_row.html" with origin="computers" %}
+                {% empty %}
+                    <p class="hint">{% translate "Waiting for accounts from this computer." %}</p>
+                {% endfor %}
+            </div>
+        </article>
+    {% empty %}
+        <p class="panel p-6 text-center text-base-content/70">{% translate "No computers have been registered." %}</p>
+    {% endfor %}
+</section>

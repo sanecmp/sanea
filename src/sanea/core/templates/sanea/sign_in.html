@@ -1,0 +1,23 @@
+{% load i18n sitegate %}
+{% load staticv from etc_misc %}
+{% get_current_language as LANGUAGE_CODE %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} · sanea</title>
+    <link rel="icon" href="{% staticv 'sanea/favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% staticv 'sanea/app.css' %}">
+</head>
+<body data-theme="sanea">
+<main class="min-h-dvh grid place-items-center px-5 py-10">
+    <section class="panel w-full max-w-sm p-7 sm:p-9" aria-labelledby="signInTitle">
+        <div class="wordmark mb-7">{% include "sanea/_brand.html" %}</div>
+        <h1 class="text-2xl mb-2" id="signInTitle">{% translate "Sign in" %}</h1>
+        <p class="text-base-content/70 mb-6">{% translate "Use your parent account to continue." %}</p>
+        {% sitegate_signin_form %}
+    </section>
+</main>
+</body>
+</html>

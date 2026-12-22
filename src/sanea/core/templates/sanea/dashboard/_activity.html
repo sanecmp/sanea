@@ -1,0 +1,35 @@
+{% load i18n %}
+<div id="activity-area" hx-sync="this:replace">
+    <form class="workspace" id="activity-filter" method="get" action="{{ activity_url }}"
+          hx-get="{{ activity_url }}" hx-target="#activity-area" hx-swap="outerHTML"
+          hx-push-url="true" hx-trigger="change delay:150ms, submit">
+        {{ activity_filter.period.as_hidden }}
+        <div class="title">
+            <h1>{% translate "Activity" %}</h1>
+            {% if activity_has_computers or not activity_report %}
+                <div class="report-controls">
+                    <label class="sr-only" for="{{ activity_filter.person.id_for_label }}">{{ activity_filter.person.label }}</label>
+                    {{ activity_filter.person.as_widget }}
+                    <div class="quick" hx-boost="true" hx-swap="outerHTML show:none">
+                        {% for period, label in activity_filter.PERIOD_PRESETS %}
+                            <a class="action" id="activity-option-{{ period }}" href="{% querystring period=period day=None %}"
+                               {% if period == activity_period %}aria-current="true"{% endif %}>{{ label }}</a>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="outlined" aria-controls="more-filters"
+                            aria-expanded="{% if activity_filter.computer.value or activity_filter.account.value or activity_filter.day.value or activity_filter.errors %}true{% else %}false{% endif %}">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-filter"/></svg>{% translate "Filters" %}
+                    </button>
+                </div>
+                <div id="more-filters"{% if not activity_filter.computer.value and not activity_filter.account.value and not activity_filter.day.value and not activity_filter.errors %} hidden{% endif %}>
+                    <label>{{ activity_filter.computer.label }}{{ activity_filter.computer.as_widget }}</label>
+                    <label>{{ activity_filter.account.label }}{{ activity_filter.account.as_widget }}</label>
+                    <label>{% translate "Selected day" %}{{ activity_filter.day.as_widget }}</label>
+                    <a class="action text" href="{{ activity_url }}">{% translate "Clear filters" %}</a>
+                </div>
+                <noscript><style>#more-filters[hidden]{display:flex!important}</style><button type="submit">{% translate "Apply" %}</button></noscript>
+            {% endif %}
+        </div>
+    </form>
+    {% include "sanea/dashboard/_usage.html" %}
+</div>

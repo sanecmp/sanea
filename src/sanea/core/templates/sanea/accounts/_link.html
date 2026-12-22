@@ -1,0 +1,23 @@
+{% load i18n %}
+<dialog id="assign-dialog" aria-labelledby="assign-title">
+    <form method="post" action="{% url 'core:assign_user' %}" data-assignment>
+        {% csrf_token %}
+        <h2 id="assign-title">{% translate "Who uses this account?" %}</h2>
+        <p>{{ account.computer.get_display_name }} · {{ account.login }}</p>
+        <input type="hidden" name="account" value="{{ account.pk }}">
+        <input type="hidden" name="previous" value="{{ account.person_id|default:'' }}">
+        <label>{% translate "User" %}
+            <select data-select-search="never" name="person">
+                <option value="">{% translate "Unassigned" %}</option>
+                {% for user in people %}
+                    <option value="{{ user.pk }}"{% if user.pk == account.person_id %} selected{% endif %}>{{ user.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="button" class="text" data-create-user><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>{% translate "Create user" %}</button>
+        <label hidden>{% translate "Name" context "person" %}<input name="name" disabled required maxlength="160" autocomplete="off"></label>
+        <p class="hint">{% translate "Only the user link changes. The schedule and limits stay the same." %}</p>
+        {% translate "Save link" as submit_label %}
+        {% include "sanea/_dialog_actions.html" %}
+    </form>
+</dialog>

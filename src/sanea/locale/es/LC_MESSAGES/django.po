@@ -1,0 +1,1484 @@
+# Spanish translations for Sanea.
+msgid ""
+msgstr ""
+"Project-Id-Version: sanea 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 17:42+0700\n"
+"PO-Revision-Date: 2026-12-22 17:42+0700\n"
+"Last-Translator: Sanea maintainers\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+msgid "Sanea"
+msgstr "Sanea"
+
+msgid "Check the schedule and application limits."
+msgstr "Revisa el horario y los límites de las aplicaciones."
+
+msgid "The rules changed. Reload the card before saving."
+msgstr "Las reglas han cambiado. Vuelve a cargar la ficha antes de guardar."
+
+msgid "Set at least one of maximum launches or maximum time."
+msgstr "Indica el número máximo de inicios o el tiempo máximo de uso."
+
+msgid "This application is already listed in the same rule."
+msgstr "Esta aplicación ya figura en la misma regla."
+
+msgid "Add at least one allowed interval."
+msgstr "Añade al menos una franja horaria permitida."
+
+msgid "A schedule with this name already exists."
+msgstr "Ya existe un horario con este nombre."
+
+msgid "7 days"
+msgstr "7 días"
+
+msgid "30 days"
+msgstr "30 días"
+
+msgid "User"
+msgstr "Usuario"
+
+msgid "All users"
+msgstr "Todos los usuarios"
+
+msgid "Computer"
+msgstr "Equipo"
+
+msgid "All computers"
+msgstr "Todos los equipos"
+
+msgid "Account"
+msgstr "Cuenta"
+
+msgid "All accounts"
+msgstr "Todas las cuentas"
+
+msgid "The account does not belong to this user."
+msgstr "La cuenta no pertenece a este usuario."
+
+msgid "The account does not belong to this computer."
+msgstr "La cuenta no pertenece a este equipo."
+
+msgid "All"
+msgstr "Todos"
+
+msgid "Command"
+msgstr "Comando"
+
+msgid "Command status"
+msgstr "Estado del comando"
+
+msgid "Pending"
+msgstr "Pendiente"
+
+msgid "Synchronization"
+msgstr "Sincronización"
+
+msgid "Synchronization allowed"
+msgstr "Sincronización permitida"
+
+msgid "Synchronization blocked"
+msgstr "Sincronización bloqueada"
+
+msgid "Blocking synchronization stops settings and data exchange, not computer use."
+msgstr "Bloquear la sincronización impide intercambiar ajustes y datos, pero no usar el equipo."
+
+msgid "Timezone"
+msgstr "Zona horaria"
+
+msgid "Sync interval, sec"
+msgstr "Intervalo de sincronización (s)"
+
+msgid "Discovery interval, sec"
+msgstr "Intervalo de detección (s)"
+
+msgid "Scan interval, sec"
+msgstr "Intervalo de análisis (s)"
+
+msgid "Save interval, sec"
+msgstr "Intervalo de guardado (s)"
+
+msgid "Minimum app duration, sec"
+msgstr "Duración mínima de uso de la aplicación (s)"
+
+msgid "Connection"
+msgstr "Conexión"
+
+msgid "Configuration"
+msgstr "Configuración"
+
+msgid "Offered settings"
+msgstr "Ajustes disponibles"
+
+msgid "Confirmed settings"
+msgstr "Ajustes confirmados"
+
+msgid "Pending commands"
+msgstr "Comandos pendientes"
+
+msgid "State"
+msgstr "Estado"
+
+msgid "Intervals"
+msgstr "Franjas horarias"
+
+msgid "Technical details"
+msgstr "Detalles técnicos"
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "IP address"
+msgstr "Dirección IP"
+
+msgid "Period"
+msgstr "Período"
+
+msgid "Selected day"
+msgstr "Día seleccionado"
+
+msgid "Select a day."
+msgstr "Selecciona un día."
+
+msgid "Link later"
+msgstr "Vincular más tarde"
+
+msgid "This creates a profile in Sanea, not a login on the computer."
+msgstr "Esto crea un perfil en Sanea, no una cuenta de acceso al equipo."
+
+msgctxt "person"
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Weekdays"
+msgstr "Lunes a viernes"
+
+msgid "Weekends"
+msgstr "Fin de semana"
+
+msgid "Every day"
+msgstr "Todos los días"
+
+msgid "Mon"
+msgstr "Lun"
+
+msgid "Tue"
+msgstr "Mar"
+
+msgid "Wed"
+msgstr "Mié"
+
+msgid "Thu"
+msgstr "Jue"
+
+msgid "Fri"
+msgstr "Vie"
+
+msgid "Sat"
+msgstr "Sáb"
+
+msgid "Sun"
+msgstr "Dom"
+
+msgid "This limit is paused. Resume it in the schedule."
+msgstr "Este límite está en pausa. Reactívalo en el horario."
+
+msgid "This application is blocked. Change the limit in the schedule."
+msgstr "Esta aplicación está bloqueada. Cambia el límite en el horario."
+
+msgid "This limit includes seconds. Change it in the schedule."
+msgstr "Este límite incluye segundos. Cámbialo en el horario."
+
+msgid "Some detection rules are already in use. Select an existing application from the list."
+msgstr "Algunas reglas de detección ya están en uso. Selecciona una aplicación de la lista."
+
+msgid "Target version"
+msgstr "Versión de destino"
+
+msgid "For example: 0.3.1"
+msgstr "Por ejemplo: 0.3.1"
+
+msgid "Enter a version number, for example 0.3.1."
+msgstr "Introduce un número de versión, por ejemplo, 0.3.1."
+
+msgid "Computer on which this local account exists."
+msgstr "Equipo en el que existe esta cuenta local."
+
+msgid "UID"
+msgstr "UID"
+
+msgid "Local account UID used by logind and process accounting."
+msgstr "UID de la cuenta local que usan logind y el registro de procesos."
+
+msgid "Login"
+msgstr "Nombre de usuario"
+
+msgid "Login most recently reported by sanex."
+msgstr "Último nombre de usuario comunicado por sanex."
+
+msgid "Display name"
+msgstr "Nombre visible"
+
+msgid "Display name most recently reported by sanex."
+msgstr "Último nombre visible comunicado por sanex."
+
+msgid "Present"
+msgstr "Presente"
+
+msgid "Whether the account is present in the latest complete snapshot."
+msgstr "Indica si la cuenta aparece en la última captura completa."
+
+msgid "Person"
+msgstr "Persona"
+
+msgid "Optional person to whom this concrete local account belongs."
+msgstr "Persona a la que pertenece esta cuenta local (opcional)."
+
+msgid "Mode"
+msgstr "Modo"
+
+msgid "Schedule"
+msgstr "Horario"
+
+msgid "Accounts"
+msgstr "Cuentas"
+
+msgid "Choose a schedule with allowed times."
+msgstr "Elige un horario con franjas permitidas."
+
+msgid "Run identifier"
+msgstr "ID de ejecución"
+
+msgid "Revision"
+msgstr "Revisión"
+
+msgid "Snapshot digest"
+msgstr "Resumen de la captura"
+
+msgid "Started"
+msgstr "Inicio"
+
+msgid "Last observed"
+msgstr "Última observación"
+
+msgid "Finished"
+msgstr "Fin"
+
+msgid "Actor"
+msgstr "Responsable"
+
+msgid "Session identifier"
+msgstr "ID de sesión"
+
+msgid "Login session"
+msgstr "Sesión de usuario"
+
+msgid "Login sessions"
+msgstr "Sesiones de usuario"
+
+msgid "Process name"
+msgstr "Nombre del proceso"
+
+msgid "Executable"
+msgstr "Ejecutable"
+
+msgid "Observation source"
+msgstr "Fuente de observación"
+
+msgid "Application identifier"
+msgstr "ID de aplicación"
+
+msgid "Application name"
+msgstr "Nombre de la aplicación"
+
+msgid "Application run"
+msgstr "Ejecución de aplicación"
+
+msgid "Application runs"
+msgstr "Ejecuciones de aplicaciones"
+
+msgid "Open segment"
+msgstr "Segmento abierto"
+
+msgid "Session segment"
+msgstr "Segmento de sesión"
+
+msgid "Session segments"
+msgstr "Segmentos de sesión"
+
+msgid "Application segment"
+msgstr "Segmento de aplicación"
+
+msgid "Application segments"
+msgstr "Segmentos de aplicación"
+
+msgid "Issue identifier"
+msgstr "ID de incidencia"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Timestamp"
+msgstr "Marca de tiempo"
+
+msgid "Reason"
+msgstr "Motivo"
+
+msgid "Window identifier"
+msgstr "ID de ventana"
+
+msgid "Activity issue"
+msgstr "Incidencia de actividad"
+
+msgid "Activity issues"
+msgstr "Incidencias de actividad"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Parent-facing application name; it is not a recognition condition."
+msgstr "Nombre que ven los padres. No se usa para detectar la aplicación."
+
+msgid "Application"
+msgstr "Aplicación"
+
+msgid "Applications"
+msgstr "Aplicaciones"
+
+msgid "Provide at least one valid detection rule and remove duplicate rules."
+msgstr "Añade al menos una regla de detección válida y elimina las repetidas."
+
+msgid "Optional exact application identity from recorded activity."
+msgstr "ID exacto de la aplicación según la actividad registrada (opcional)."
+
+msgid "Process name match"
+msgstr "Coincidencia del nombre del proceso"
+
+msgid "Executable match"
+msgstr "Coincidencia del ejecutable"
+
+msgid "Window title"
+msgstr "Título de la ventana"
+
+msgid "Window title match"
+msgstr "Coincidencia del título de la ventana"
+
+msgid "Detection rule"
+msgstr "Regla de detección"
+
+msgid "Detection rules"
+msgstr "Reglas de detección"
+
+msgid "Check the recognition conditions, matching methods and regular expressions."
+msgstr "Revisa las condiciones de detección, los métodos de comparación y las expresiones regulares."
+
+msgid "Created"
+msgstr "Creación"
+
+msgid "Updated"
+msgstr "Actualización"
+
+msgid "Do not monitor"
+msgstr "No supervisar"
+
+msgid "Monitor only"
+msgstr "Solo supervisar"
+
+msgid "Monitor and restrict"
+msgstr "Supervisar y limitar"
+
+msgid "Allowed"
+msgstr "Permitido"
+
+msgid "Blocked"
+msgstr "Bloqueado"
+
+msgid "Online"
+msgstr "En línea"
+
+msgid "Overdue"
+msgstr "Con retraso"
+
+msgid "Offline"
+msgstr "Sin conexión"
+
+msgid "Waiting for sync"
+msgstr "Pendiente de sincronización"
+
+msgctxt "configuration delivery status"
+msgid "Applied"
+msgstr "Aplicados"
+
+msgid "Exact"
+msgstr "Exacta"
+
+msgid "Contains"
+msgstr "Contiene"
+
+msgid "Regular expression"
+msgstr "Expresión regular"
+
+msgid "Done"
+msgstr "Completado"
+
+msgid "Failed"
+msgstr "Fallido"
+
+msgid "Cancelled"
+msgstr "Cancelado"
+
+msgid "Global update"
+msgstr "Actualización global"
+
+msgid "Command type understood by sanex."
+msgstr "Tipo de comando que admite sanex."
+
+msgid "Payload"
+msgstr "Datos"
+
+msgid "Command parameters sent to sanex."
+msgstr "Parámetros del comando enviados a sanex."
+
+msgid "Result status"
+msgstr "Estado del resultado"
+
+msgid "Result error"
+msgstr "Error del resultado"
+
+msgid "Completed"
+msgstr "Finalización"
+
+msgid "Client command"
+msgstr "Comando del cliente"
+
+msgid "Client commands"
+msgstr "Comandos del cliente"
+
+msgid "Only failed commands can be repeated."
+msgstr "Solo se pueden repetir los comandos fallidos."
+
+msgid "Command payload must be an object."
+msgstr "Los datos del comando deben ser un objeto."
+
+msgid "A completed command requires completion time."
+msgstr "Un comando completado requiere una hora de finalización."
+
+msgid "Result details require a terminal status."
+msgstr "Los detalles del resultado requieren un estado final."
+
+msgid "A familiar name shown in the web interface."
+msgstr "Nombre fácil de reconocer en la interfaz web."
+
+msgid "Hostname"
+msgstr "Nombre del equipo"
+
+msgid "Hostname most recently reported by sanex."
+msgstr "Último nombre del equipo comunicado por sanex."
+
+msgid "Version"
+msgstr "Versión"
+
+msgid "Installed sanex package version."
+msgstr "Versión instalada del paquete sanex."
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Registration and client-access state."
+msgstr "Estado del registro y del acceso del cliente."
+
+msgid "Client certificate fingerprint"
+msgstr "Huella del certificado del cliente"
+
+msgid "SHA-256 fingerprint of the issued client certificate."
+msgstr "Huella SHA-256 del certificado emitido para el cliente."
+
+msgid "Public key fingerprint"
+msgstr "Huella de la clave pública"
+
+msgid "SHA-256 fingerprint of the registration CSR public key."
+msgstr "Huella SHA-256 de la clave pública de la solicitud de registro (CSR)."
+
+msgid "Client certificate"
+msgstr "Certificado del cliente"
+
+msgid "Issued client certificate retained for registration recovery."
+msgstr "Certificado emitido para el cliente y guardado para reanudar el registro."
+
+msgid "Last IP address"
+msgstr "Última dirección IP"
+
+msgid "Source address of the latest authenticated request."
+msgstr "Dirección de origen de la última solicitud autenticada."
+
+msgid "Last seen"
+msgstr "Último contacto"
+
+msgid "Time of the latest authenticated request."
+msgstr "Hora de la última solicitud autenticada."
+
+msgid "Technical log"
+msgstr "Registro técnico"
+
+msgid "Latest diagnostic log received from sanex."
+msgstr "Último registro de diagnóstico recibido de sanex."
+
+msgid "Technical log received"
+msgstr "Recepción del registro técnico"
+
+msgid "Server time when the latest diagnostic log was received."
+msgstr "Hora del servidor al recibir el último registro de diagnóstico."
+
+msgid "IANA timezone used to evaluate weekly schedules."
+msgstr "Zona horaria de IANA para aplicar los horarios semanales."
+
+msgid "Synchronization interval"
+msgstr "Intervalo de sincronización"
+
+msgid "Seconds between successful complete synchronization cycles."
+msgstr "Segundos entre dos sincronizaciones completas correctas."
+
+msgid "Discovery interval"
+msgstr "Intervalo de detección"
+
+msgid "Seconds between discovery attempts while synchronization is required."
+msgstr "Segundos entre intentos de detección cuando se necesita sincronizar."
+
+msgid "Walk interval"
+msgstr "Intervalo de análisis"
+
+msgid "Maximum seconds between session, window and process scans."
+msgstr "Máximo de segundos entre análisis de sesiones, ventanas y procesos."
+
+msgid "Save interval"
+msgstr "Intervalo de guardado"
+
+msgid "Maximum seconds between persistent runtime-state saves."
+msgstr "Máximo de segundos entre guardados del estado de ejecución en disco."
+
+msgid "Minimum process duration"
+msgstr "Duración mínima del proceso"
+
+msgid "Minimum process duration in seconds retained in statistics."
+msgstr "Duración mínima en segundos para incluir el proceso en las estadísticas."
+
+msgid "Current configuration"
+msgstr "Configuración actual"
+
+msgid "Configuration currently offered to this computer."
+msgstr "Configuración que se ofrece ahora a este equipo."
+
+msgid "Applied configuration"
+msgstr "Configuración aplicada"
+
+msgid "Configuration most recently confirmed by sanex."
+msgstr "Última configuración confirmada por sanex."
+
+msgid "Computers"
+msgstr "Equipos"
+
+msgid "Must be an available IANA timezone name."
+msgstr "Debe ser el nombre de una zona horaria de IANA disponible."
+
+msgid "Must not exceed sync_interval."
+msgstr "No debe superar sync_interval."
+
+msgid "Must not exceed save_interval."
+msgstr "No debe superar save_interval."
+
+msgid "The configuration must belong to this computer."
+msgstr "La configuración debe pertenecer a este equipo."
+
+msgid "Identifier"
+msgstr "Identificador"
+
+msgid "JSON payload"
+msgstr "Datos JSON"
+
+msgid "Complete ready-to-send sanex configuration."
+msgstr "Configuración completa lista para enviar a sanex."
+
+msgid "Computer configuration"
+msgstr "Configuración del equipo"
+
+msgid "Computer configurations"
+msgstr "Configuraciones de equipos"
+
+msgid "Exact sanex package version to install."
+msgstr "Versión exacta del paquete sanex que se instalará."
+
+msgid "Active"
+msgstr "Activa"
+
+msgid "Global sanex update"
+msgstr "Actualización global de sanex"
+
+msgid "Global sanex updates"
+msgstr "Actualizaciones globales de sanex"
+
+msgid "Name shown to the parent in the browser interface."
+msgstr "Nombre que ven los padres en el navegador."
+
+msgid "People"
+msgstr "Personas"
+
+msgid "Exact case-sensitive name from /proc/PID/comm, up to 15 characters."
+msgstr "Nombre exacto de /proc/PID/comm, hasta 15 caracteres. Se distinguen mayúsculas y minúsculas."
+
+msgid "Ignore process"
+msgstr "Ignorar proceso"
+
+msgid "Include this exact name in configurations sent to sanex."
+msgstr "Incluir este nombre exacto en las configuraciones enviadas a sanex."
+
+msgid "Ignored process"
+msgstr "Proceso ignorado"
+
+msgid "Ignored processes"
+msgstr "Procesos ignorados"
+
+msgid "Exclusions changed. Reload the page."
+msgstr "Las exclusiones han cambiado. Vuelve a cargar la página."
+
+msgid "Check the process names and remove duplicates."
+msgstr "Revisa los nombres de los procesos y elimina los repetidos."
+
+msgid "Schedules"
+msgstr "Horarios"
+
+msgid "Weekday mask with Monday in the lowest bit and Sunday in the seventh bit."
+msgstr "Máscara de días: lunes en el bit menos significativo y domingo en el séptimo."
+
+msgid "Start minute"
+msgstr "Minuto de inicio"
+
+msgid "End minute"
+msgstr "Minuto de fin"
+
+msgid "Include in schedule"
+msgstr "Incluir en el horario"
+
+msgid "Apply limits"
+msgstr "Aplicar límites"
+
+msgid "When disabled, allow access during this interval without session or application limits."
+msgstr "Si se desactiva, se permite el acceso en esta franja sin límites de sesiones ni de aplicaciones."
+
+msgid "Maximum sessions"
+msgstr "Máximo de sesiones"
+
+msgid "Maximum duration"
+msgstr "Duración máxima"
+
+msgid "Maximum duration of one session in seconds; empty means unlimited."
+msgstr "Duración máxima de una sesión en segundos. En blanco, sin límite."
+
+msgid "Break duration"
+msgstr "Duración del descanso"
+
+msgid "Required break duration in seconds; zero disables the break."
+msgstr "Descanso obligatorio en segundos. Cero lo desactiva."
+
+msgid "Interval"
+msgstr "Franja horaria"
+
+msgid "Enabled intervals must not overlap."
+msgstr "Las franjas activas no pueden solaparse."
+
+msgid "Maximum time"
+msgstr "Tiempo máximo"
+
+msgid "Maximum total usage time in seconds; empty means unlimited."
+msgstr "Tiempo total máximo de uso en segundos. En blanco, sin límite."
+
+msgid "Maximum launches"
+msgstr "Máximo de inicios"
+
+msgid "Application limit"
+msgstr "Límite de aplicación"
+
+msgid "Application limits"
+msgstr "Límites de aplicaciones"
+
+msgid "Optional person represented by this browser user."
+msgstr "Persona asociada a este usuario web (opcional)."
+
+msgid "Fingerprint must contain 64 lowercase hexadecimal characters."
+msgstr "La huella debe tener 64 caracteres hexadecimales en minúsculas."
+
+msgid "Activity"
+msgstr "Actividad"
+
+msgid "Users"
+msgstr "Usuarios"
+
+msgid "Commands"
+msgstr "Comandos"
+
+msgid "Breadcrumbs"
+msgstr "Ruta de navegación"
+
+msgid "Could not save. Reload the page and try again."
+msgstr "No se pudo guardar. Vuelve a cargar la página e inténtalo de nuevo."
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Process exclusions"
+msgstr "Exclusiones de procesos"
+
+msgid "For all users and computers. Excluded processes are not tracked or limited. Session time and history are unchanged."
+msgstr "Para todos los usuarios y equipos. Los procesos excluidos no se registran ni se limitan. El tiempo de sesión y el historial no cambian."
+
+msgid "Exact Linux process name, up to 15 characters. Case-sensitive."
+msgstr "Nombre exacto del proceso de Linux, hasta 15 caracteres. Se distinguen mayúsculas y minúsculas."
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Add process"
+msgstr "Añadir proceso"
+
+msgid "Limits will not apply to excluded processes:"
+msgstr "Los límites no se aplicarán a estos procesos excluidos:"
+
+msgid "Save for everyone"
+msgstr "Guardar para todos"
+
+msgid "Synchronization unavailable"
+msgstr "Sincronización no disponible"
+
+msgid "Waiting for the computer to confirm receipt"
+msgstr "Esperando que el equipo confirme la recepción"
+
+msgid "Computer offline · waiting for connection"
+msgstr "Equipo sin conexión · Esperando conexión"
+
+msgid "The computer received the settings"
+msgstr "El equipo ha recibido los ajustes"
+
+msgid "Not monitored"
+msgstr "Sin supervisión"
+
+msgid "Current status"
+msgstr "Estado actual"
+
+msgid "Who uses this account?"
+msgstr "¿Quién usa esta cuenta?"
+
+msgid "Unassigned"
+msgstr "Sin asignar"
+
+msgid "Create user"
+msgstr "Crear usuario"
+
+msgid "Only the user link changes. The schedule and limits stay the same."
+msgstr "Solo cambia el usuario vinculado. El horario y los límites se mantienen."
+
+msgid "Save link"
+msgstr "Guardar vínculo"
+
+msgid "Monitoring and limits"
+msgstr "Supervisión y límites"
+
+msgid "Monitoring only"
+msgstr "Solo supervisión"
+
+msgid "No monitoring"
+msgstr "Sin supervisión"
+
+#, python-format
+msgid "Limits on schedule “%(name)s”"
+msgstr "Límites del horario «%(name)s»"
+
+msgid "Configure"
+msgstr "Configurar"
+
+#, python-brace-format
+msgid "Schedule “{previous}” will be replaced by “{next}”."
+msgstr "El horario «{next}» sustituirá a «{previous}»."
+
+#, python-brace-format
+msgid "Schedule “{previous}” will be replaced by a copy of “{next}”."
+msgstr "Una copia del horario «{next}» sustituirá a «{previous}»."
+
+msgid "Times are local to each computer."
+msgstr "Se usa la hora local de cada equipo."
+
+msgid "Save without assigning"
+msgstr "Guardar sin asignar"
+
+msgid "Accounts with limits"
+msgstr "Cuentas con límites"
+
+msgid "Select at least one day for each interval."
+msgstr "Elige al menos un día para cada franja."
+
+msgid "Check the start and end times. Use HH:MM; an interval must end later on the same day."
+msgstr "Revisa las horas de inicio y fin (HH:MM). La franja debe terminar más tarde el mismo día."
+
+msgid "Applied ranges must not overlap."
+msgstr "Las franjas aplicadas no pueden solaparse."
+
+msgid "Check the highlighted limits and application names."
+msgstr "Revisa los límites y nombres de aplicaciones resaltados."
+
+msgid "Enter minutes, launches or both."
+msgstr "Indica los minutos, los inicios o ambos."
+
+msgid "The schedule currently blocks access."
+msgstr "El horario bloquea el acceso en este momento."
+
+msgid "The schedule allows access. The computer also checks breaks and remaining sessions."
+msgstr "El horario permite el acceso. El equipo también comprueba los descansos y las sesiones restantes."
+
+msgid "Next scheduled start"
+msgstr "Próximo inicio previsto"
+
+msgid "Interval disabled"
+msgstr "Franja desactivada"
+
+msgid "After saving"
+msgstr "Al guardar"
+
+msgid "Choose whether to change the shared schedule or create a copy."
+msgstr "Elige si quieres modificar el horario compartido o crear una copia."
+
+msgid "The new schedule blocks access now. An active session may end. Save anyway?"
+msgstr "El nuevo horario bloquea el acceso ahora. La sesión activa podría finalizar. ¿Guardar de todos modos?"
+
+msgid "Set user"
+msgstr "Asignar usuario"
+
+msgid "Use another schedule"
+msgstr "Usar otro horario"
+
+msgid "Do not collect activity or restrict access."
+msgstr "No registrar la actividad ni limitar el acceso."
+
+msgid "Record sessions and applications without restricting access."
+msgstr "Registrar sesiones y aplicaciones sin limitar el acceso."
+
+msgid "Record activity and enforce the schedule and quotas."
+msgstr "Registrar la actividad y aplicar el horario y los límites."
+
+msgid "The saved schedule will be kept. Draft changes to limits will not be saved."
+msgstr "Se conservará el horario guardado. Los cambios pendientes en los límites no se guardarán."
+
+#, python-format
+msgid "Schedule “%(name)s”"
+msgstr "Horario «%(name)s»"
+
+msgid "When can the computer be used?"
+msgstr "¿Cuándo se puede usar el equipo?"
+
+msgid "Shared schedule"
+msgstr "Horario compartido"
+
+msgid "Change for everyone"
+msgstr "Cambiar para todos"
+
+msgid "Create a separate copy"
+msgstr "Crear una copia independiente"
+
+msgid "Each account has its own counters."
+msgstr "Cada cuenta tiene sus propios contadores."
+
+msgid "The schedule and limits will be independent. Application detection rules stay shared."
+msgstr "El horario y los límites serán independientes. Las reglas de detección seguirán siendo compartidas."
+
+msgid "Outside these hours access is blocked. The day ends at 24:00."
+msgstr "Fuera de estas horas se bloquea el acceso. El día termina a las 24:00."
+
+msgid "Add interval"
+msgstr "Añadir franja"
+
+msgid "Interval actions"
+msgstr "Acciones de la franja"
+
+msgid "Enable this interval"
+msgstr "Activar esta franja"
+
+msgid "Temporarily disable this interval"
+msgstr "Desactivar temporalmente esta franja"
+
+msgid "Turn on limits for this interval"
+msgstr "Activar los límites de esta franja"
+
+msgid "Turn off limits for this interval"
+msgstr "Desactivar los límites de esta franja"
+
+msgid "Remove interval"
+msgstr "Quitar franja"
+
+msgid "Start time"
+msgstr "Hora de inicio"
+
+msgid "End time"
+msgstr "Hora de fin"
+
+msgid "Access is allowed without session or application limits during this interval."
+msgstr "En esta franja se permite el acceso sin límites de sesiones ni de aplicaciones."
+
+msgid "Sessions"
+msgstr "Sesiones"
+
+msgid "One session"
+msgstr "Una sesión"
+
+msgid "min"
+msgstr "min"
+
+msgid "Break"
+msgstr "Descanso"
+
+msgid "Sessions per interval"
+msgstr "Sesiones por franja"
+
+msgid "Empty means unlimited. Zero break means no break."
+msgstr "En blanco, sin límite. Un descanso de cero significa que no hay pausa."
+
+msgid "Add"
+msgstr "Añadir"
+
+msgid "Limits apply to the selected interval. Leave one field empty for no limit, or enter zero to block the application."
+msgstr "Los límites se aplican a la franja seleccionada. Deja un campo en blanco para no limitarlo o escribe cero para bloquear la aplicación."
+
+msgid "Separate rules have separate application counters. Time already used may not count towards the new limit."
+msgstr "Cada regla cuenta el uso por separado. Es posible que el tiempo ya usado no cuente para el nuevo límite."
+
+msgid "Discard changes"
+msgstr "Descartar cambios"
+
+msgid "Limit paused"
+msgstr "Límite en pausa"
+
+msgid "Minutes"
+msgstr "Minutos"
+
+msgid "Launches"
+msgstr "Inicios"
+
+msgid "Application actions"
+msgstr "Acciones de la aplicación"
+
+msgid "Resume limit"
+msgstr "Reactivar límite"
+
+msgid "Pause limit"
+msgstr "Pausar límite"
+
+msgid "Remove application"
+msgstr "Quitar aplicación"
+
+msgid "Could not load this schedule. No settings have changed."
+msgstr "No se pudo cargar el horario. No se ha cambiado ningún ajuste."
+
+msgid "A copy has its own schedule and limits. Application detection rules stay shared. Limits will be enabled after saving."
+msgstr "La copia tiene su propio horario y sus propios límites. Las reglas de detección siguen siendo compartidas. Los límites se activarán al guardar."
+
+msgid "Copy settings"
+msgstr "Copiar ajustes"
+
+msgid "Use together"
+msgstr "Compartir horario"
+
+msgid "Enter process name"
+msgstr "Introduce el nombre del proceso"
+
+msgid "Schedule name"
+msgstr "Nombre del horario"
+
+msgid "This schedule"
+msgstr "Este horario"
+
+msgid "Assign to"
+msgstr "Asignar a"
+
+msgid "Select accounts to enable monitoring and limits, or leave all unchecked to assign later."
+msgstr "Selecciona las cuentas para activar la supervisión y los límites o no marques ninguna para asignarlas más tarde."
+
+msgid "Not linked to a user"
+msgstr "Sin usuario vinculado"
+
+msgid "Enable JavaScript to edit the schedule."
+msgstr "Activa JavaScript para editar el horario."
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "No matches"
+msgstr "Sin resultados"
+
+msgid "Main navigation"
+msgstr "Navegación principal"
+
+msgid "Sign out"
+msgstr "Cerrar sesión"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Command ID"
+msgstr "ID del comando"
+
+msgid "Queued"
+msgstr "En cola"
+
+msgid "Last updated"
+msgstr "Última actualización"
+
+msgid "Result"
+msgstr "Resultado"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Repeat command"
+msgstr "Repetir comando"
+
+msgid "Command history pages"
+msgstr "Páginas del historial de comandos"
+
+#, python-format
+msgid "Page %(current)s of %(total)s"
+msgstr "Página %(current)s de %(total)s"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "No commands match the selected filters."
+msgstr "No hay comandos que coincidan con los filtros seleccionados."
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Command history"
+msgstr "Historial de comandos"
+
+msgid "Log"
+msgstr "Registro"
+
+msgctxt "computer"
+msgid "Edit"
+msgstr "Editar"
+
+msgid "No issues were reported for this period."
+msgstr "No se han notificado incidencias en este período."
+
+#, python-format
+msgid "Only the latest %(limit)s issues are shown. Narrow the filters to see a smaller period."
+msgstr "Solo se muestran las últimas %(limit)s incidencias. Selecciona un período más corto."
+
+msgid "Search Sanex log"
+msgstr "Buscar en el registro de Sanex"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Could not copy. Select the log text and copy it."
+msgstr "No se pudo copiar. Selecciona el texto del registro y cópialo."
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "No diagnostic logs have been received."
+msgstr "Aún no se han recibido registros de diagnóstico."
+
+msgid "Registration is open"
+msgstr "Registro abierto"
+
+msgid "The first computer using this code will be registered."
+msgstr "Se registrará el primer equipo que use este código."
+
+msgid "Registration code"
+msgstr "Código de registro"
+
+msgid "On the computer being registered, run as root:"
+msgstr "Ejecuta como root en el equipo que vas a registrar:"
+
+msgid "Registration closes in"
+msgstr "El registro se cierra en"
+
+msgid "Registration time remaining"
+msgstr "Tiempo restante para registrarse"
+
+msgid "Refresh registration state"
+msgstr "Actualizar estado del registro"
+
+msgid "Open registration and run the command on the new computer."
+msgstr "Abre el registro y ejecuta el comando en el equipo nuevo."
+
+msgid "Open registration for 30 seconds"
+msgstr "Abrir el registro durante 30 segundos"
+
+msgid "Computer list"
+msgstr "Lista de equipos"
+
+msgid "Computer settings"
+msgstr "Ajustes del equipo"
+
+msgid "Waiting for accounts from this computer."
+msgstr "Esperando las cuentas de este equipo."
+
+msgid "No computers have been registered."
+msgstr "Aún no se ha registrado ningún equipo."
+
+msgid "Update sanex"
+msgstr "Actualizar sanex"
+
+msgid "The selected version will be offered to all allowed computers."
+msgstr "La versión seleccionada se ofrecerá a todos los equipos autorizados."
+
+msgid "Replace update"
+msgstr "Sustituir actualización"
+
+msgid "Schedule update"
+msgstr "Programar actualización"
+
+msgid "The update was cancelled. Updates already accepted by UMA may still finish."
+msgstr "Se canceló la actualización. Las que UMA ya haya aceptado aún pueden completarse."
+
+msgid "The update is active. There are no allowed computers yet; newly allowed computers will receive it."
+msgstr "La actualización está activa. Aún no hay equipos autorizados. Los equipos la recibirán cuando se autoricen."
+
+#, python-format
+msgid "Update queued for %(created)s computer."
+msgid_plural "Update queued for %(created)s computers."
+msgstr[0] "Actualización en cola para %(created)s equipo."
+msgstr[1] "Actualización en cola para %(created)s equipos."
+msgstr[2] "Actualización en cola para %(created)s equipos."
+
+#, python-format
+msgid "Active update: sanex %(version)s."
+msgstr "Actualización activa: sanex %(version)s."
+
+msgid "Cancel update"
+msgstr "Cancelar actualización"
+
+msgid "Connect computer"
+msgstr "Conectar equipo"
+
+msgid "Filters"
+msgstr "Filtros"
+
+msgid "Clear filters"
+msgstr "Borrar filtros"
+
+msgid "Any <strong>one</strong> rule is enough. If several match, time is counted only once."
+msgstr "Basta con que se cumpla <strong>una</strong> regla. Si se cumplen varias, el tiempo solo se cuenta una vez."
+
+msgid "Add rule"
+msgstr "Añadir regla"
+
+msgid "Fill in the condition or remove it."
+msgstr "Completa la condición o elimínala."
+
+msgid "Shorten the condition value."
+msgstr "Acorta el valor de la condición."
+
+msgid "This rule is already on the list."
+msgstr "Esta regla ya está en la lista."
+
+msgid "Save rules"
+msgstr "Guardar reglas"
+
+msgid "or"
+msgstr "o"
+
+msgid "Edit rule"
+msgstr "Editar regla"
+
+msgid "Remove rule"
+msgstr "Quitar regla"
+
+msgid "Add condition"
+msgstr "Añadir condición"
+
+msgctxt "detection editor"
+msgid "Done"
+msgstr "Listo"
+
+msgid "and"
+msgstr "y"
+
+msgid "Property"
+msgstr "Propiedad"
+
+msgid "For example, desktop:firefox"
+msgstr "Por ejemplo, desktop:firefox"
+
+msgid "For example, firefox"
+msgstr "Por ejemplo, firefox"
+
+msgid "For example, /usr/lib/firefox/firefox"
+msgstr "Por ejemplo, /usr/lib/firefox/firefox"
+
+msgid "Executable path"
+msgstr "Ruta del ejecutable"
+
+msgid "For example, Mozilla Firefox"
+msgstr "Por ejemplo, Mozilla Firefox"
+
+msgid "Comparison"
+msgstr "Comparación"
+
+msgid "Remove condition"
+msgstr "Quitar condición"
+
+msgid "Select an application"
+msgstr "Selecciona una aplicación"
+
+msgid "Enter a whole number of minutes, at least one."
+msgstr "Introduce un número entero de minutos, como mínimo uno."
+
+msgid "Time per day"
+msgstr "Tiempo al día"
+
+msgid "Time for this interval"
+msgstr "Tiempo para esta franja"
+
+msgid "Enable and save"
+msgstr "Activar y guardar"
+
+msgid "Loading…"
+msgstr "Cargando…"
+
+msgid "When the limit applies"
+msgstr "Cuándo se aplica el límite"
+
+msgid "Time is currently unlimited."
+msgstr "Ahora no hay límite de tiempo."
+
+msgid "Launch limit stays unchanged:"
+msgstr "El límite de inicios no cambia:"
+
+msgid "Limits will be enabled"
+msgstr "Se activarán los límites"
+
+msgid "Only this application will be limited. Sign-in remains available around the clock."
+msgstr "Solo se limitará esta aplicación. Se podrá iniciar sesión a cualquier hora."
+
+msgid "The saved schedule and all its limits will take effect."
+msgstr "Se aplicarán el horario guardado y todos sus límites."
+
+msgid "Other intervals stay unchanged."
+msgstr "Las demás franjas no cambian."
+
+msgid "Changes to detection rules apply on all computers."
+msgstr "Los cambios en las reglas de detección se aplican a todos los equipos."
+
+msgid "Correct the filters to view activity."
+msgstr "Corrige los filtros para ver la actividad."
+
+msgid "Connect your first computer"
+msgstr "Conecta tu primer equipo"
+
+msgid "Enable monitoring for an account to see its activity here."
+msgstr "Activa la supervisión de una cuenta para ver aquí su actividad."
+
+msgid "Register a computer"
+msgstr "Registrar un equipo"
+
+msgid "No accounts with activity collection enabled match this selection."
+msgstr "No hay cuentas con registro de actividad activo que coincidan con esta selección."
+
+msgid "Manage accounts"
+msgstr "Gestionar cuentas"
+
+msgid "No activity data has been received for these accounts yet."
+msgstr "Aún no se han recibido datos de actividad de estas cuentas."
+
+msgid "Screen time"
+msgstr "Tiempo de pantalla"
+
+msgid "hourly, in minutes"
+msgstr "por hora, en minutos"
+
+msgid "daily, in minutes"
+msgstr "por día, en minutos"
+
+msgid "Last received"
+msgstr "Última recepción"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "No screen time was recorded for this period."
+msgstr "No se registró tiempo de pantalla en este período."
+
+msgid "No application use was recorded for this period."
+msgstr "No se registró uso de aplicaciones en este período."
+
+msgid "All applications"
+msgstr "Todas las aplicaciones"
+
+msgid "Search applications"
+msgstr "Buscar aplicaciones"
+
+msgid "Last used"
+msgstr "Último uso"
+
+msgid "No duration yet"
+msgstr "Duración aún no registrada"
+
+msgid "Edit limit"
+msgstr "Editar límite"
+
+msgid "Limit"
+msgstr "Limitar"
+
+msgid "Edit user"
+msgstr "Editar usuario"
+
+msgid "New user"
+msgstr "Nuevo usuario"
+
+msgid "Shared schedules"
+msgstr "Horarios compartidos"
+
+msgid "Add user"
+msgstr "Añadir usuario"
+
+msgid "Rename"
+msgstr "Cambiar nombre"
+
+msgid "No accounts linked"
+msgstr "Sin cuentas vinculadas"
+
+msgid "Link an account"
+msgstr "Vincular una cuenta"
+
+msgid "No people have been added."
+msgstr "Aún no se ha añadido ningún usuario."
+
+msgid "Limits paused"
+msgstr "Límites en pausa"
+
+msgid "Not assigned to anyone"
+msgstr "Sin asignar a nadie"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "No schedules yet. You can create one before adding users."
+msgstr "Aún no hay horarios. Puedes crear uno antes de añadir usuarios."
+
+msgid "Create schedule"
+msgstr "Crear horario"
+
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+msgid "Use your parent account to continue."
+msgstr "Usa tu cuenta de padre o madre para continuar."
+
+msgid "Account settings saved."
+msgstr "Se han guardado los ajustes de la cuenta."
+
+msgid "Edit schedule"
+msgstr "Editar horario"
+
+msgid "New schedule"
+msgstr "Nuevo horario"
+
+msgid "Username"
+msgstr "Nombre de usuario"
+
+msgid "Email"
+msgstr "Correo electrónico"
+
+msgid "Sign in is disabled."
+msgstr "El inicio de sesión está desactivado."
+
+msgid "There is more than one user with this e-mail. Please use your username to log in."
+msgstr "Hay varios usuarios con este correo electrónico. Usa tu nombre de usuario para iniciar sesión."
+
+msgid "Command queued again."
+msgstr "Se ha vuelto a poner el comando en cola."
+
+msgid "An identical command is already pending."
+msgstr "Ya hay un comando idéntico pendiente."
+
+msgid "Computer settings saved."
+msgstr "Se han guardado los ajustes del equipo."
+
+msgid "Screen time by hour"
+msgstr "Tiempo de pantalla por hora"
+
+msgid "Screen time by day"
+msgstr "Tiempo de pantalla por día"
+
+msgid "No user"
+msgstr "Sin usuario"
+
+msgid "h"
+msgstr "h"
+
+msgid "sec"
+msgstr "s"
+
+msgid "Unknown reason"
+msgstr "Motivo desconocido"
+
+msgid "This window does not support automatic closing."
+msgstr "Esta ventana no admite el cierre automático."
+
+msgid "The application window could not be closed."
+msgstr "No se pudo cerrar la ventana de la aplicación."
+
+msgid "The application did not close its window in time."
+msgstr "La aplicación no cerró su ventana a tiempo."
+
+msgid "Application limit reached. No window is available to close."
+msgstr "Se alcanzó el límite de la aplicación. No hay ninguna ventana que se pueda cerrar."
+
+msgid "Restored from backup. Some usage and quota data may be missing."
+msgstr "Se restauró una copia de seguridad. Pueden faltar datos de uso y de consumo de los límites."
+
+msgid "Accounting restarted without a backup. Previous quota usage may be missing."
+msgstr "El registro se reinició sin copia de seguridad. Puede faltar el consumo previo de los límites."
+
+msgid "Activity could not be reconciled with the computer."
+msgstr "No se pudieron conciliar los datos de actividad con los del equipo."
+
+msgid "The computer isolated a damaged activity record."
+msgstr "El equipo ha aislado un registro de actividad dañado."
+
+msgid "The computer could not send an oversized activity record."
+msgstr "El equipo no pudo enviar un registro de actividad por ser demasiado grande."
+
+msgid "Person saved."
+msgstr "Usuario guardado."
+
+msgid "Choose an existing user or enter a new name."
+msgstr "Elige un usuario existente o introduce un nombre nuevo."
+
+msgid "Check the user and account."
+msgstr "Revisa el usuario y la cuenta."
+
+msgid "The assignment changed. Reload the page."
+msgstr "La asignación ha cambiado. Vuelve a cargar la página."
+
+msgid "Invalid process list."
+msgstr "Lista de procesos no válida."
+
+msgid "Today"
+msgstr "Hoy"
+
+msgid "Last 7 days"
+msgstr "Últimos 7 días"
+
+msgid "Last 30 days"
+msgstr "Últimos 30 días"

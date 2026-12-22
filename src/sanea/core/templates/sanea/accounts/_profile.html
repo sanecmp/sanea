@@ -1,0 +1,9 @@
+<div class="profile">
+    <div>
+        <{{ heading|default:"h3" }}>{{ account.person.name|default:account.name|default:account.login }}</{{ heading|default:"h3" }}>
+        <p{% if show_delivery %} class="row wrap"{% endif %}>
+            <span><svg class="icon" aria-hidden="true"><use href="#icon-computers"/></svg>{{ account.computer.get_display_name }} · {{ account.login }}</span>
+            {% if show_delivery %}{% include "sanea/accounts/_delivery.html" %}{% endif %}
+        </p>
+    </div>
+</div>

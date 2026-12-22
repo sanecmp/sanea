@@ -1,0 +1,14 @@
+{% load i18n %}
+<section class="panel" id="command-history">
+    {% if message %}
+        <div class="p-4 pb-0">{% include "sanea/_message.html" %}</div>
+    {% endif %}
+    <form id="command-filter" class="grid items-end gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]"
+          method="get" action="{{ commands_url }}"
+          hx-get="{{ commands_url }}" hx-target="#command-history" hx-swap="outerHTML"
+          hx-push-url="true" hx-trigger="change delay:150ms, submit">
+        {{ command_filter }}
+        <button class="btn btn-outline btn-primary" type="submit">{% translate "Apply" %}</button>
+    </form>
+    {% include "sanea/computers/_command_table.html" %}
+</section>

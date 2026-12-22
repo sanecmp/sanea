@@ -1,0 +1,33 @@
+{% load i18n %}
+{% if registration %}
+<div class="grid items-center gap-5 md:grid-cols-[1fr_auto]">
+    <div class="min-w-0">
+        <h2 class="font-semibold">{% translate "Registration is open" %}</h2>
+        <p class="text-sm text-base-content/70">{% translate "The first computer using this code will be registered." %}</p>
+        <div class="my-3 font-mono text-3xl font-semibold tracking-widest text-primary" aria-label="{% translate 'Registration code' %}">
+            {{ registration.code }}
+        </div>
+        <p class="text-sm">{% translate "On the computer being registered, run as root:" %}</p>
+        <code class="mt-1 block rounded-lg bg-base-200 p-3 text-sm wrap-anywhere select-all">sudo /opt/sanex/bin/sanex register {{ registration.code }}</code>
+    </div>
+    <div class="text-center">
+        <div class="text-sm text-base-content/70">{% translate "Registration closes in" %}</div>
+        <div class="text-4xl font-semibold tabular-nums"
+             data-registration-countdown="{{ registration.remaining_milliseconds }}"
+             role="timer" aria-live="polite">{{ registration.remaining_display }}</div>
+        <progress class="progress progress-primary" value="{{ registration.remaining_milliseconds }}"
+                  max="{{ registration.duration_milliseconds }}" aria-label="{% translate 'Registration time remaining' %}"></progress>
+        <button hidden id="registration-refresh" type="button" hx-get="{{ computers_url }}"
+                hx-target="#registration-window" hx-swap="innerHTML">{% translate "Refresh registration state" %}</button>
+    </div>
+</div>
+{% else %}
+<form id="registration-open" class="flex flex-wrap items-center justify-between gap-4" method="post" action="{{ computers_url }}"
+      hx-post="{{ computers_url }}" hx-target="#registration-window" hx-swap="innerHTML">
+    {% csrf_token %}
+    <p class="text-sm text-base-content/70">{% translate "Open registration and run the command on the new computer." %}</p>
+    <button class="btn btn-primary h-auto min-h-10 py-2" type="submit" name="__submit" value="registration">
+        {% translate "Open registration for 30 seconds" %}
+    </button>
+</form>
+{% endif %}

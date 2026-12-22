@@ -1,0 +1,30 @@
+{% load i18n %}
+<div class="workspace" data-dialog-panel>
+    <div class="row">
+        <h2 id="person-dialog-title">{% translate "Shared schedules" %}</h2>
+        <a class="btn btn-sm btn-circle btn-ghost" href="{{ people_url }}" data-dialog-close aria-label="{% translate 'Close' %}">×</a>
+    </div>
+    {% for schedule in schedules %}
+        <div class="listitem schedule-row">
+            <div>
+                <h3>{{ schedule.name }}</h3>
+                {% for account in schedule.accounts.all %}
+                    <p class="hint">
+                        {% if account.person_id %}{{ account.person.name }} · {% endif %}{{ account.computer.get_display_name }} · {{ account.login }}
+                        {% if account.mode != "restrict" %}({% translate "Limits paused" %}){% endif %}
+                    </p>
+                {% empty %}
+                    <p class="hint">{% translate "Not assigned to anyone" %}</p>
+                {% endfor %}
+            </div>
+            <a class="action text" href="{% url 'core:edit_schedule' schedule.pk %}" aria-label="{% translate 'Edit' %}: {{ schedule.name }}">
+                {% translate "Edit" %}
+            </a>
+        </div>
+    {% empty %}
+        <p class="empty">{% translate "No schedules yet. You can create one before adding users." %}</p>
+    {% endfor %}
+    <a class="action main-action full" data-dialog-focus href="{% url 'core:new_schedule' %}">
+        <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>{% translate "Create schedule" %}
+    </a>
+</div>
