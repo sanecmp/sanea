@@ -60,7 +60,7 @@ def test_sync_rejects_blocked_computer(
     ("field", "value"),
     [
         ("accounts", None),
-        ("unexpected", True),
+        ("config_ident", "1"),
         ("config_ident", None),
         ("config_ident", -1),
     ],
@@ -97,7 +97,7 @@ def test_sync_updates_computer_and_complete_account_snapshot(
     response = post_sync(
         request_client(),
         computer_record,
-        client_sync_payload["request"],
+        client_sync_payload["request"] | {"diagnostics": {"uptime": 120}},
     )
     body = response.json()
     computer_record.refresh_from_db()

@@ -21,7 +21,7 @@ dependencies = [
     "Django>=6.1.4,<6.2",
     "envbox>=2.1,<3",
     "pydantic>=2.13,<3",
-    "sanecmp-sanelib>=0.2,<1",
+    "sanecmp-sanelib>=0.2.0,<0.3",
     "upmyapp-client>=0.2,<0.3",
     "whitenoise>=6.12,<7",
 ]
