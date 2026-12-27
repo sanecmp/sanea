@@ -1481,3 +1481,12 @@ msgstr "पिछले 7 दिन"
 
 msgid "Last 30 days"
 msgstr "पिछले 30 दिन"
+
+msgid "Overlapping runs in one session count only once."
+msgstr "एक सत्र में एक साथ चलने वाले ऐप के कई इंस्टेंस का समय एक बार ही गिना जाता है।"
+
+msgid "Termination requested by sanex"
+msgstr "sanex ने समाप्त करने का अनुरोध किया"
+
+msgid "System"
+msgstr "सिस्टम"

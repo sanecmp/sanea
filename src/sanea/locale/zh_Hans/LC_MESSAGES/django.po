@@ -1480,3 +1480,12 @@ msgstr "过去 7 天"
 
 msgid "Last 30 days"
 msgstr "过去 30 天"
+
+msgid "Overlapping runs in one session count only once."
+msgstr "同一会话中多个实例重叠运行的时间只计算一次。"
+
+msgid "Termination requested by sanex"
+msgstr "sanex 已请求结束"
+
+msgid "System"
+msgstr "系统"

@@ -65,9 +65,19 @@
             event.preventDefault();
         }
     });
+    document.addEventListener("htmx:afterSwap", event => {
+        if (event.target.id === "activity-details") {
+            event.target.showModal();
+            event.target.scrollTop = 0;
+        }
+    });
     document.addEventListener("htmx:load", renderChart);
     document.addEventListener("htmx:historyRestore", renderChart);
     document.addEventListener("click", event => {
+        if (event.target.closest("#activity-details [data-dismiss]")) {
+            event.target.closest("dialog").close();
+            return;
+        }
         const opener = event.target.closest("[data-all-apps]");
         if (opener) {
             const dialog = document.getElementById(opener.getAttribute("aria-controls"));

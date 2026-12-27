@@ -1482,3 +1482,12 @@ msgstr "Últimos 7 días"
 
 msgid "Last 30 days"
 msgstr "Últimos 30 días"
+
+msgid "Overlapping runs in one session count only once."
+msgstr "Los intervalos simultáneos de una misma sesión se cuentan una sola vez."
+
+msgid "Termination requested by sanex"
+msgstr "sanex solicitó la finalización"
+
+msgid "System"
+msgstr "Sistema"

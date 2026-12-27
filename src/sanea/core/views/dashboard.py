@@ -1,23 +1,27 @@
 """Parent dashboard with a shared activity report."""
 
 from collections.abc import Callable
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
 from itertools import pairwise
 
 from django.db import transaction
 from django.db.models import QuerySet
-from django.http import HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.http import require_GET
 
+from ...utils.applications import is_desktop_component
 from ...utils.schedule import format_clock
 from ..forms import ActivityFilterForm
 from ..forms.quick_limit import describe_days, describe_interval, matches_run
-from ..models import Account, AccountMode, ActivityReport, AppLimit, Computer
+from ..models import Account, AccountMode, ActivityReport, ActivitySession, AppLimit, ApplicationRun, Computer
 from ..services.activity_report import activity_freshness, build_activity_report
+from ..services.activity_timeline import application_duration, iter_run_windows
+from .access import management_required
 from .base import ManagedView
 
 _CHART_COLORS = ("#128678", "#f3ac4e", "#7871c6", "#4c96cc", "#de7366", "#658347")
@@ -200,3 +204,46 @@ class DashboardView(ManagedView):
         return render(request, "sanea/dashboard/_usage.html", context)
 
 dashboard = DashboardView().as_view()
+
+@management_required
+@require_GET
+@transaction.atomic
+def activity_details(request: HttpRequest, account_pk: int, run_pk: int | None = None) -> HttpResponse:
+    """Load only the selected account or application's observations on demand."""
+    form = ActivityFilterForm(request.GET)
+
+    if not form.is_valid():
+        return HttpResponseBadRequest()
+
+    account = get_object_or_404(form.get_accounts().select_related("person", "computer"), pk=account_pk)
+    since, till = form.get_date_range(timezone.localdate())
+    zone = timezone.get_current_timezone()
+    lower, upper = (int(datetime.combine(day, time.min, zone).timestamp()) for day in (since, till))
+    application = None
+    overlap = False
+
+    if run_pk is None:
+        sessions = ActivitySession.objects.filter(account=account).order_by("-started", "-pk")
+        windows = list(iter_run_windows(sessions, lower, upper))
+        duration = sum(window.duration or 0 for window in windows)
+
+    else:
+        runs = ApplicationRun.objects.filter(account=account)
+        application = get_object_or_404(runs, pk=run_pk)
+        runs = runs.filter(app_id=application.app_id)
+
+        if not application.app_id:
+            runs = runs.filter(prc_name=application.prc_name, exe=application.exe)
+
+        windows = [
+            window for window in iter_run_windows(runs.order_by("-started", "-pk"), lower, upper)
+            if not is_desktop_component(window.run.prc_name, window.run.exe, window.run.app_id)
+        ]
+        duration = application_duration(windows)
+        overlap = sum(window.duration or 0 for window in windows) > (duration or 0)
+
+    return render(request, "sanea/dashboard/_details.html", {
+        "account": account, "application": application, "windows": windows, "duration": duration,
+        "overlap": overlap, "zone": timezone.get_current_timezone_name(),
+        "since": since, "until": till - timedelta(days=1),
+    })

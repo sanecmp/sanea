@@ -1483,3 +1483,12 @@ msgstr "Последние 7 дней"
 
 msgid "Last 30 days"
 msgstr "Последние 30 дней"
+
+msgid "Overlapping runs in one session count only once."
+msgstr "Запуски пересекаются. Общее время учтено один раз."
+
+msgid "Termination requested by sanex"
+msgstr "sanex запросил завершение"
+
+msgid "System"
+msgstr "Система"

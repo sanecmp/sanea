@@ -167,3 +167,11 @@ def post_sync(url_client_sync: str) -> Callable[..., HttpResponse]:
         )
 
     return send
+
+@pytest.fixture
+def url_session_details() -> Callable[[int], str]:
+    return lambda account_id: reverse("core:session_details", args=(account_id,))
+
+@pytest.fixture
+def url_application_details() -> Callable[[int, int], str]:
+    return lambda account_id, run_id: reverse("core:application_details", args=(account_id, run_id))

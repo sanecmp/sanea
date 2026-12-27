@@ -148,6 +148,17 @@
   .usage h3 {font-size:15px}
   .usage :is(button,a) {justify-self:end}
   .usage>span {text-align:right}
+  button.usage-time {min-height:28px; color:var(--sea); text-decoration:underline dotted; text-underline-offset:4px; font-variant-numeric:tabular-nums}
+  button.usage-time:hover {text-decoration-style:solid}
+  #activity-details {width:min(480px,94%); font-variant-numeric:tabular-nums}
+  #activity-details h2 {margin:0}
+  .usage-total {background:var(--pale); padding:12px 16px; border-radius:12px; margin:18px 0 10px; font-size:14px}
+  .usage-sum {text-align:right}
+  .usage-sum strong {display:block; font-size:23px; color:var(--sea); line-height:1.2}
+  .usage-entry {padding:14px 0; font-size:14px}
+  .usage-entry+.usage-entry {border-top:1px solid var(--line)}
+  .usage-entry:last-child {padding-bottom:0}
+  .usage-entry summary {color:var(--sea); cursor:pointer}
   .app .profile {flex:1; min-width:185px}
   .app-logo {height:35px; width:35px; flex-shrink:0; border-radius:11px; color:white; font-weight:700; display:grid;place-items:center; background:#5a7eb5}
   .app-logo[data-app="firefox"] {background:linear-gradient(145deg,#ffae31,#f96638 46%,#7644bd)}

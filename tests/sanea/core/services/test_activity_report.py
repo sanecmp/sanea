@@ -293,3 +293,29 @@ def test_report_groups_all_runs_by_account_and_application_identity(
     assert other_client.duration == 120
     assert game.app_id == "steam:game:440"
     assert game.launches == 1
+
+@timezone.override("UTC")
+def test_concurrent_launches_count_once_per_session_and_keep_clock_repeats(report_account: Account) -> None:
+    start = int(datetime(2026, 10, 1, tzinfo=UTC).timestamp())
+    session = uuid4()
+    runs = tuple(
+        ApplicationSnapshot(
+            ident=uuid4(), revision=1, session_ident=login, started=start + intervals[0][0],
+            observed_at=start + 900, exe="/game", prc_name="game", observed_via=ObservationSource.PROCESS,
+            segments=tuple((start + lower, start + upper) for lower, upper in intervals),
+        )
+        for login, intervals in (
+            (session, [(-60, 600), (300, 360)]),
+            (session, [(120, 384), (540, 660)]),
+            (uuid4(), [(120, 180)]),
+            (None, [(120, 180)]),
+        )
+    )
+    store_activity_batch(report_account, ActivityBatch(records=runs))
+
+    report = build_activity_report(Account.objects.all(), date(2026, 10, 1), date(2026, 10, 2))
+
+    usage, = report.timeline.account_applications[report_account.pk]
+    assert usage.duration == 660 + 60 + 60 + 60
+    assert usage.launches == 3
+    assert usage.last_used == start + 660

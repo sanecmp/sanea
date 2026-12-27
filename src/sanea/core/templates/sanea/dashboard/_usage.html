@@ -56,6 +56,7 @@
             {% endif %}
         </section>
     {% endif %}
+    <dialog id="activity-details" aria-labelledby="activity-details-title"></dialog>
     <div class="reports">
         {% for card in cards %}
         {% with account=card.account %}
@@ -64,7 +65,13 @@
                     {% include "sanea/accounts/_profile.html" with heading="h2" %}
                     <a class="action outlined" data-settings href="{% url 'core:account_limits' account.pk %}?from=activity&amp;filters={{ request.GET.urlencode|urlencode }}">{% translate "Configure" %}</a>
                 </div>
-                <p class="hint"><b>{{ card.seconds|short_duration }}</b> · {% include "sanea/accounts/_mode.html" %}</p>
+                <p class="hint">
+                    <button class="usage-time" type="button" aria-haspopup="dialog" aria-controls="activity-details"
+                            hx-get="{% url 'core:session_details' account.pk %}" hx-target="#activity-details"
+                            hx-include="#activity-filter" hx-swap="innerHTML" title="{% translate 'Sessions' %} · {{ card.seconds|activity_duration }}">
+                        <span class="sr-only">{% translate "Sessions" %}: </span>{{ card.seconds|short_duration }}
+                    </button> · {% include "sanea/accounts/_mode.html" %}
+                </p>
                 {% for row in card.rows|slice:":5" %}
                     {% partial application-row %}
                 {% empty %}
@@ -118,7 +125,11 @@
         {% if app.duration == None %}
             <span title="{% translate 'No duration yet' %}">—</span>
         {% else %}
-            <span title="{{ app.duration|activity_duration }}">{{ app.duration|short_duration }}</span>
+            <button class="usage-time" type="button" aria-haspopup="dialog" aria-controls="activity-details"
+                    hx-get="{% url 'core:application_details' account.pk app.run_id %}" hx-target="#activity-details"
+                    hx-include="#activity-filter" hx-swap="innerHTML" title="{{ app.duration|activity_duration }}">
+                <span class="sr-only">{{ app.name }} · {% translate "Launches" %}: </span>{{ app.duration|short_duration }}
+            </button>
         {% endif %}
         <button class="text" type="button" aria-haspopup="dialog"
                 data-quick-limit="{% url 'core:quick_limit' account.pk app.run_id %}" data-name="{{ app.name }}">

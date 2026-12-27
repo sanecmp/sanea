@@ -1,0 +1,49 @@
+{% load activity i18n %}
+<div class="row">
+    <h2 id="activity-details-title">{% if application %}{{ application.app_name|default:application.prc_name|default:application.exe }}{% else %}{% translate "Sessions" %}{% endif %}</h2>
+    <button class="round" type="button" data-dismiss aria-label="{% translate 'Close' %}" autofocus>×</button>
+</div>
+<p class="hint">{{ account.person.name|default:account.name|default:account.login }} · {{ account.computer.get_display_name }}</p>
+<div class="row usage-total">
+    <div>
+        <b>{{ since|date:"j E" }}{% if since != until %} – {{ until|date:"j E" }}{% endif %} {{ until|date:"Y" }}</b>
+        <div class="hint">{{ zone }}</div>
+    </div>
+    <div class="usage-sum">
+        <small>{% translate "Total" %}</small>
+        <strong>{{ duration|activity_duration }}</strong>
+    </div>
+</div>
+{% if overlap %}
+    <p class="hint">{% translate "Overlapping runs in one session count only once." %}</p>
+{% endif %}
+{% for window in windows %}
+    {% with run=window.run %}
+        <div class="usage-entry">
+            <div class="row">
+                <b>{{ run.started|activity_datetime|date:"d.m H:i:s" }}{% if run.finished != None %} – {% with start=run.started end=run.finished %}{% partial end %}{% endwith %}{% endif %}</b>
+                <strong>{{ window.duration|activity_duration }}</strong>
+            </div>
+            {% if run.finished == None %}
+                <p class="hint">{% translate "Last observed" %}: {{ run.observed_at|activity_datetime|date:"d.m H:i:s" }}</p>
+            {% elif run.actor == "sanex" %}
+                <p class="hint">{% translate "Termination requested by sanex" %}</p>
+            {% elif run.actor == "user" %}
+                <p class="hint">{% translate "Finished" %}: {% translate "User" %}</p>
+            {% elif run.actor == "system" %}
+                <p class="hint">{% translate "Finished" %}: {% translate "System" %}</p>
+            {% endif %}
+            {% if window.has_separate_intervals %}
+                <details class="hint">
+                    <summary>{% translate "Intervals" %} ({{ window.intervals|length }})</summary>
+                    {% for start, end in window.intervals %}
+                        <div>{{ start|activity_datetime|date:"d.m H:i:s" }} – {% partial end %}</div>
+                    {% endfor %}
+                </details>
+            {% endif %}
+        </div>
+    {% endwith %}
+{% empty %}
+    <p class="hint">{% translate "No activity data has been received for these accounts yet." %}</p>
+{% endfor %}
+{% partialdef end %}{% if start|activity_datetime|date:"Ymd" != end|activity_datetime|date:"Ymd" %}{{ end|activity_datetime|date:"d.m " }}{% endif %}{{ end|activity_datetime|date:"H:i:s" }}{% endpartialdef %}

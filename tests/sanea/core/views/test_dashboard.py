@@ -368,3 +368,39 @@ def test_dashboard_uses_the_matching_calendar(
     assert f"<h1>{title}</h1>" in content
     assert f"vendor/flatpickr/{calendar}.js" in content
     assert content.count("vendor/flatpickr/") == 3
+
+@timezone.override("UTC")
+def test_activity_details_show_observed_time_and_respect_filters(
+    request_client: Callable[..., Client], user_create: Callable[..., User], computer_record: Computer,
+    activity_run_create: Callable[..., None], url_dashboard: str, url_session_details: Callable[[int], str],
+    url_application_details: Callable[[int, int], str],
+) -> None:
+    account = computer_record.accounts.get()
+    client = request_client(user=user_create(attributes={"is_staff": True}))
+    start = int(datetime(2026, 10, 6, 11, tzinfo=UTC).timestamp())
+    activity_run_create(account, started=start, finished=start + 600, duration=600)
+    activity_run_create(account, kind="prc", started=start, finished=None, duration=600)
+    activity_run_create(account, kind="prc", started=start + 60, finished=start + 324, duration=264)
+    login = account.activitysession_set.get()
+    account.applicationrun_set.update(session_ident=login.ident)
+    session_url = url_session_details(account.pk)
+    run = account.applicationrun_set.latest("started")
+    app_url = url_application_details(account.pk, run.pk)
+    filters = {"period": "today"}
+
+    card = client.get(url_dashboard).content.decode()
+    sessions = client.get(session_url, filters).content.decode()
+    launches = client.get(app_url, filters).content.decode()
+
+    assert session_url in card and app_url in card
+    assert "06.10 11:00:00 – 11:10:00" in sessions
+    assert "Finished: User" in sessions
+    assert "Last observed: 06.10 11:10:00" in launches
+    assert "11:01:00 – 11:05:24" in launches
+    assert "Overlapping runs" in launches and "<strong>10:00</strong>" in launches
+    assert "11:01:00" not in client.get(app_url, {**filters, "day": "2026-10-05"}).content.decode()
+    assert client.get(session_url, {"period": "invalid"}).status_code == 400
+    assert client.get(url_application_details(account.pk, run.pk + 1), filters).status_code == 404
+    account.mode = "disabled"
+    account.save()
+    assert client.get(session_url, filters).status_code == 404
